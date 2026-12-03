@@ -1,4 +1,4 @@
-# Project Rules — Greenvale (Godot 4 / GDScript)
+# Project Rules — Everfield (Godot 4 / GDScript)
 
 ## Git Workflow
 - Always work exclusively on the `dev` branch. Before making any changes, check the current branch; if `dev` does not exist, create and switch to it (`git checkout -b dev`), otherwise switch to `dev` (`git checkout dev`). Never commit directly to `main`.
