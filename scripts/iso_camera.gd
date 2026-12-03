@@ -6,6 +6,7 @@ const ZOOM_STEP := 0.5
 const SMOOTHING := 12.0
 const KEY_PAN_SPEED := 240.0
 
+var follow_target: Player
 var _target_position := Vector2.ZERO
 var _target_zoom := 1.0
 var _mouse_panning := false
@@ -18,7 +19,15 @@ func _ready() -> void:
 	_target_zoom = clampf(zoom.x, MIN_ZOOM, MAX_ZOOM)
 
 
+func follow(target: Player) -> void:
+	follow_target = target
+	_target_position = target.position
+
+
 func _process(delta: float) -> void:
+	if follow_target and follow_target.is_walking():
+		_target_position = follow_target.position
+
 	var key_direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	_target_position += key_direction * KEY_PAN_SPEED * delta / zoom.x
 

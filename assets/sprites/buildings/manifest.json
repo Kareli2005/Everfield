@@ -1,0 +1,1594 @@
+{
+ "cottage_spring": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "cottage_summer": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "cottage_autumn": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 15
+ },
+ "cottage_winter": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "cottage_rain": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 15
+ },
+ "cottage_night": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 12
+ },
+ "cottage_winter_night": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 11
+ },
+ "farmhouse_spring": {
+  "w": 192,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "farmhouse_summer": {
+  "w": 192,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "farmhouse_autumn": {
+  "w": 192,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "farmhouse_winter": {
+  "w": 192,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 15
+ },
+ "farmhouse_rain": {
+  "w": 192,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "farmhouse_night": {
+  "w": 192,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 15
+ },
+ "farmhouse_winter_night": {
+  "w": 192,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "inn_spring": {
+  "w": 192,
+  "h": 154,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 15
+ },
+ "inn_summer": {
+  "w": 192,
+  "h": 154,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "inn_autumn": {
+  "w": 192,
+  "h": 154,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "inn_winter": {
+  "w": 192,
+  "h": 154,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 13
+ },
+ "inn_rain": {
+  "w": 192,
+  "h": 154,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 13
+ },
+ "inn_night": {
+  "w": 192,
+  "h": 154,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "inn_winter_night": {
+  "w": 192,
+  "h": 154,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 12
+ },
+ "fisher_hut_spring": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 15
+ },
+ "fisher_hut_summer": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 15
+ },
+ "fisher_hut_autumn": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "fisher_hut_winter": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 13
+ },
+ "fisher_hut_rain": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 12
+ },
+ "fisher_hut_night": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 13
+ },
+ "mill_house_spring": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "mill_house_summer": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "mill_house_autumn": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "mill_house_winter": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "mill_house_rain": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "mill_house_night": {
+  "w": 128,
+  "h": 108,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 13
+ },
+ "general_store_spring": {
+  "w": 192,
+  "h": 144,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "general_store_summer": {
+  "w": 192,
+  "h": 144,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "general_store_autumn": {
+  "w": 192,
+  "h": 144,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "general_store_winter": {
+  "w": 192,
+  "h": 144,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "general_store_rain": {
+  "w": 192,
+  "h": 144,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "general_store_night": {
+  "w": 192,
+  "h": 144,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 13
+ },
+ "general_store_winter_night": {
+  "w": 192,
+  "h": 144,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "bakery_spring": {
+  "w": 128,
+  "h": 82,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "bakery_summer": {
+  "w": 128,
+  "h": 82,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "bakery_autumn": {
+  "w": 128,
+  "h": 82,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 15
+ },
+ "bakery_winter": {
+  "w": 128,
+  "h": 82,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "bakery_rain": {
+  "w": 128,
+  "h": 82,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "bakery_night": {
+  "w": 128,
+  "h": 82,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "bakery_winter_night": {
+  "w": 128,
+  "h": 82,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "blacksmith_spring": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "blacksmith_summer": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 16
+ },
+ "blacksmith_autumn": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 15
+ },
+ "blacksmith_winter": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "blacksmith_rain": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 15
+ },
+ "blacksmith_night": {
+  "w": 128,
+  "h": 116,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 14
+ },
+ "town_hall_spring": {
+  "w": 192,
+  "h": 162,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 13
+ },
+ "town_hall_summer": {
+  "w": 192,
+  "h": 162,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 14
+ },
+ "town_hall_autumn": {
+  "w": 192,
+  "h": 162,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 14
+ },
+ "town_hall_winter": {
+  "w": 192,
+  "h": 162,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "town_hall_rain": {
+  "w": 192,
+  "h": 162,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "town_hall_night": {
+  "w": 192,
+  "h": 162,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "town_hall_winter_night": {
+  "w": 192,
+  "h": 162,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "market_stall_spring": {
+  "w": 128,
+  "h": 86,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "market_stall_summer": {
+  "w": 128,
+  "h": 86,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 13
+ },
+ "market_stall_autumn": {
+  "w": 128,
+  "h": 86,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "market_stall_winter": {
+  "w": 128,
+  "h": 86,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "market_stall_rain": {
+  "w": 128,
+  "h": 86,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "barn_spring": {
+  "w": 192,
+  "h": 120,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 14
+ },
+ "barn_summer": {
+  "w": 192,
+  "h": 120,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 14
+ },
+ "barn_autumn": {
+  "w": 192,
+  "h": 120,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 13
+ },
+ "barn_winter": {
+  "w": 192,
+  "h": 120,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "barn_rain": {
+  "w": 192,
+  "h": 120,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "silo_spring": {
+  "w": 128,
+  "h": 136,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 10
+ },
+ "silo_summer": {
+  "w": 128,
+  "h": 136,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 10
+ },
+ "silo_autumn": {
+  "w": 128,
+  "h": 136,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "silo_winter": {
+  "w": 128,
+  "h": 136,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "silo_rain": {
+  "w": 128,
+  "h": 136,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 10
+ },
+ "windmill_spring": {
+  "w": 128,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 14
+ },
+ "windmill_summer": {
+  "w": 128,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 15
+ },
+ "windmill_autumn": {
+  "w": 128,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 16
+ },
+ "windmill_winter": {
+  "w": 128,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 13
+ },
+ "windmill_rain": {
+  "w": 128,
+  "h": 140,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 13
+ },
+ "chicken_coop_spring": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 15
+ },
+ "chicken_coop_summer": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 15
+ },
+ "chicken_coop_autumn": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 14
+ },
+ "chicken_coop_winter": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 13
+ },
+ "pig_sty_spring": {
+  "w": 128,
+  "h": 80,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "pig_sty_summer": {
+  "w": 128,
+  "h": 80,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "pig_sty_autumn": {
+  "w": 128,
+  "h": 80,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 14
+ },
+ "pig_sty_winter": {
+  "w": 128,
+  "h": 80,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 13
+ },
+ "stable_spring": {
+  "w": 192,
+  "h": 112,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 15
+ },
+ "stable_summer": {
+  "w": 192,
+  "h": 112,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 16
+ },
+ "stable_autumn": {
+  "w": 192,
+  "h": 112,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 15
+ },
+ "stable_winter": {
+  "w": 192,
+  "h": 112,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 15
+ },
+ "stable_rain": {
+  "w": 192,
+  "h": 112,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 14
+ },
+ "greenhouse_spring": {
+  "w": 128,
+  "h": 74,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "greenhouse_summer": {
+  "w": 128,
+  "h": 74,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "greenhouse_autumn": {
+  "w": 128,
+  "h": 74,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 14
+ },
+ "greenhouse_winter": {
+  "w": 128,
+  "h": 74,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "beehives_spring": {
+  "w": 128,
+  "h": 76,
+  "frames": 4,
+  "durations": [
+   90,
+   90,
+   90,
+   90
+  ],
+  "colors": 13
+ },
+ "beehives_summer": {
+  "w": 128,
+  "h": 76,
+  "frames": 4,
+  "durations": [
+   90,
+   90,
+   90,
+   90
+  ],
+  "colors": 12
+ },
+ "beehives_autumn": {
+  "w": 128,
+  "h": 76,
+  "frames": 4,
+  "durations": [
+   90,
+   90,
+   90,
+   90
+  ],
+  "colors": 12
+ },
+ "beehives_winter": {
+  "w": 128,
+  "h": 72,
+  "frames": 4,
+  "durations": [
+   90,
+   90,
+   90,
+   90
+  ],
+  "colors": 10
+ },
+ "compost_bin_spring": {
+  "w": 64,
+  "h": 44,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "compost_bin_summer": {
+  "w": 64,
+  "h": 44,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "compost_bin_autumn": {
+  "w": 64,
+  "h": 44,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "compost_bin_winter": {
+  "w": 64,
+  "h": 44,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "well_spring": {
+  "w": 64,
+  "h": 74,
+  "frames": 6,
+  "durations": [
+   160,
+   120,
+   120,
+   200,
+   120,
+   120
+  ],
+  "colors": 14
+ },
+ "well_summer": {
+  "w": 64,
+  "h": 74,
+  "frames": 6,
+  "durations": [
+   160,
+   120,
+   120,
+   200,
+   120,
+   120
+  ],
+  "colors": 14
+ },
+ "well_autumn": {
+  "w": 64,
+  "h": 74,
+  "frames": 6,
+  "durations": [
+   160,
+   120,
+   120,
+   200,
+   120,
+   120
+  ],
+  "colors": 15
+ },
+ "well_winter": {
+  "w": 64,
+  "h": 74,
+  "frames": 6,
+  "durations": [
+   160,
+   120,
+   120,
+   200,
+   120,
+   120
+  ],
+  "colors": 12
+ },
+ "tool_shed_spring": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 15
+ },
+ "tool_shed_summer": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 15
+ },
+ "tool_shed_autumn": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 16
+ },
+ "tool_shed_winter": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 14
+ },
+ "storage_shed_spring": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 15
+ },
+ "storage_shed_summer": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 15
+ },
+ "storage_shed_autumn": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 16
+ },
+ "storage_shed_winter": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 14
+ },
+ "storage_shed_rain": {
+  "w": 128,
+  "h": 82,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "water_tower_spring": {
+  "w": 128,
+  "h": 134,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "water_tower_summer": {
+  "w": 128,
+  "h": 134,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "water_tower_autumn": {
+  "w": 128,
+  "h": 134,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 13
+ },
+ "water_tower_winter": {
+  "w": 128,
+  "h": 134,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 13
+ },
+ "water_tower_rain": {
+  "w": 128,
+  "h": 134,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "water_mill_spring": {
+  "w": 192,
+  "h": 114,
+  "frames": 6,
+  "durations": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 16
+ },
+ "water_mill_summer": {
+  "w": 192,
+  "h": 114,
+  "frames": 6,
+  "durations": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 16
+ },
+ "water_mill_autumn": {
+  "w": 192,
+  "h": 114,
+  "frames": 6,
+  "durations": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 16
+ },
+ "water_mill_winter": {
+  "w": 192,
+  "h": 114,
+  "frames": 6,
+  "durations": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 14
+ },
+ "water_mill_rain": {
+  "w": 192,
+  "h": 114,
+  "frames": 6,
+  "durations": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 13
+ },
+ "bridge_spring": {
+  "w": 192,
+  "h": 94,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "bridge_summer": {
+  "w": 192,
+  "h": 94,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "bridge_autumn": {
+  "w": 192,
+  "h": 94,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "bridge_winter": {
+  "w": 192,
+  "h": 94,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "bridge_rain": {
+  "w": 192,
+  "h": 94,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "dock_spring": {
+  "w": 128,
+  "h": 66,
+  "frames": 4,
+  "durations": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "colors": 8
+ },
+ "dock_summer": {
+  "w": 128,
+  "h": 66,
+  "frames": 4,
+  "durations": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "colors": 8
+ },
+ "dock_autumn": {
+  "w": 128,
+  "h": 66,
+  "frames": 4,
+  "durations": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "colors": 9
+ },
+ "dock_winter": {
+  "w": 128,
+  "h": 66,
+  "frames": 4,
+  "durations": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "colors": 9
+ }
+}

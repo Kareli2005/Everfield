@@ -1,0 +1,87 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tiles/grass_summer.png" id="1_grass"]
+[ext_resource type="Texture2D" path="res://assets/tiles/meadow_summer.png" id="2_meadow"]
+[ext_resource type="Texture2D" path="res://assets/tiles/dirt_summer.png" id="3_dirt"]
+[ext_resource type="Texture2D" path="res://assets/tiles/sand_summer.png" id="4_sand"]
+[ext_resource type="Texture2D" path="res://assets/tiles/stone_summer.png" id="5_stone"]
+[ext_resource type="Texture2D" path="res://assets/tiles/cobble_summer.png" id="6_cobble"]
+[ext_resource type="Texture2D" path="res://assets/tiles/farmpath_summer.png" id="7_farmpath"]
+[ext_resource type="Texture2D" path="res://assets/tiles/farmpath_ne_summer.png" id="8_farmpath_ne"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tilled_summer.png" id="9_tilled"]
+[ext_resource type="Texture2D" path="res://assets/tiles/tilled_wet_summer.png" id="10_tilled_wet"]
+
+[sub_resource type="TileSetAtlasSource" id="src_grass"]
+texture = ExtResource("1_grass")
+texture_region_size = Vector2i(64, 40)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+
+[sub_resource type="TileSetAtlasSource" id="src_meadow"]
+texture = ExtResource("2_meadow")
+texture_region_size = Vector2i(64, 40)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+
+[sub_resource type="TileSetAtlasSource" id="src_dirt"]
+texture = ExtResource("3_dirt")
+texture_region_size = Vector2i(64, 40)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+
+[sub_resource type="TileSetAtlasSource" id="src_sand"]
+texture = ExtResource("4_sand")
+texture_region_size = Vector2i(64, 40)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+
+[sub_resource type="TileSetAtlasSource" id="src_stone"]
+texture = ExtResource("5_stone")
+texture_region_size = Vector2i(64, 40)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+
+[sub_resource type="TileSetAtlasSource" id="src_cobble"]
+texture = ExtResource("6_cobble")
+texture_region_size = Vector2i(64, 40)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+
+[sub_resource type="TileSetAtlasSource" id="src_farmpath"]
+texture = ExtResource("7_farmpath")
+texture_region_size = Vector2i(64, 40)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+
+[sub_resource type="TileSetAtlasSource" id="src_farmpath_ne"]
+texture = ExtResource("8_farmpath_ne")
+texture_region_size = Vector2i(64, 40)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+
+[sub_resource type="TileSetAtlasSource" id="src_tilled"]
+texture = ExtResource("9_tilled")
+texture_region_size = Vector2i(64, 40)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+
+[sub_resource type="TileSetAtlasSource" id="src_tilled_wet"]
+texture = ExtResource("10_tilled_wet")
+texture_region_size = Vector2i(64, 40)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+
+[resource]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(64, 32)
+sources/0 = SubResource("src_grass")
+sources/1 = SubResource("src_meadow")
+sources/2 = SubResource("src_dirt")
+sources/3 = SubResource("src_sand")
+sources/4 = SubResource("src_stone")
+sources/5 = SubResource("src_cobble")
+sources/6 = SubResource("src_farmpath")
+sources/7 = SubResource("src_farmpath_ne")
+sources/8 = SubResource("src_tilled")
+sources/9 = SubResource("src_tilled_wet")

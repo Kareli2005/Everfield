@@ -1,0 +1,2302 @@
+{
+ "cow_idle_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 9
+ },
+ "cow_idle_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 9
+ },
+ "cow_walk_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 9
+ },
+ "cow_walk_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 9
+ },
+ "cow_eat_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 10
+ },
+ "cow_eat_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 10
+ },
+ "cow_sleep_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 9
+ },
+ "cow_sleep_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 9
+ },
+ "horse_idle_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 7
+ },
+ "horse_idle_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 7
+ },
+ "horse_walk_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 7
+ },
+ "horse_walk_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 7
+ },
+ "horse_eat_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 8
+ },
+ "horse_eat_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 8
+ },
+ "horse_sleep_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "horse_sleep_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "horse_winter_idle_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 9
+ },
+ "horse_winter_idle_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 9
+ },
+ "horse_winter_walk_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 9
+ },
+ "horse_winter_walk_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 9
+ },
+ "horse_winter_eat_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 10
+ },
+ "horse_winter_eat_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 10
+ },
+ "horse_winter_sleep_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "horse_winter_sleep_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "donkey_idle_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 6
+ },
+ "donkey_idle_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 6
+ },
+ "donkey_walk_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 6
+ },
+ "donkey_walk_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 6
+ },
+ "donkey_eat_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 7
+ },
+ "donkey_eat_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 7
+ },
+ "donkey_sleep_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 6
+ },
+ "donkey_sleep_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 6
+ },
+ "llama_idle_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 9
+ },
+ "llama_idle_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 9
+ },
+ "llama_walk_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 9
+ },
+ "llama_walk_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 9
+ },
+ "llama_eat_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 10
+ },
+ "llama_eat_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 10
+ },
+ "llama_sleep_se": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 9
+ },
+ "llama_sleep_sw": {
+  "w": 48,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 9
+ },
+ "pig_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 7
+ },
+ "pig_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 7
+ },
+ "pig_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 7
+ },
+ "pig_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 7
+ },
+ "pig_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 8
+ },
+ "pig_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 8
+ },
+ "pig_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 8
+ },
+ "pig_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 8
+ },
+ "sheep_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 6
+ },
+ "sheep_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 6
+ },
+ "sheep_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 6
+ },
+ "sheep_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 6
+ },
+ "sheep_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 7
+ },
+ "sheep_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 7
+ },
+ "sheep_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 6
+ },
+ "sheep_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 6
+ },
+ "sheep_sheared_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 7
+ },
+ "sheep_sheared_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 7
+ },
+ "sheep_sheared_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 7
+ },
+ "sheep_sheared_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 7
+ },
+ "sheep_sheared_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 8
+ },
+ "sheep_sheared_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 8
+ },
+ "sheep_sheared_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "sheep_sheared_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "sheep_winter_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 7
+ },
+ "sheep_winter_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 7
+ },
+ "sheep_winter_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 7
+ },
+ "sheep_winter_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 7
+ },
+ "sheep_winter_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 8
+ },
+ "sheep_winter_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 8
+ },
+ "sheep_winter_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "sheep_winter_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "goat_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 10
+ },
+ "goat_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 10
+ },
+ "goat_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 10
+ },
+ "goat_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 10
+ },
+ "goat_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 11
+ },
+ "goat_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 11
+ },
+ "goat_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 10
+ },
+ "goat_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 10
+ },
+ "dog_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 8
+ },
+ "dog_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 8
+ },
+ "dog_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 7
+ },
+ "dog_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 7
+ },
+ "dog_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "dog_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "dog_winter_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 10
+ },
+ "dog_winter_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 10
+ },
+ "dog_winter_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 9
+ },
+ "dog_winter_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 9
+ },
+ "dog_winter_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 9
+ },
+ "dog_winter_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 9
+ },
+ "cat_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 8
+ },
+ "cat_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 8
+ },
+ "cat_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 8
+ },
+ "cat_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 8
+ },
+ "cat_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "cat_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "rabbit_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 7
+ },
+ "rabbit_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 7
+ },
+ "rabbit_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 6,
+  "durations": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90
+  ],
+  "colors": 7
+ },
+ "rabbit_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 6,
+  "durations": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90
+  ],
+  "colors": 7
+ },
+ "rabbit_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 8
+ },
+ "rabbit_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 8
+ },
+ "rabbit_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "rabbit_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "mouse_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 6
+ },
+ "mouse_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 6
+ },
+ "mouse_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   70,
+   70,
+   70,
+   70
+  ],
+  "colors": 6
+ },
+ "mouse_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   70,
+   70,
+   70,
+   70
+  ],
+  "colors": 6
+ },
+ "mouse_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 7
+ },
+ "mouse_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 7
+ },
+ "mouse_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "mouse_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "chicken_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 9
+ },
+ "chicken_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 9
+ },
+ "chicken_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 9
+ },
+ "chicken_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 9
+ },
+ "chicken_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 9
+ },
+ "chicken_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 9
+ },
+ "chicken_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 8
+ },
+ "chicken_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 8
+ },
+ "rooster_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 10
+ },
+ "rooster_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 10
+ },
+ "rooster_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 10
+ },
+ "rooster_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 10
+ },
+ "rooster_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 10
+ },
+ "rooster_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 10
+ },
+ "rooster_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 11
+ },
+ "rooster_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 11
+ },
+ "chick_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 6
+ },
+ "chick_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 6
+ },
+ "chick_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 6
+ },
+ "chick_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 6
+ },
+ "chick_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 7
+ },
+ "chick_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 7
+ },
+ "chick_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "chick_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 7
+ },
+ "duck_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 12
+ },
+ "duck_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 12
+ },
+ "duck_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 12
+ },
+ "duck_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 12
+ },
+ "duck_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 13
+ },
+ "duck_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 13
+ },
+ "duck_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 12
+ },
+ "duck_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 12
+ },
+ "goose_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 8
+ },
+ "goose_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 8
+ },
+ "goose_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 8
+ },
+ "goose_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 8
+ },
+ "goose_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 9
+ },
+ "goose_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 9
+ },
+ "goose_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 8
+ },
+ "goose_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 8
+ },
+ "turkey_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 15
+ },
+ "turkey_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 15
+ },
+ "turkey_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 15
+ },
+ "turkey_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 15
+ },
+ "turkey_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 15
+ },
+ "turkey_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 15
+ },
+ "turkey_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 13
+ },
+ "turkey_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 13
+ },
+ "crow_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 6
+ },
+ "crow_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   220,
+   160,
+   300
+  ],
+  "colors": 6
+ },
+ "crow_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 6
+ },
+ "crow_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 6
+ },
+ "crow_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 6
+ },
+ "crow_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   160,
+   90,
+   260,
+   90
+  ],
+  "colors": 6
+ },
+ "crow_sleep_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 6
+ },
+ "crow_sleep_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   600,
+   500,
+   600,
+   500
+  ],
+  "colors": 6
+ },
+ "bee_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   60,
+   60,
+   60,
+   60
+  ],
+  "colors": 8
+ },
+ "bee_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   60,
+   60,
+   60,
+   60
+  ],
+  "colors": 8
+ },
+ "bee_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   50,
+   50,
+   50,
+   50
+  ],
+  "colors": 8
+ },
+ "bee_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   50,
+   50,
+   50,
+   50
+  ],
+  "colors": 8
+ },
+ "butterfly_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   300,
+   120,
+   300,
+   120
+  ],
+  "colors": 6
+ },
+ "butterfly_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   300,
+   120,
+   300,
+   120
+  ],
+  "colors": 6
+ },
+ "butterfly_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   90,
+   90,
+   90,
+   90
+  ],
+  "colors": 6
+ },
+ "butterfly_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   90,
+   90,
+   90,
+   90
+  ],
+  "colors": 6
+ },
+ "fish_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "colors": 8
+ },
+ "fish_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "colors": 8
+ },
+ "fish_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 8
+ },
+ "fish_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 8
+ },
+ "fish_jump_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 6,
+  "durations": [
+   120,
+   90,
+   120,
+   90,
+   120,
+   200
+  ],
+  "colors": 8
+ },
+ "fish_jump_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 6,
+  "durations": [
+   120,
+   90,
+   120,
+   90,
+   120,
+   200
+  ],
+  "colors": 8
+ },
+ "frog_idle_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   200,
+   300
+  ],
+  "colors": 6
+ },
+ "frog_idle_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   200,
+   300
+  ],
+  "colors": 6
+ },
+ "frog_walk_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 6,
+  "durations": [
+   160,
+   80,
+   70,
+   70,
+   80,
+   200
+  ],
+  "colors": 6
+ },
+ "frog_walk_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 6,
+  "durations": [
+   160,
+   80,
+   70,
+   70,
+   80,
+   200
+  ],
+  "colors": 6
+ },
+ "frog_eat_se": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   300,
+   50,
+   80,
+   80
+  ],
+  "colors": 8
+ },
+ "frog_eat_sw": {
+  "w": 32,
+  "h": 32,
+  "frames": 4,
+  "durations": [
+   300,
+   50,
+   80,
+   80
+  ],
+  "colors": 8
+ }
+}
