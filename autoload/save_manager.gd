@@ -44,6 +44,15 @@ func load_game() -> void:
 	save_loaded.emit(data)
 
 
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+
+func new_game() -> void:
+	data = _new_data()
+	save_game()
+
+
 func add_coins(amount: int) -> void:
 	data["coins"] += amount
 
