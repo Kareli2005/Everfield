@@ -372,6 +372,7 @@ def render(name, draw, w, h, N, frames=1, durations=None, pal=None, log=None, au
                 r = gr[y][x]
                 if r is not None:
                     k = key(r); s.put(x, y, remap.get(k, k))
+    s.footprint = N
     s.save(OUT)
     return s, len(cnt)
 

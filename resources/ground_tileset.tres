@@ -10,71 +10,99 @@
 [ext_resource type="Texture2D" path="res://assets/tiles/farmpath_ne.png" id="8_farmpath_ne"]
 [ext_resource type="Texture2D" path="res://assets/tiles/tilled.png" id="9_tilled"]
 [ext_resource type="Texture2D" path="res://assets/tiles/tilled_wet.png" id="10_tilled_wet"]
+[ext_resource type="Texture2D" path="res://assets/tiles/sea.png" id="11_sea"]
+[ext_resource type="Texture2D" path="res://assets/tiles/shoreline.png" id="12_shoreline"]
 
 [sub_resource type="TileSetAtlasSource" id="src_grass"]
 texture = ExtResource("1_grass")
-texture_region_size = Vector2i(64, 40)
+texture_region_size = Vector2i(48, 30)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 4)
+0:0/0/texture_origin = Vector2i(0, -3)
 
 [sub_resource type="TileSetAtlasSource" id="src_meadow"]
 texture = ExtResource("2_meadow")
-texture_region_size = Vector2i(64, 40)
+texture_region_size = Vector2i(48, 30)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 4)
+0:0/0/texture_origin = Vector2i(0, -3)
 
 [sub_resource type="TileSetAtlasSource" id="src_dirt"]
 texture = ExtResource("3_dirt")
-texture_region_size = Vector2i(64, 40)
+texture_region_size = Vector2i(48, 30)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 4)
+0:0/0/texture_origin = Vector2i(0, -3)
 
 [sub_resource type="TileSetAtlasSource" id="src_sand"]
 texture = ExtResource("4_sand")
-texture_region_size = Vector2i(64, 40)
+texture_region_size = Vector2i(48, 30)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 4)
+0:0/0/texture_origin = Vector2i(0, -3)
 
 [sub_resource type="TileSetAtlasSource" id="src_stone"]
 texture = ExtResource("5_stone")
-texture_region_size = Vector2i(64, 40)
+texture_region_size = Vector2i(48, 30)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 4)
+0:0/0/texture_origin = Vector2i(0, -3)
 
 [sub_resource type="TileSetAtlasSource" id="src_cobble"]
 texture = ExtResource("6_cobble")
-texture_region_size = Vector2i(64, 40)
+texture_region_size = Vector2i(48, 30)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 4)
+0:0/0/texture_origin = Vector2i(0, -3)
 
 [sub_resource type="TileSetAtlasSource" id="src_farmpath"]
 texture = ExtResource("7_farmpath")
-texture_region_size = Vector2i(64, 40)
+texture_region_size = Vector2i(48, 30)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 4)
+0:0/0/texture_origin = Vector2i(0, -3)
 
 [sub_resource type="TileSetAtlasSource" id="src_farmpath_ne"]
 texture = ExtResource("8_farmpath_ne")
-texture_region_size = Vector2i(64, 40)
+texture_region_size = Vector2i(48, 30)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 4)
+0:0/0/texture_origin = Vector2i(0, -3)
 
 [sub_resource type="TileSetAtlasSource" id="src_tilled"]
 texture = ExtResource("9_tilled")
-texture_region_size = Vector2i(64, 40)
+texture_region_size = Vector2i(48, 30)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 4)
+0:0/0/texture_origin = Vector2i(0, -3)
 
 [sub_resource type="TileSetAtlasSource" id="src_tilled_wet"]
 texture = ExtResource("10_tilled_wet")
-texture_region_size = Vector2i(64, 40)
+texture_region_size = Vector2i(48, 30)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 4)
+0:0/0/texture_origin = Vector2i(0, -3)
+
+[sub_resource type="TileSetAtlasSource" id="src_sea"]
+texture = ExtResource("11_sea")
+texture_region_size = Vector2i(48, 30)
+0:0/animation_speed = 7.14
+0:0/animation_frame_0/duration = 1.0
+0:0/animation_frame_1/duration = 1.0
+0:0/animation_frame_2/duration = 1.0
+0:0/animation_frame_3/duration = 1.0
+0:0/animation_frame_4/duration = 1.0
+0:0/animation_frame_5/duration = 1.0
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -3)
+
+[sub_resource type="TileSetAtlasSource" id="src_shoreline"]
+texture = ExtResource("12_shoreline")
+texture_region_size = Vector2i(48, 30)
+0:0/animation_speed = 7.14
+0:0/animation_frame_0/duration = 1.0
+0:0/animation_frame_1/duration = 1.0
+0:0/animation_frame_2/duration = 1.0
+0:0/animation_frame_3/duration = 1.0
+0:0/animation_frame_4/duration = 1.0
+0:0/animation_frame_5/duration = 1.0
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -3)
 
 [resource]
 tile_shape = 1
 tile_layout = 5
-tile_size = Vector2i(64, 32)
+tile_size = Vector2i(48, 24)
 sources/0 = SubResource("src_grass")
 sources/1 = SubResource("src_meadow")
 sources/2 = SubResource("src_dirt")
@@ -85,3 +113,5 @@ sources/6 = SubResource("src_farmpath")
 sources/7 = SubResource("src_farmpath_ne")
 sources/8 = SubResource("src_tilled")
 sources/9 = SubResource("src_tilled_wet")
+sources/10 = SubResource("src_sea")
+sources/11 = SubResource("src_shoreline")

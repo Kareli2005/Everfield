@@ -1,6 +1,7 @@
 # Everfield — isometric farm sprite set
 Spec (all agents follow it):
-- Isometric 2:1. Ground tile = 64x32 diamond. Objects sit on a tile footprint; feet/base centred at bottom-centre of the canvas.
+- Isometric 2:1. Art is designed on a 64x32 tile; `tools/fit.py` exports tile art for the 48x24 game tile, leaving buildings a quarter-tile gap.
+- Ground tile = 64x32 diamond in design. Objects sit on a tile footprint; feet/base centred at bottom-centre of the canvas.
 - Indexed, transparent bg, max 16 colors per sprite taken from `tools/gv.py` MASTER palette, dark outline `ol`, no anti-aliasing, light from top-left.
 - One base version per sprite: no season, weather or night variants.
 - Each sprite -> `<category>/<name>.ase` (editable, multi-frame) + `.png` sheet (+ `.gif` if animated) + manifest.json entry.

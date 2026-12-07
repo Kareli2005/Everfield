@@ -3,6 +3,7 @@ Every sprite is indexed, <=16 colors (index 0 = transparent), crisp, no AA, isom
 Outputs per sprite: <name>.ase (editable, multi-frame, durations), <name>.png (horizontal sheet), <name>.gif (preview), registered in manifest."""
 import struct, zlib, os, json
 from PIL import Image
+from fit import fit
 
 # ---- MASTER PALETTE (32). A sprite may use at most 16 of these (+ transparent). ----
 MASTER = {
@@ -88,6 +89,7 @@ class Sprite:
     # ---- export ----
     def save(self, folder):
         os.makedirs(folder, exist_ok=True)
+        fit(self, folder)
         base = os.path.join(folder, self.name)
         cols = [(0,0,0,0)] + [tuple(int(MASTER[k][i:i+2],16) for i in (1,3,5))+(255,) for k in self.keys[1:]]
         n = len(self.frames)

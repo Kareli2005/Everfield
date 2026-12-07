@@ -2,15 +2,35 @@ extends Node2D
 
 const HOVER_FILL := Color(1, 1, 1, 0.15)
 const HOVER_OUTLINE := Color(1, 1, 1, 0.6)
-const MAP_RADIUS := 12
+const BEACH_WIDTH := 2
+const SEA_WIDTH := 9
+# Scenery past the camera limit, wide enough to fill the screen at the furthest zoom
+const BORDER := 30
+const BORDER_TREE_CHANCE := 40
+const LOCKED_SHADE := Color(0.05, 0.07, 0.1, 0.35)
+const LOCKED_TINT := Color(0.68, 0.7, 0.76)
+const BORDER_COLOR := Color(1, 0.95, 0.75, 0.45)
+const OWNED_BORDER_COLOR := Color(1, 0.85, 0.3, 0.95)
+const CLICK_SLOP := 8.0
+const GRID_COLOR := Color(0, 0, 0, 0.22)
+const PLACE_FILL := Color(0.3, 1, 0.35, 0.4)
+const BLOCKED_FILL := Color(1, 0.25, 0.2, 0.45)
 
-enum Ground { GRASS, MEADOW, DIRT, SAND, STONE, COBBLE, FARMPATH, FARMPATH_NE, TILLED, TILLED_WET }
+enum Ground { GRASS, MEADOW, DIRT, SAND, STONE, COBBLE, FARMPATH, FARMPATH_NE, TILLED, TILLED_WET, SEA, SHORELINE }
+
+const HOUSE_SHEET := "res://assets/sprites/buildings/farmhouse.png"
+const HOUSE_SIZE := Vector2i(144, 105)
+const HOUSE_MS := [140]
+const HOUSE_TILE := Vector2i(0, 0)
+# The house covers 3x3 tiles, so its bottom corner is 36px below the middle tile
+const HOUSE_FOOTPRINT := 3
+const HOUSE_BASE := 36
 
 const TREE_SHEET := "res://assets/sprites/props/tree_%s.png"
-const TREE_SIZE := Vector2i(64, 88)
-const TREE_MS := [220, 180, 220, 180]
-const TREE_KINDS := ["oak", "apple", "pine"]
-const SPAWN_TILE := Vector2i(0, 0)
+const TREE_SIZE := Vector2i(48, 66)
+const TREE_KINDS := ["oak", "apple", "pine", "birch"]
+const FOREST_DEPTH := 4
+const TREE_OFFSET := Vector2(-24, -63)
 
 var hovered_tile := Vector2i.ZERO
 
@@ -19,94 +39,209 @@ var hovered_tile := Vector2i.ZERO
 @onready var entities: Node2D = $Entities
 @onready var camera: Camera2D = $Camera2D
 
-var player := Player.new()
+var shop := LandShop.new()
+var editor := LayoutEditor.new(self)
 var _hover_overlay := Node2D.new()
-var _pathfinder := AStarGrid2D.new()
+var _land_overlay := Node2D.new()
+var _tree_frames := {}
+var _plot_trees := {}
+var _press_position := Vector2.INF
 
 
 func _ready() -> void:
-	_paint_test_map()
-	_setup_pathfinder()
+	_paint_ground()
+	_setup_land_overlay()
+	_spawn_house()
 	_spawn_trees()
-	_spawn_player()
+	_spawn_border_trees()
+	add_child(shop)
+	shop.bought.connect(_unlock_plot)
+	add_child(editor)
+	editor.changed.connect(_hover_overlay.queue_redraw)
+	editor.changed.connect(_land_overlay.queue_redraw)
+	camera.limit_to(ground_layer, play_area())
+	camera.focus(tile_to_world(HOUSE_TILE))
 	# Overlay sits above all tiles and sprites so the highlight is never hidden
 	_hover_overlay.z_index = 100
 	_hover_overlay.draw.connect(_draw_hover)
 	add_child(_hover_overlay)
 
 
-func _paint_test_map() -> void:
-	for x in range(-MAP_RADIUS, MAP_RADIUS + 1):
-		for y in range(-MAP_RADIUS, MAP_RADIUS + 1):
-			var ground := Ground.MEADOW if (x * 7 + y * 13) % 5 == 0 else Ground.GRASS
-			if absi(x) <= 1:
-				ground = Ground.FARMPATH
-			elif x >= 4 and x <= 8 and y >= 3 and y <= 6:
-				ground = Ground.TILLED
-			ground_layer.set_cell(Vector2i(x, y), ground, Vector2i.ZERO)
+func play_area() -> Rect2i:
+	var first := Vector2i.ONE * Land.first_tile()
+	var end := Vector2i(Land.last_tile(), Land.last_tile() + BEACH_WIDTH + SEA_WIDTH) + Vector2i.ONE
+	return Rect2i(first, end - first)
 
 
-func _setup_pathfinder() -> void:
-	_pathfinder.region = Rect2i(-MAP_RADIUS, -MAP_RADIUS, MAP_RADIUS * 2 + 1, MAP_RADIUS * 2 + 1)
-	_pathfinder.cell_size = Vector2.ONE
-	_pathfinder.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
-	_pathfinder.update()
+# The sea lies past the +y edge, which is the bottom-left side on screen
+func _paint_ground() -> void:
+	var painted := play_area().grow(BORDER)
+	for x in range(painted.position.x, painted.end.x):
+		for y in range(painted.position.y, painted.end.y):
+			var ground := _ground_at(y)
+			# The shoreline art faces +x, so it is mirrored to face the sea at +y
+			var flip := TileSetAtlasSource.TRANSFORM_FLIP_H if ground == Ground.SHORELINE else 0
+			ground_layer.set_cell(Vector2i(x, y), ground, Vector2i.ZERO, flip)
+
+
+func _ground_at(y: int) -> Ground:
+	var past_land := y - Land.last_tile()
+	if past_land > BEACH_WIDTH + 1:
+		return Ground.SEA
+	if past_land > BEACH_WIDTH:
+		return Ground.SHORELINE
+	if past_land > 0:
+		return Ground.SAND
+	return Ground.GRASS
+
+
+func _setup_land_overlay() -> void:
+	# Same z as the ground and added after it, so it covers tiles but not sprites
+	_land_overlay.z_index = ground_layer.z_index
+	_land_overlay.draw.connect(_draw_land)
+	add_child(_land_overlay)
+	move_child(_land_overlay, ground_layer.get_index() + 1)
+
+
+func _draw_land() -> void:
+	_shade_border()
+	var owned: Array[PackedVector2Array] = []
+	for x in range(-Land.PLOT_RADIUS, Land.PLOT_RADIUS + 1):
+		for y in range(-Land.PLOT_RADIUS, Land.PLOT_RADIUS + 1):
+			var plot := Vector2i(x, y)
+			var outline := _plot_outline(plot)
+			if Land.is_owned(plot):
+				owned.append(outline)
+			else:
+				_land_overlay.draw_colored_polygon(outline.slice(0, 4), LOCKED_SHADE)
+				_land_overlay.draw_polyline(outline, BORDER_COLOR, 1.0)
+	if editor.active:
+		_draw_grid()
+	for outline in owned:
+		_land_overlay.draw_polyline(outline, OWNED_BORDER_COLOR, 2.0)
+
+
+# Tile borders on owned land, to line things up while editing
+func _draw_grid() -> void:
+	for x in range(-Land.PLOT_RADIUS, Land.PLOT_RADIUS + 1):
+		for y in range(-Land.PLOT_RADIUS, Land.PLOT_RADIUS + 1):
+			if not Land.is_owned(Vector2i(x, y)):
+				continue
+			var tiles := Land.tiles_of(Vector2i(x, y))
+			for i in range(Land.PLOT_SIZE):
+				_land_overlay.draw_polyline(_outline(Rect2i(tiles.position + Vector2i(i, 0), Vector2i(1, Land.PLOT_SIZE))), GRID_COLOR)
+				_land_overlay.draw_polyline(_outline(Rect2i(tiles.position + Vector2i(0, i), Vector2i(Land.PLOT_SIZE, 1))), GRID_COLOR)
+
+
+func _shade_border() -> void:
+	var first := Land.first_tile()
+	var end := Land.last_tile() + 1
+	var side := Vector2i(BORDER, end - first + BORDER)
+	for strip in [
+		Rect2i(Vector2i(first - BORDER, first - BORDER), side),
+		Rect2i(Vector2i(end, first - BORDER), side),
+		Rect2i(first, first - BORDER, end - first, BORDER),
+	]:
+		_land_overlay.draw_colored_polygon(_outline(strip).slice(0, 4), LOCKED_SHADE)
+
+
+func _plot_outline(plot: Vector2i) -> PackedVector2Array:
+	return _outline(Land.tiles_of(plot))
+
+
+func _outline(tiles: Rect2i) -> PackedVector2Array:
+	var half := Vector2(ground_layer.tile_set.tile_size) / 2.0
+	var top := _land_overlay.to_local(tile_to_world(tiles.position)) - Vector2(0, half.y)
+	var along_x := Vector2(half.x, half.y) * tiles.size.x
+	var along_y := Vector2(-half.x, half.y) * tiles.size.y
+	return PackedVector2Array([top, top + along_x, top + along_x + along_y, top + along_y, top])
+
+
+func _unlock_plot(plot: Vector2i) -> void:
+	for tree in _plot_trees.get(plot, []):
+		tree.modulate = Color.WHITE
+	_land_overlay.queue_redraw()
+
+
+func _spawn_house() -> void:
+	var frames := SpriteFrames.new()
+	frames.remove_animation("default")
+	SpriteSheet.add_animation(frames, "smoke", load(HOUSE_SHEET), HOUSE_SIZE, HOUSE_MS)
+	var house := AnimatedSprite2D.new()
+	house.sprite_frames = frames
+	house.centered = false
+	house.offset = Vector2(-HOUSE_SIZE.x / 2.0, -HOUSE_SIZE.y + HOUSE_BASE)
+	house.autoplay = "smoke"
+	entities.add_child(house)
+	editor.add(FarmObject.new("house", house, house, HOUSE_TILE, HOUSE_FOOTPRINT))
 
 
 func _spawn_trees() -> void:
-	for x in range(-MAP_RADIUS, MAP_RADIUS + 1):
-		for y in range(-MAP_RADIUS, MAP_RADIUS + 1):
+	var first := Land.first_tile()
+	var last := Land.last_tile()
+	for kind in TREE_KINDS:
+		var frames := SpriteFrames.new()
+		frames.remove_animation("default")
+		SpriteSheet.add_animation(frames, "still", load(TREE_SHEET % kind), TREE_SIZE, [1000])
+		_tree_frames[kind] = frames
+	for x in range(first, last + 1):
+		for y in range(first, last + 1):
 			var tile := Vector2i(x, y)
-			var on_edge := maxi(absi(x), absi(y)) >= MAP_RADIUS - 1
-			var in_clearing := absi(x) <= 2 or tile.distance_to(SPAWN_TILE) < 4
-			var roll := absi(x * 73 + y * 151 + x * y * 31) % 100
-			if (on_edge and roll < 70) or (not in_clearing and roll < 6):
-				_add_tree(tile, TREE_KINDS[roll % TREE_KINDS.size()])
+			if Land.plot_of(tile) == Land.HOME:
+				continue
+			var in_forest := x < first + FOREST_DEPTH or x > last - FOREST_DEPTH or y < first + FOREST_DEPTH
+			var roll := hash(tile) % 100
+			if roll < (65 if in_forest else 7):
+				_add_tree(tile, TREE_KINDS[(roll + absi(x)) % TREE_KINDS.size()])
 
 
 func _add_tree(tile: Vector2i, kind: String) -> void:
-	var frames := SpriteFrames.new()
-	frames.remove_animation("default")
-	SpriteSheet.add_animation(frames, "sway", load(TREE_SHEET % kind), TREE_SIZE, TREE_MS)
 	var tree := AnimatedSprite2D.new()
-	tree.sprite_frames = frames
+	tree.sprite_frames = _tree_frames[kind]
 	tree.centered = false
-	tree.offset = Vector2(-TREE_SIZE.x / 2.0, -TREE_SIZE.y + 4)
-	tree.position = tile_to_world(tile)
-	tree.autoplay = "sway"
+	tree.offset = TREE_OFFSET
 	entities.add_child(tree)
-	_pathfinder.set_point_solid(tile)
+	var object := FarmObject.new("tree:" + SaveManager.tile_key(tile), tree, tree, tile)
+	editor.add(object)
+	var plot := Land.plot_of(object.tile)
+	if not Land.is_owned(plot):
+		tree.modulate = LOCKED_TINT
+	_plot_trees.get_or_add(plot, []).append(tree)
 
 
-func _spawn_player() -> void:
-	var saved: Array = SaveManager.data.get("player_tile", [SPAWN_TILE.x, SPAWN_TILE.y])
-	var start := Vector2i(int(saved[0]), int(saved[1]))
-	if not _pathfinder.is_in_boundsv(start) or _pathfinder.is_point_solid(start):
-		start = SPAWN_TILE
-	entities.add_child(player)
-	player.teleport(start, tile_to_world(start))
-	player.reached_tile.connect(func(tile: Vector2i) -> void: SaveManager.data["player_tile"] = [tile.x, tile.y])
-	camera.position = player.position
-	camera.follow(player)
+# Static sprites, since there are thousands and the player never gets close
+func _spawn_border_trees() -> void:
+	var painted := play_area().grow(BORDER)
+	var land := Rect2i(Vector2i.ONE * Land.first_tile(), Vector2i.ONE * (Land.last_tile() * 2 + 1))
+	for x in range(painted.position.x, painted.end.x):
+		for y in range(painted.position.y, Land.last_tile() + 1):
+			var tile := Vector2i(x, y)
+			var roll := hash(tile) % 100
+			if land.has_point(tile) or roll >= BORDER_TREE_CHANCE:
+				continue
+			var kind: String = TREE_KINDS[roll % TREE_KINDS.size()]
+			var tree := Sprite2D.new()
+			tree.texture = _tree_frames[kind].get_frame_texture("still", 0)
+			tree.centered = false
+			tree.offset = TREE_OFFSET
+			tree.position = tile_to_world(tile)
+			tree.modulate = LOCKED_TINT
+			entities.add_child(tree)
 
 
+# A click is a press and release in the same spot, so dragging never counts as one
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		_walk_to(hovered_tile)
-
-
-func _walk_to(target: Vector2i) -> void:
-	if not _pathfinder.is_in_boundsv(target) or _pathfinder.is_point_solid(target):
+	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
 		return
-	var tile_path: Array[Vector2i] = []
-	var world_path: Array[Vector2] = []
-	for point in _pathfinder.get_id_path(player.tile, target):
-		tile_path.append(Vector2i(point))
-		world_path.append(tile_to_world(Vector2i(point)))
-	if tile_path.size() > 1:
-		tile_path.remove_at(0)
-		world_path.remove_at(0)
-		player.walk_along(world_path, tile_path)
+	if event.pressed:
+		_press_position = event.position
+	elif event.position.distance_to(_press_position) <= CLICK_SLOP:
+		if editor.active:
+			editor.click(get_global_mouse_position())
+			return
+		var tile := world_to_tile(get_global_mouse_position())
+		if ground_layer.get_cell_source_id(tile) == Ground.GRASS:
+			shop.offer(Land.plot_of(tile))
 
 
 func _process(_delta: float) -> void:
@@ -125,7 +260,16 @@ func tile_to_world(tile: Vector2i) -> Vector2:
 
 
 func _draw_hover() -> void:
-	var center := _hover_overlay.to_local(tile_to_world(hovered_tile))
+	if editor.selected:
+		var fill := PLACE_FILL if editor.can_place(editor.selected, editor.preview_tile) else BLOCKED_FILL
+		for cell in editor.selected.footprint(editor.preview_tile):
+			_draw_diamond(cell, fill)
+	elif play_area().has_point(hovered_tile):
+		_draw_diamond(hovered_tile, HOVER_FILL)
+
+
+func _draw_diamond(tile: Vector2i, fill: Color) -> void:
+	var center := _hover_overlay.to_local(tile_to_world(tile))
 	var half := Vector2(ground_layer.tile_set.tile_size) / 2.0
 	var diamond := PackedVector2Array([
 		center + Vector2(0, -half.y),
@@ -133,6 +277,6 @@ func _draw_hover() -> void:
 		center + Vector2(0, half.y),
 		center + Vector2(-half.x, 0),
 	])
-	_hover_overlay.draw_colored_polygon(diamond, HOVER_FILL)
+	_hover_overlay.draw_colored_polygon(diamond, fill)
 	diamond.append(diamond[0])
 	_hover_overlay.draw_polyline(diamond, HOVER_OUTLINE, 1.0)

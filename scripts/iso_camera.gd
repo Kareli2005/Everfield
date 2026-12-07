@@ -1,17 +1,18 @@
 extends Camera2D
 
-const MIN_ZOOM := 1.0
+const MIN_ZOOM := 0.5
 const MAX_ZOOM := 4.0
 const ZOOM_STEP := 0.5
 const SMOOTHING := 12.0
 const KEY_PAN_SPEED := 240.0
 
-var follow_target: Player
 var _target_position := Vector2.ZERO
 var _target_zoom := 1.0
 var _mouse_panning := false
 var _touches := {}
 var _last_pinch_distance := 0.0
+var _ground: TileMapLayer
+var _limits: Rect2i
 
 
 func _ready() -> void:
@@ -19,17 +20,20 @@ func _ready() -> void:
 	_target_zoom = clampf(zoom.x, MIN_ZOOM, MAX_ZOOM)
 
 
-func follow(target: Player) -> void:
-	follow_target = target
-	_target_position = target.position
+func limit_to(ground: TileMapLayer, cells: Rect2i) -> void:
+	_ground = ground
+	_limits = cells
+
+
+func focus(world_position: Vector2) -> void:
+	position = world_position
+	_target_position = world_position
 
 
 func _process(delta: float) -> void:
-	if follow_target and follow_target.is_walking():
-		_target_position = follow_target.position
-
 	var key_direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	_target_position += key_direction * KEY_PAN_SPEED * delta / zoom.x
+	_target_position = _clamp_to_map(_target_position)
 
 	var weight := 1.0 - exp(-SMOOTHING * delta)
 	position = position.lerp(_target_position, weight)
@@ -51,6 +55,26 @@ func _unhandled_input(event: InputEvent) -> void:
 		_on_touch(event)
 	elif event is InputEventScreenDrag:
 		_on_drag(event)
+
+
+# Clamps in tile space so the limit follows the diamond shape of the map, not its bounding box
+func _clamp_to_map(world_position: Vector2) -> Vector2:
+	if _ground == null:
+		return world_position
+	var half_tile := Vector2(_ground.tile_set.tile_size) / 2.0
+	var origin := _ground.to_global(_ground.map_to_local(Vector2i.ZERO))
+	var offset := (world_position - origin) / half_tile
+	var tile := Vector2(offset.y + offset.x, offset.y - offset.x) / 2.0
+
+	var first := Vector2(_limits.position) - Vector2(0.5, 0.5)
+	var last := Vector2(_limits.end) - Vector2(0.5, 0.5)
+	# Stop short of the edge by about half a screen, keeping the corners reachable
+	var half_view := get_viewport_rect().size / _target_zoom / 2.0
+	var tiles_on_screen := half_view / Vector2(_ground.tile_set.tile_size)
+	var margin := maxf(minf(tiles_on_screen.x, tiles_on_screen.y) - 0.5, 0.0)
+	tile = tile.clamp(first + Vector2(margin, margin), last - Vector2(margin, margin))
+
+	return origin + Vector2(tile.x - tile.y, tile.x + tile.y) * half_tile
 
 
 func _on_touch(event: InputEventScreenTouch) -> void:

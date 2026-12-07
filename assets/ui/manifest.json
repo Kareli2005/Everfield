@@ -1,0 +1,173 @@
+{
+ "panel": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "button": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "button_hover": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "button_pressed": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 4
+ },
+ "button_disabled": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 3
+ },
+ "slider_track": {
+  "w": 12,
+  "h": 12,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 3
+ },
+ "slider_fill": {
+  "w": 12,
+  "h": 12,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "focus": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 1
+ },
+ "toggle_off": {
+  "w": 24,
+  "h": 12,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "toggle_on": {
+  "w": 24,
+  "h": 12,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "grabber": {
+  "w": 10,
+  "h": 14,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 4
+ },
+ "grabber_hover": {
+  "w": 10,
+  "h": 14,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 4
+ },
+ "backdrop": {
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 3
+ },
+ "icon_coin": {
+  "w": 12,
+  "h": 12,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 4
+ },
+ "icon_edit": {
+  "w": 12,
+  "h": 12,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "icon_rotate": {
+  "w": 12,
+  "h": 12,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 1
+ },
+ "icon_cancel": {
+  "w": 12,
+  "h": 12,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 1
+ },
+ "icon_done": {
+  "w": 12,
+  "h": 12,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 1
+ },
+ "font": {
+  "w": 96,
+  "h": 48,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 1
+ }
+}

@@ -1,19 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_script"]
-[ext_resource type="TileSet" path="res://resources/ground_tileset.tres" id="2_tileset"]
-[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="3_theme"]
-[ext_resource type="Texture2D" path="res://assets/ui/hills_far.png" id="4_far"]
-[ext_resource type="Texture2D" path="res://assets/ui/hills_near.png" id="5_near"]
-
-[sub_resource type="Gradient" id="Gradient_sky"]
-offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(0.45, 0.7, 0.92, 1, 0.82, 0.93, 0.95, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
-gradient = SubResource("Gradient_sky")
-fill_from = Vector2(0, 0)
-fill_to = Vector2(0, 1)
+[ext_resource type="Texture2D" path="res://assets/ui/backdrop.png" id="2_backdrop"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -22,60 +10,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("3_theme")
 script = ExtResource("1_script")
 
-[node name="Sky" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture2D_sky")
-expand_mode = 1
-
-[node name="SkyDecor" type="Node2D" parent="."]
-unique_name_in_owner = true
-
-[node name="HillsFar" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -150.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-texture = ExtResource("4_far")
-expand_mode = 1
+texture = ExtResource("2_backdrop")
 stretch_mode = 1
-
-[node name="HillsNear" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -60.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-texture = ExtResource("5_near")
-expand_mode = 1
-stretch_mode = 1
-
-[node name="World" type="Node2D" parent="."]
-unique_name_in_owner = true
-
-[node name="Ground" type="TileMapLayer" parent="World"]
-unique_name_in_owner = true
-tile_set = ExtResource("2_tileset")
-
-[node name="Entities" type="Node2D" parent="World"]
-unique_name_in_owner = true
-y_sort_enabled = true
 
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -86,25 +31,24 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 24
+theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_bottom = 12
 
 [node name="Column" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 4
 alignment = 1
 
 [node name="Title" type="Label" parent="Margin/Column"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
-theme_override_colors/font_outline_color = Color(0.25, 0.15, 0.08, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(0.973, 0.894, 0.478, 1)
 text = "Everfield"
+horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="Margin/Column"]
-custom_minimum_size = Vector2(0, 18)
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="Buttons" type="VBoxContainer" parent="Margin/Column"]

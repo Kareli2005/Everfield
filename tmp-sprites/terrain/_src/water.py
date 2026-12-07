@@ -81,7 +81,7 @@ def shore_dist(kind, seed):
 def bank_frames(land, kind, style, seed=7):
     """style 'pond' (grass bank, stone rim, reeds) or 'shore' (sand beach with surf foam)."""
     dist = shore_dist(kind, seed)
-    wfr, durs = water_frames(seed, extras=(style == 'shore'))
+    wfr, durs = water_frames(seed, extras=False)
     n = len(wfr)
     frames = []
     for t in range(n):
@@ -137,6 +137,10 @@ def main():
     for g in fr:
         water_walls(g)
     emit('water', fr, du)
+    fr, du = water_frames(extras=False)
+    for g in fr:
+        water_walls(g)
+    emit('sea', fr, du)
     sand = sand_tile(seed=43)
     fr, du = bank_frames(sand, 'se', 'shore', seed=9)
     emit('shoreline', fr, du)

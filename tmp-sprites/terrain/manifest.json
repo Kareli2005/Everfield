@@ -1,7 +1,7 @@
 {
  "grass": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 1,
   "durations": [
    100
@@ -9,8 +9,8 @@
   "colors": 8
  },
  "dirt": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 1,
   "durations": [
    100
@@ -18,8 +18,8 @@
   "colors": 8
  },
  "tilled": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 1,
   "durations": [
    100
@@ -27,8 +27,8 @@
   "colors": 5
  },
  "tilled_wet": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 1,
   "durations": [
    100
@@ -36,8 +36,8 @@
   "colors": 7
  },
  "sand": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 1,
   "durations": [
    100
@@ -45,8 +45,8 @@
   "colors": 10
  },
  "cobble": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 1,
   "durations": [
    100
@@ -54,17 +54,17 @@
   "colors": 9
  },
  "stone": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 1,
   "durations": [
    100
   ],
-  "colors": 6
+  "colors": 5
  },
  "farmpath": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 1,
   "durations": [
    100
@@ -72,8 +72,8 @@
   "colors": 11
  },
  "farmpath_ne": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 1,
   "durations": [
    100
@@ -81,8 +81,8 @@
   "colors": 12
  },
  "meadow": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 1,
   "durations": [
    100
@@ -90,8 +90,8 @@
   "colors": 13
  },
  "water": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 6,
   "durations": [
    140,
@@ -101,11 +101,11 @@
    140,
    140
   ],
-  "colors": 10
+  "colors": 9
  },
  "shoreline": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 6,
   "durations": [
    140,
@@ -115,11 +115,11 @@
    140,
    140
   ],
-  "colors": 15
+  "colors": 12
  },
  "pond_se": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 6,
   "durations": [
    140,
@@ -132,8 +132,8 @@
   "colors": 14
  },
  "pond_sw": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 6,
   "durations": [
    140,
@@ -146,8 +146,8 @@
   "colors": 13
  },
  "pond_corner": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 6,
   "durations": [
    140,
@@ -160,8 +160,8 @@
   "colors": 14
  },
  "pond_inner": {
-  "w": 64,
-  "h": 40,
+  "w": 48,
+  "h": 30,
   "frames": 6,
   "durations": [
    140,
@@ -174,12 +174,26 @@
   "colors": 12
  },
  "cliff": {
-  "w": 64,
-  "h": 56,
+  "w": 48,
+  "h": 42,
   "frames": 1,
   "durations": [
    100
   ],
   "colors": 9
+ },
+ "sea": {
+  "w": 48,
+  "h": 30,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "colors": 6
  }
 }

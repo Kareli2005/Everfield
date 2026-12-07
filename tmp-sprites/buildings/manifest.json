@@ -1,7 +1,7 @@
 {
  "cottage": {
-  "w": 128,
-  "h": 108,
+  "w": 96,
+  "h": 81,
   "frames": 6,
   "durations": [
    140,
@@ -14,8 +14,8 @@
   "colors": 16
  },
  "farmhouse": {
-  "w": 192,
-  "h": 140,
+  "w": 144,
+  "h": 105,
   "frames": 6,
   "durations": [
    140,
@@ -28,8 +28,8 @@
   "colors": 16
  },
  "inn": {
-  "w": 192,
-  "h": 154,
+  "w": 144,
+  "h": 116,
   "frames": 6,
   "durations": [
    140,
@@ -42,8 +42,8 @@
   "colors": 16
  },
  "fisher_hut": {
-  "w": 128,
-  "h": 116,
+  "w": 96,
+  "h": 87,
   "frames": 6,
   "durations": [
    140,
@@ -56,8 +56,8 @@
   "colors": 15
  },
  "mill_house": {
-  "w": 128,
-  "h": 108,
+  "w": 96,
+  "h": 81,
   "frames": 6,
   "durations": [
    140,
@@ -70,8 +70,8 @@
   "colors": 16
  },
  "general_store": {
-  "w": 192,
-  "h": 144,
+  "w": 144,
+  "h": 108,
   "frames": 6,
   "durations": [
    140,
@@ -84,8 +84,8 @@
   "colors": 16
  },
  "bakery": {
-  "w": 128,
-  "h": 82,
+  "w": 96,
+  "h": 62,
   "frames": 6,
   "durations": [
    140,
@@ -98,8 +98,8 @@
   "colors": 16
  },
  "blacksmith": {
-  "w": 128,
-  "h": 116,
+  "w": 96,
+  "h": 87,
   "frames": 6,
   "durations": [
    140,
@@ -112,8 +112,8 @@
   "colors": 16
  },
  "town_hall": {
-  "w": 192,
-  "h": 162,
+  "w": 144,
+  "h": 122,
   "frames": 1,
   "durations": [
    100
@@ -121,8 +121,8 @@
   "colors": 14
  },
  "market_stall": {
-  "w": 128,
-  "h": 86,
+  "w": 96,
+  "h": 64,
   "frames": 1,
   "durations": [
    100
@@ -130,8 +130,8 @@
   "colors": 13
  },
  "barn": {
-  "w": 192,
-  "h": 120,
+  "w": 144,
+  "h": 90,
   "frames": 1,
   "durations": [
    100
@@ -139,8 +139,8 @@
   "colors": 14
  },
  "silo": {
-  "w": 128,
-  "h": 136,
+  "w": 96,
+  "h": 102,
   "frames": 1,
   "durations": [
    100
@@ -148,8 +148,8 @@
   "colors": 10
  },
  "windmill": {
-  "w": 128,
-  "h": 140,
+  "w": 96,
+  "h": 105,
   "frames": 6,
   "durations": [
    110,
@@ -162,8 +162,8 @@
   "colors": 15
  },
  "chicken_coop": {
-  "w": 128,
-  "h": 82,
+  "w": 96,
+  "h": 62,
   "frames": 1,
   "durations": [
    100
@@ -171,8 +171,8 @@
   "colors": 15
  },
  "pig_sty": {
-  "w": 128,
-  "h": 80,
+  "w": 96,
+  "h": 60,
   "frames": 1,
   "durations": [
    100
@@ -180,8 +180,8 @@
   "colors": 12
  },
  "stable": {
-  "w": 192,
-  "h": 112,
+  "w": 144,
+  "h": 84,
   "frames": 1,
   "durations": [
    100
@@ -189,17 +189,17 @@
   "colors": 16
  },
  "greenhouse": {
-  "w": 128,
-  "h": 74,
+  "w": 96,
+  "h": 56,
   "frames": 1,
   "durations": [
    100
   ],
-  "colors": 11
+  "colors": 10
  },
  "beehives": {
-  "w": 128,
-  "h": 76,
+  "w": 96,
+  "h": 57,
   "frames": 4,
   "durations": [
    90,
@@ -210,8 +210,8 @@
   "colors": 12
  },
  "compost_bin": {
-  "w": 64,
-  "h": 44,
+  "w": 48,
+  "h": 33,
   "frames": 1,
   "durations": [
    100
@@ -219,8 +219,8 @@
   "colors": 8
  },
  "well": {
-  "w": 64,
-  "h": 74,
+  "w": 48,
+  "h": 56,
   "frames": 6,
   "durations": [
    160,
@@ -233,8 +233,8 @@
   "colors": 14
  },
  "tool_shed": {
-  "w": 128,
-  "h": 82,
+  "w": 96,
+  "h": 62,
   "frames": 1,
   "durations": [
    100
@@ -242,8 +242,8 @@
   "colors": 15
  },
  "storage_shed": {
-  "w": 128,
-  "h": 82,
+  "w": 96,
+  "h": 62,
   "frames": 1,
   "durations": [
    100
@@ -251,8 +251,8 @@
   "colors": 15
  },
  "water_tower": {
-  "w": 128,
-  "h": 134,
+  "w": 96,
+  "h": 100,
   "frames": 1,
   "durations": [
    100
@@ -260,8 +260,8 @@
   "colors": 12
  },
  "water_mill": {
-  "w": 192,
-  "h": 114,
+  "w": 144,
+  "h": 86,
   "frames": 6,
   "durations": [
    120,
@@ -274,8 +274,8 @@
   "colors": 16
  },
  "bridge": {
-  "w": 192,
-  "h": 94,
+  "w": 144,
+  "h": 70,
   "frames": 1,
   "durations": [
    100
@@ -283,8 +283,8 @@
   "colors": 9
  },
  "dock": {
-  "w": 128,
-  "h": 66,
+  "w": 96,
+  "h": 50,
   "frames": 4,
   "durations": [
    200,

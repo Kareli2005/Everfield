@@ -1,0 +1,1127 @@
+{
+ "tree_oak": {
+  "w": 48,
+  "h": 66,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 9
+ },
+ "tree_apple": {
+  "w": 48,
+  "h": 66,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 11
+ },
+ "tree_pine": {
+  "w": 48,
+  "h": 66,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 10
+ },
+ "tree_birch": {
+  "w": 48,
+  "h": 66,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 9
+ },
+ "tree_willow": {
+  "w": 48,
+  "h": 66,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 9
+ },
+ "tree_cherry": {
+  "w": 48,
+  "h": 66,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 10
+ },
+ "tree_palm": {
+  "w": 48,
+  "h": 66,
+  "frames": 4,
+  "durations": [
+   220,
+   180,
+   220,
+   180
+  ],
+  "colors": 10
+ },
+ "bush": {
+  "w": 24,
+  "h": 21,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "bush_large": {
+  "w": 36,
+  "h": 27,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "berry_bush_red": {
+  "w": 24,
+  "h": 21,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "berry_bush_blue": {
+  "w": 24,
+  "h": 21,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "berry_bush_empty": {
+  "w": 24,
+  "h": 21,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "flower_daisy": {
+  "w": 24,
+  "h": 22,
+  "frames": 4,
+  "durations": [
+   200,
+   160,
+   200,
+   160
+  ],
+  "colors": 6
+ },
+ "flower_tulip_red": {
+  "w": 24,
+  "h": 22,
+  "frames": 4,
+  "durations": [
+   200,
+   160,
+   200,
+   160
+  ],
+  "colors": 7
+ },
+ "flower_tulip_yellow": {
+  "w": 24,
+  "h": 22,
+  "frames": 4,
+  "durations": [
+   200,
+   160,
+   200,
+   160
+  ],
+  "colors": 7
+ },
+ "flower_sunflower": {
+  "w": 18,
+  "h": 30,
+  "frames": 4,
+  "durations": [
+   200,
+   160,
+   200,
+   160
+  ],
+  "colors": 8
+ },
+ "flower_bluebell": {
+  "w": 24,
+  "h": 22,
+  "frames": 4,
+  "durations": [
+   200,
+   160,
+   200,
+   160
+  ],
+  "colors": 7
+ },
+ "flower_poppy": {
+  "w": 24,
+  "h": 22,
+  "frames": 4,
+  "durations": [
+   200,
+   160,
+   200,
+   160
+  ],
+  "colors": 7
+ },
+ "flower_wildflowers": {
+  "w": 24,
+  "h": 22,
+  "frames": 4,
+  "durations": [
+   200,
+   160,
+   200,
+   160
+  ],
+  "colors": 14
+ },
+ "grass_tall": {
+  "w": 24,
+  "h": 21,
+  "frames": 4,
+  "durations": [
+   200,
+   160,
+   200,
+   160
+  ],
+  "colors": 6
+ },
+ "mushroom_red": {
+  "w": 24,
+  "h": 20,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "mushroom_brown": {
+  "w": 24,
+  "h": 20,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "rock_small": {
+  "w": 20,
+  "h": 14,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "rock_medium": {
+  "w": 24,
+  "h": 18,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "boulder": {
+  "w": 36,
+  "h": 30,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "boulder_mossy": {
+  "w": 36,
+  "h": 30,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "rock_cluster": {
+  "w": 30,
+  "h": 18,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "log_a": {
+  "w": 36,
+  "h": 24,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "log_b": {
+  "w": 36,
+  "h": 24,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "log_pile": {
+  "w": 36,
+  "h": 27,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "stump": {
+  "w": 24,
+  "h": 21,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "stump_axe": {
+  "w": 24,
+  "h": 21,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 8
+ },
+ "fence_wood_a": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "fence_wood_b": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "fence_wood_corner_nw_ne": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "fence_wood_corner_ne_se": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "fence_wood_corner_se_sw": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "fence_wood_corner_sw_nw": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "fence_picket_a": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "fence_picket_b": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "fence_picket_corner_nw_ne": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "fence_picket_corner_ne_se": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "fence_picket_corner_se_sw": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "fence_picket_corner_sw_nw": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "fence_stone_a": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "fence_stone_b": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "fence_stone_corner_nw_ne": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "fence_stone_corner_ne_se": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "fence_stone_corner_se_sw": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "fence_stone_corner_sw_nw": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "fence_wood_post": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 3
+ },
+ "fence_stone_pillar": {
+  "w": 48,
+  "h": 36,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "gate_wood_a": {
+  "w": 48,
+  "h": 36,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   400
+  ],
+  "colors": 4
+ },
+ "gate_wood_b": {
+  "w": 48,
+  "h": 36,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   400
+  ],
+  "colors": 4
+ },
+ "gate_stone_a": {
+  "w": 48,
+  "h": 36,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   400
+  ],
+  "colors": 8
+ },
+ "gate_stone_b": {
+  "w": 48,
+  "h": 36,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   400
+  ],
+  "colors": 8
+ },
+ "crate": {
+  "w": 28,
+  "h": 25,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "crate_apples": {
+  "w": 28,
+  "h": 25,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 9
+ },
+ "crate_stack": {
+  "w": 28,
+  "h": 33,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "barrel": {
+  "w": 20,
+  "h": 24,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 8
+ },
+ "barrel_water": {
+  "w": 20,
+  "h": 24,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 10
+ },
+ "sack": {
+  "w": 22,
+  "h": 24,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "sack_flour": {
+  "w": 22,
+  "h": 24,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "sack_pile": {
+  "w": 30,
+  "h": 22,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 10
+ },
+ "hay_bale": {
+  "w": 30,
+  "h": 24,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "hay_bale_round": {
+  "w": 32,
+  "h": 27,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "haystack": {
+  "w": 38,
+  "h": 33,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 8
+ },
+ "scarecrow": {
+  "w": 26,
+  "h": 38,
+  "frames": 4,
+  "durations": [
+   250,
+   200,
+   250,
+   200
+  ],
+  "colors": 12
+ },
+ "wheelbarrow": {
+  "w": 36,
+  "h": 22,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 8
+ },
+ "wheelbarrow_soil": {
+  "w": 36,
+  "h": 22,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 9
+ },
+ "wheelbarrow_hay": {
+  "w": 36,
+  "h": 22,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 11
+ },
+ "cart": {
+  "w": 62,
+  "h": 31,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "cart_hay": {
+  "w": 62,
+  "h": 31,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 8
+ },
+ "cart_pumpkins": {
+  "w": 62,
+  "h": 31,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 10
+ },
+ "tractor": {
+  "w": 40,
+  "h": 41,
+  "frames": 4,
+  "durations": [
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 13
+ },
+ "plow": {
+  "w": 56,
+  "h": 25,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 8
+ },
+ "beehive_skep": {
+  "w": 20,
+  "h": 26,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 8
+ },
+ "beehive_box": {
+  "w": 20,
+  "h": 26,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 11
+ },
+ "pumpkin": {
+  "w": 20,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "pumpkin_large": {
+  "w": 20,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "pumpkin_pile": {
+  "w": 30,
+  "h": 20,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "tool_hoe": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "tool_axe": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "tool_pickaxe": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "tool_shovel": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "tool_watering_can": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 4
+ },
+ "tool_fishing_rod": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 8
+ },
+ "tool_scythe": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "tool_pitchfork": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "tool_hammer": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ },
+ "tool_sickle": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "signpost": {
+  "w": 28,
+  "h": 33,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "signpost_arrows": {
+  "w": 28,
+  "h": 33,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "notice_board": {
+  "w": 28,
+  "h": 33,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 8
+ },
+ "lamp_post": {
+  "w": 16,
+  "h": 40,
+  "frames": 4,
+  "durations": [
+   140,
+   110,
+   160,
+   120
+  ],
+  "colors": 7
+ },
+ "lamp_post_off": {
+  "w": 16,
+  "h": 40,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "campfire": {
+  "w": 26,
+  "h": 26,
+  "frames": 4,
+  "durations": [
+   110,
+   100,
+   120,
+   100
+  ],
+  "colors": 12
+ },
+ "campfire_out": {
+  "w": 26,
+  "h": 26,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "mailbox": {
+  "w": 16,
+  "h": 21,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "mailbox_flag": {
+  "w": 16,
+  "h": 21,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "bench_a": {
+  "w": 26,
+  "h": 22,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "bench_b": {
+  "w": 26,
+  "h": 22,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "table_square": {
+  "w": 28,
+  "h": 24,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "table_round": {
+  "w": 22,
+  "h": 20,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "table_cloth": {
+  "w": 30,
+  "h": 24,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 8
+ },
+ "chair_a": {
+  "w": 14,
+  "h": 19,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "chair_b": {
+  "w": 14,
+  "h": 19,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "chair_a_back": {
+  "w": 18,
+  "h": 21,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "chair_b_back": {
+  "w": 18,
+  "h": 21,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "stool": {
+  "w": 14,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "picnic_table_a": {
+  "w": 36,
+  "h": 26,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "picnic_table_b": {
+  "w": 36,
+  "h": 26,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 5
+ },
+ "rowboat": {
+  "w": 44,
+  "h": 26,
+  "frames": 4,
+  "durations": [
+   200,
+   180,
+   200,
+   180
+  ],
+  "colors": 7
+ },
+ "fishing_boat": {
+  "w": 60,
+  "h": 43,
+  "frames": 4,
+  "durations": [
+   240,
+   200,
+   240,
+   200
+  ],
+  "colors": 13
+ },
+ "tent": {
+  "w": 50,
+  "h": 31,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 7
+ },
+ "tent_canvas": {
+  "w": 50,
+  "h": 31,
+  "frames": 1,
+  "durations": [
+   150
+  ],
+  "colors": 6
+ }
+}

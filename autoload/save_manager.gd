@@ -5,6 +5,7 @@ signal save_loaded(data: Dictionary)
 const SAVE_PATH := "user://savegame.json"
 const TEMP_PATH := "user://savegame.json.tmp"
 const SAVE_VERSION := 1
+const STARTING_COINS := 500
 
 var data := _new_data()
 
@@ -57,6 +58,25 @@ func add_coins(amount: int) -> void:
 	data["coins"] += amount
 
 
+func can_afford(cost: Dictionary) -> bool:
+	return cost.keys().all(func(item: String) -> bool: return _amount_of(item) >= cost[item])
+
+
+func pay(cost: Dictionary) -> bool:
+	if not can_afford(cost):
+		return false
+	for item in cost:
+		if item == "coins":
+			add_coins(-cost[item])
+		else:
+			add_item(item, -cost[item])
+	return true
+
+
+func _amount_of(item: String) -> int:
+	return int(data["coins"]) if item == "coins" else int(data["inventory"].get(item, 0))
+
+
 func add_item(item_id: String, amount: int = 1) -> void:
 	data["inventory"][item_id] = int(data["inventory"].get(item_id, 0)) + amount
 
@@ -77,7 +97,9 @@ static func _new_data() -> Dictionary:
 	return {
 		"version": SAVE_VERSION,
 		"updated_at": 0,
-		"coins": 0,
+		"coins": STARTING_COINS,
 		"inventory": {},
 		"tiles": {},
+		"plots": [],
+		"layout": {},
 	}
