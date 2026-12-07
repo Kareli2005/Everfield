@@ -1,0 +1,1314 @@
+{
+ "wheat_0_seed": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "wheat_1_sprout": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "wheat_2_growing": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "wheat_3_mature": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "wheat_4_ripe": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "wheat_ripe_sway": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 8
+ },
+ "wheat_dead": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "corn_0_seed": {
+  "w": 64,
+  "h": 80,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "corn_1_sprout": {
+  "w": 64,
+  "h": 80,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "corn_2_growing": {
+  "w": 64,
+  "h": 80,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "corn_3_mature": {
+  "w": 64,
+  "h": 80,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "corn_4_ripe": {
+  "w": 64,
+  "h": 80,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "corn_ripe_sway": {
+  "w": 64,
+  "h": 80,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 11
+ },
+ "corn_dead": {
+  "w": 64,
+  "h": 80,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "rice_0_seed": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "rice_1_sprout": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 10
+ },
+ "rice_2_growing": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 10
+ },
+ "rice_3_mature": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "rice_4_ripe": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 13
+ },
+ "rice_ripe_sway": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 13
+ },
+ "rice_dead": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "tomato_0_seed": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "tomato_1_sprout": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "tomato_2_growing": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "tomato_3_mature": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "tomato_4_ripe": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 13
+ },
+ "tomato_ripe_sway": {
+  "w": 64,
+  "h": 60,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 13
+ },
+ "tomato_dead": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "carrot_0_seed": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "carrot_1_sprout": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "carrot_2_growing": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "carrot_3_mature": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "carrot_4_ripe": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "carrot_ripe_sway": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 11
+ },
+ "carrot_dead": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "potato_0_seed": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "potato_1_sprout": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "potato_2_growing": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "potato_3_mature": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "potato_4_ripe": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "potato_ripe_sway": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 11
+ },
+ "potato_dead": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "pumpkin_0_seed": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "pumpkin_1_sprout": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "pumpkin_2_growing": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "pumpkin_3_mature": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "pumpkin_4_ripe": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "pumpkin_ripe_sway": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 12
+ },
+ "pumpkin_dead": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "strawberry_0_seed": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "strawberry_1_sprout": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "strawberry_2_growing": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "strawberry_3_mature": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "strawberry_4_ripe": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 13
+ },
+ "strawberry_ripe_sway": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 13
+ },
+ "strawberry_dead": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "cabbage_0_seed": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "cabbage_1_sprout": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "cabbage_2_growing": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 10
+ },
+ "cabbage_3_mature": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "cabbage_4_ripe": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "cabbage_ripe_sway": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 11
+ },
+ "cabbage_dead": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "lettuce_0_seed": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "lettuce_1_sprout": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "lettuce_2_growing": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 10
+ },
+ "lettuce_3_mature": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 10
+ },
+ "lettuce_4_ripe": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 10
+ },
+ "lettuce_ripe_sway": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 10
+ },
+ "lettuce_dead": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "onion_0_seed": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "onion_1_sprout": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "onion_2_growing": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "onion_3_mature": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 10
+ },
+ "onion_4_ripe": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "onion_ripe_sway": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 12
+ },
+ "onion_dead": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "pepper_0_seed": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "pepper_1_sprout": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "pepper_2_growing": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "pepper_3_mature": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 12
+ },
+ "pepper_4_ripe": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 16
+ },
+ "pepper_ripe_sway": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 16
+ },
+ "pepper_dead": {
+  "w": 64,
+  "h": 56,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "sunflower_0_seed": {
+  "w": 64,
+  "h": 84,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 4
+ },
+ "sunflower_1_sprout": {
+  "w": 64,
+  "h": 84,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "sunflower_2_growing": {
+  "w": 64,
+  "h": 84,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "sunflower_3_mature": {
+  "w": 64,
+  "h": 84,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "sunflower_4_ripe": {
+  "w": 64,
+  "h": 84,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "sunflower_ripe_sway": {
+  "w": 64,
+  "h": 84,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 11
+ },
+ "sunflower_dead": {
+  "w": 64,
+  "h": 84,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "grapes_0_seed": {
+  "w": 64,
+  "h": 72,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "grapes_1_sprout": {
+  "w": 64,
+  "h": 72,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "grapes_2_growing": {
+  "w": 64,
+  "h": 72,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 10
+ },
+ "grapes_3_mature": {
+  "w": 64,
+  "h": 72,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "grapes_4_ripe": {
+  "w": 64,
+  "h": 72,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 13
+ },
+ "grapes_ripe_sway": {
+  "w": 64,
+  "h": 72,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 13
+ },
+ "grapes_dead": {
+  "w": 64,
+  "h": 72,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "cotton_0_seed": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "cotton_1_sprout": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "cotton_2_growing": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "cotton_3_mature": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "cotton_4_ripe": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 11
+ },
+ "cotton_ripe_sway": {
+  "w": 64,
+  "h": 60,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 11
+ },
+ "cotton_dead": {
+  "w": 64,
+  "h": 60,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "icon_wheat": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "seeds_wheat": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_corn": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "seeds_corn": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_tomato": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "seeds_tomato": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_carrot": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "seeds_carrot": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_potato": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "seeds_potato": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "icon_pumpkin": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "seeds_pumpkin": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_strawberry": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "seeds_strawberry": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_cabbage": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "seeds_cabbage": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_sunflower": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "seeds_sunflower": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "icon_grapes": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "seeds_grapes": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_rice": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "seeds_rice": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_cotton": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 5
+ },
+ "seeds_cotton": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_lettuce": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 6
+ },
+ "seeds_lettuce": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_onion": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 8
+ },
+ "seeds_onion": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "icon_pepper": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 7
+ },
+ "seeds_pepper": {
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "durations": [
+   100
+  ],
+  "colors": 9
+ },
+ "fx_water_splash": {
+  "w": 64,
+  "h": 56,
+  "frames": 6,
+  "durations": [
+   70,
+   70,
+   80,
+   90,
+   100,
+   110
+  ],
+  "colors": 4
+ },
+ "fx_ready_sparkle": {
+  "w": 16,
+  "h": 24,
+  "frames": 6,
+  "durations": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   160
+  ],
+  "colors": 5
+ },
+ "weeds": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 12
+ },
+ "weeds_overlay": {
+  "w": 64,
+  "h": 56,
+  "frames": 4,
+  "durations": [
+   260,
+   200,
+   260,
+   200
+  ],
+  "colors": 8
+ }
+}

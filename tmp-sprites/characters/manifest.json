@@ -1,0 +1,1166 @@
+{
+ "farmer_m_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 14
+ },
+ "farmer_m_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 14
+ },
+ "farmer_m_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 14
+ },
+ "farmer_m_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 14
+ },
+ "farmer_f_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 14
+ },
+ "farmer_f_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 14
+ },
+ "farmer_f_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 14
+ },
+ "farmer_f_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 14
+ },
+ "child_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 14
+ },
+ "child_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 14
+ },
+ "child_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 14
+ },
+ "child_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 14
+ },
+ "elder_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 15
+ },
+ "elder_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 15
+ },
+ "elder_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 15
+ },
+ "elder_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 15
+ },
+ "merchant_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 14
+ },
+ "merchant_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 14
+ },
+ "merchant_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 14
+ },
+ "merchant_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 14
+ },
+ "blacksmith_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 11
+ },
+ "blacksmith_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 11
+ },
+ "blacksmith_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 11
+ },
+ "blacksmith_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 11
+ },
+ "baker_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 12
+ },
+ "baker_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 12
+ },
+ "baker_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 12
+ },
+ "baker_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 12
+ },
+ "fisher_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 13
+ },
+ "fisher_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 13
+ },
+ "fisher_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 13
+ },
+ "fisher_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 13
+ },
+ "shepherd_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 11
+ },
+ "shepherd_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 11
+ },
+ "shepherd_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 11
+ },
+ "shepherd_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 11
+ },
+ "beekeeper_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 10
+ },
+ "beekeeper_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 10
+ },
+ "beekeeper_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 10
+ },
+ "beekeeper_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 10
+ },
+ "miller_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 12
+ },
+ "miller_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 12
+ },
+ "miller_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 12
+ },
+ "miller_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 12
+ },
+ "kid_with_dog_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 14
+ },
+ "kid_with_dog_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 14
+ },
+ "kid_with_dog_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 14
+ },
+ "kid_with_dog_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 14
+ },
+ "mayor_idle_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 12
+ },
+ "mayor_idle_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   400,
+   200,
+   400,
+   200
+  ],
+  "colors": 12
+ },
+ "mayor_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 12
+ },
+ "mayor_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "colors": 12
+ },
+ "farmer_m_hoe_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   140,
+   110,
+   160,
+   80,
+   180,
+   140
+  ],
+  "colors": 16
+ },
+ "farmer_m_hoe_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   140,
+   110,
+   160,
+   80,
+   180,
+   140
+  ],
+  "colors": 16
+ },
+ "farmer_m_chop_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   140,
+   110,
+   160,
+   80,
+   180,
+   160
+  ],
+  "colors": 16
+ },
+ "farmer_m_chop_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   140,
+   110,
+   160,
+   80,
+   180,
+   160
+  ],
+  "colors": 16
+ },
+ "farmer_m_water_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 15
+ },
+ "farmer_m_water_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 15
+ },
+ "farmer_m_plant_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   150,
+   150,
+   110,
+   110,
+   110,
+   180
+  ],
+  "colors": 14
+ },
+ "farmer_m_plant_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   150,
+   150,
+   110,
+   110,
+   110,
+   180
+  ],
+  "colors": 14
+ },
+ "farmer_m_harvest_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   160,
+   160,
+   120,
+   140,
+   260,
+   160
+  ],
+  "colors": 15
+ },
+ "farmer_m_harvest_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   160,
+   160,
+   120,
+   140,
+   260,
+   160
+  ],
+  "colors": 15
+ },
+ "farmer_m_fish_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 8,
+  "durations": [
+   200,
+   120,
+   160,
+   80,
+   80,
+   140,
+   300,
+   300
+  ],
+  "colors": 14
+ },
+ "farmer_m_fish_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 8,
+  "durations": [
+   200,
+   120,
+   160,
+   80,
+   80,
+   140,
+   300,
+   300
+  ],
+  "colors": 14
+ },
+ "farmer_m_carry_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 15
+ },
+ "farmer_m_carry_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 15
+ },
+ "farmer_m_sit_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   450,
+   250,
+   450,
+   250
+  ],
+  "colors": 14
+ },
+ "farmer_m_sit_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   450,
+   250,
+   450,
+   250
+  ],
+  "colors": 14
+ },
+ "farmer_m_wave_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   160,
+   160,
+   160,
+   160
+  ],
+  "colors": 12
+ },
+ "farmer_m_wave_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   160,
+   160,
+   160,
+   160
+  ],
+  "colors": 12
+ },
+ "farmer_f_hoe_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   140,
+   110,
+   160,
+   80,
+   180,
+   140
+  ],
+  "colors": 16
+ },
+ "farmer_f_hoe_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   140,
+   110,
+   160,
+   80,
+   180,
+   140
+  ],
+  "colors": 16
+ },
+ "farmer_f_chop_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   140,
+   110,
+   160,
+   80,
+   180,
+   160
+  ],
+  "colors": 16
+ },
+ "farmer_f_chop_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   140,
+   110,
+   160,
+   80,
+   180,
+   160
+  ],
+  "colors": 16
+ },
+ "farmer_f_water_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 16
+ },
+ "farmer_f_water_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   130,
+   130,
+   130,
+   130
+  ],
+  "colors": 16
+ },
+ "farmer_f_plant_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   150,
+   150,
+   110,
+   110,
+   110,
+   180
+  ],
+  "colors": 15
+ },
+ "farmer_f_plant_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   150,
+   150,
+   110,
+   110,
+   110,
+   180
+  ],
+  "colors": 15
+ },
+ "farmer_f_harvest_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   160,
+   160,
+   120,
+   140,
+   260,
+   160
+  ],
+  "colors": 14
+ },
+ "farmer_f_harvest_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   160,
+   160,
+   120,
+   140,
+   260,
+   160
+  ],
+  "colors": 14
+ },
+ "farmer_f_fish_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 8,
+  "durations": [
+   200,
+   120,
+   160,
+   80,
+   80,
+   140,
+   300,
+   300
+  ],
+  "colors": 16
+ },
+ "farmer_f_fish_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 8,
+  "durations": [
+   200,
+   120,
+   160,
+   80,
+   80,
+   140,
+   300,
+   300
+  ],
+  "colors": 16
+ },
+ "farmer_f_carry_walk_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 16
+ },
+ "farmer_f_carry_walk_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 6,
+  "durations": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "colors": 16
+ },
+ "farmer_f_sit_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   450,
+   250,
+   450,
+   250
+  ],
+  "colors": 15
+ },
+ "farmer_f_sit_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   450,
+   250,
+   450,
+   250
+  ],
+  "colors": 15
+ },
+ "farmer_f_wave_se": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   160,
+   160,
+   160,
+   160
+  ],
+  "colors": 13
+ },
+ "farmer_f_wave_sw": {
+  "w": 32,
+  "h": 48,
+  "frames": 4,
+  "durations": [
+   160,
+   160,
+   160,
+   160
+  ],
+  "colors": 13
+ }
+}

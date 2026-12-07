@@ -6,7 +6,7 @@ const MAP_RADIUS := 12
 
 enum Ground { GRASS, MEADOW, DIRT, SAND, STONE, COBBLE, FARMPATH, FARMPATH_NE, TILLED, TILLED_WET }
 
-const TREE_SHEET := "res://assets/sprites/props/tree_%s_summer.png"
+const TREE_SHEET := "res://assets/sprites/props/tree_%s.png"
 const TREE_SIZE := Vector2i(64, 88)
 const TREE_MS := [220, 180, 220, 180]
 const TREE_KINDS := ["oak", "apple", "pine"]

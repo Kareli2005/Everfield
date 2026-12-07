@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_script"]
 [ext_resource type="TileSet" path="res://resources/ground_tileset.tres" id="2_tileset"]
+[ext_resource type="Theme" path="res://resources/ui_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/hills_far.png" id="4_far"]
+[ext_resource type="Texture2D" path="res://assets/ui/hills_near.png" id="5_near"]
 
 [sub_resource type="Gradient" id="Gradient_sky"]
 offsets = PackedFloat32Array(0, 1)
@@ -19,6 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_theme")
 script = ExtResource("1_script")
 
 [node name="Sky" type="TextureRect" parent="."]
@@ -31,13 +35,42 @@ grow_vertical = 2
 texture = SubResource("GradientTexture2D_sky")
 expand_mode = 1
 
+[node name="SkyDecor" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="HillsFar" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_far")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="HillsNear" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("5_near")
+expand_mode = 1
+stretch_mode = 1
+
 [node name="World" type="Node2D" parent="."]
 unique_name_in_owner = true
-y_sort_enabled = true
 
 [node name="Ground" type="TileMapLayer" parent="World"]
 unique_name_in_owner = true
-z_index = -1
 tile_set = ExtResource("2_tileset")
 
 [node name="Entities" type="Node2D" parent="World"]
@@ -80,30 +113,30 @@ theme_override_constants/separation = 6
 
 [node name="ContinueButton" type="Button" parent="Margin/Column/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(130, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Continue"
 
 [node name="NewGameButton" type="Button" parent="Margin/Column/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(130, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "New Game"
 
 [node name="SettingsButton" type="Button" parent="Margin/Column/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(130, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Settings"
 
 [node name="CreditsButton" type="Button" parent="Margin/Column/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(130, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Credits"
 
 [node name="QuitButton" type="Button" parent="Margin/Column/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(130, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Quit"

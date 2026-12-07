@@ -12,3 +12,6 @@
 - Write minimal comments: only add brief comments for non-obvious isometric math, tricky workarounds, or critical business/game logic.
 - Do not write verbose docstrings (`##` blocks), banner headers, or line-by-line comments explaining obvious code.
 - Preserve existing code formatting and structure; only modify what is requested.
+
+## Sprites & Art Assets
+- Never create or edit images directly in `assets/`. Build them in `tmp-sprites/`, show them to me, and move them into `assets/` only after I approve. Follow the `sprites` skill (`.claude/skills/sprites/SKILL.md`).

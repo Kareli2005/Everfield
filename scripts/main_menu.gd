@@ -4,7 +4,7 @@ const GAME_SCENE := "res://scenes/main.tscn"
 const SETTINGS_SCENE := preload("res://scenes/settings_menu.tscn")
 
 const ISLAND_RADIUS := 3
-const BUTTONS_WIDTH := 170.0
+const BUTTONS_WIDTH := 176.0
 const ISLAND_CENTER_Y := 0.62
 
 enum Ground { GRASS, MEADOW, FARMPATH = 6 }
@@ -12,7 +12,7 @@ enum Ground { GRASS, MEADOW, FARMPATH = 6 }
 const ANIMAL_SHEET := "res://assets/sprites/animals/%s_%s_%s.png"
 const ANIMAL_IDLE_MS := [400, 220, 160, 300]
 
-const TREE_SHEET := "res://assets/sprites/props/tree_%s_summer.png"
+const TREE_SHEET := "res://assets/sprites/props/tree_%s.png"
 const TREE_SIZE := Vector2i(64, 88)
 const TREE_MS := [220, 180, 220, 180]
 const TREES := {
@@ -41,11 +41,17 @@ const SLEEPING_CAT_TILE := Vector2i(2, -1)
 const FARMER_TILE := Vector2i(0, 1)
 const HAY_TILE := Vector2i(-2, -1)
 
+const CLOUD_SHEET := "res://assets/sprites/weather/cloud_%s.png"
+const CLOUDS := {"large": Vector2i(64, 32), "medium": Vector2i(48, 24), "small": Vector2i(32, 16)}
+const CLOUD_COUNT := 7
+
 var _occupied := {}
+var _sun := AnimatedSprite2D.new()
 
 @onready var ground: TileMapLayer = %Ground
 @onready var entities: Node2D = %Entities
 @onready var world: Node2D = %World
+@onready var sky_decor: Node2D = %SkyDecor
 @onready var continue_button: Button = %ContinueButton
 @onready var new_game_button: Button = %NewGameButton
 @onready var settings_button: Button = %SettingsButton
@@ -57,6 +63,7 @@ var _credits_dialog := AcceptDialog.new()
 
 
 func _ready() -> void:
+	_spawn_sky()
 	_paint_island()
 	_spawn_scenery()
 	_spawn_animals()
@@ -64,6 +71,31 @@ func _ready() -> void:
 	_setup_dialogs()
 	_layout_world()
 	resized.connect(_layout_world)
+
+
+func _spawn_sky() -> void:
+	var sun_frames := SpriteFrames.new()
+	sun_frames.remove_animation("default")
+	SpriteSheet.add_animation(sun_frames, "shine", load("res://assets/sprites/weather/hud_sun.png"), Vector2i(16, 16), [250])
+	_sun.sprite_frames = sun_frames
+	_sun.scale = Vector2(4, 4)
+	sky_decor.add_child(_sun)
+	_sun.play("shine")
+
+	var view := get_viewport_rect().size
+	var kinds := CLOUDS.keys()
+	for i in CLOUD_COUNT:
+		var kind: String = kinds[i % kinds.size()]
+		var frames := SpriteFrames.new()
+		frames.remove_animation("default")
+		SpriteSheet.add_animation(frames, "drift", load(CLOUD_SHEET % kind), CLOUDS[kind], [350])
+		var cloud := Cloud.new()
+		cloud.sprite_frames = frames
+		cloud.scale = Vector2(2, 2)
+		cloud.speed = randf_range(3.0, 10.0)
+		cloud.position = Vector2(randf_range(0, view.x), randf_range(20, 170))
+		sky_decor.add_child(cloud)
+		cloud.play("drift")
 
 
 func _paint_island() -> void:
@@ -82,7 +114,7 @@ func _spawn_scenery() -> void:
 		var sheet: String = FLOWER_SHEET % FLOWERS[tile]
 		_loop_sprite(sheet, Vector2i(FLOWER_WIDTH, load(sheet).get_height()), FLOWER_MS, tile)
 	_static_sprite("res://assets/sprites/props/hay_bale.png", HAY_TILE)
-	_loop_sprite("res://assets/sprites/buildings/cottage_summer.png", Vector2i(128, 108), [140], COTTAGE_TILE)
+	_loop_sprite("res://assets/sprites/buildings/cottage.png", Vector2i(128, 108), [140], COTTAGE_TILE)
 	_loop_sprite("res://assets/sprites/props/campfire.png", Vector2i(34, 34), [110, 100, 120, 100], CAMPFIRE_TILE)
 	_loop_sprite(ANIMAL_SHEET % ["cat", "sleep", "se"], Vector2i(32, 32), [600, 500, 600, 500], SLEEPING_CAT_TILE)
 	_loop_sprite("res://assets/sprites/characters/farmer_f_wave_se.png", Vector2i(32, 48), [160], FARMER_TILE)
@@ -170,7 +202,10 @@ func _claim_tile(from: Vector2i, to: Vector2i) -> bool:
 
 func _layout_world() -> void:
 	var view := get_viewport_rect().size
-	world.position = Vector2(BUTTONS_WIDTH + (view.x - BUTTONS_WIDTH) / 2.0, view.y * ISLAND_CENTER_Y)
+	var island_center := Vector2(BUTTONS_WIDTH + (view.x - BUTTONS_WIDTH) / 2.0, view.y * ISLAND_CENTER_Y)
+	# Tile (0, 0) is not at the layer origin, so offset to put it at the island center
+	world.position = island_center - ground.map_to_local(Vector2i.ZERO)
+	_sun.position = Vector2(view.x - 64, 56)
 
 
 func _setup_buttons() -> void:
@@ -258,6 +293,18 @@ class Wanderer:
 		_facing = "se" if _target.x >= position.x else "sw"
 		_moving = true
 		play("walk_" + _facing)
+
+
+class Cloud:
+	extends AnimatedSprite2D
+
+	var speed := 5.0
+
+	func _process(delta: float) -> void:
+		position.x += speed * delta
+		var width := get_viewport_rect().size.x
+		if position.x > width + 80.0:
+			position.x = -80.0
 
 
 class Flutterer:
