@@ -5,7 +5,7 @@ signal save_loaded(data: Dictionary)
 const SAVE_PATH := "user://savegame.json"
 const TEMP_PATH := "user://savegame.json.tmp"
 const SAVE_VERSION := 1
-const STARTING_COINS := 500
+const STARTING_COINS := 50000000000000
 
 var data := _new_data()
 

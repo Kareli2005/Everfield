@@ -11,7 +11,7 @@ var size := 1
 var flipped := false:
 	set(value):
 		flipped = value
-		node.scale.x = -1.0 if value else 1.0
+		node.scale.x = absf(node.scale.x) * (-1.0 if value else 1.0)
 
 
 func _init(object_id: String, object_node: Node2D, object_sprite: AnimatedSprite2D, start_tile: Vector2i, footprint_size := 1) -> void:

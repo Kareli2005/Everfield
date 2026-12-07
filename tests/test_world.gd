@@ -9,9 +9,9 @@ func test_ground_runs_from_grass_to_beach_to_sea() -> void:
 	var last := Land.last_tile()
 	var shore: int = last + world.BEACH_WIDTH + 1
 	for x in [first, 0, last]:
-		check_equal(_ground(world, Vector2i(x, first)), world.Ground.GRASS, "far side")
-		check_equal(_ground(world, Vector2i(x, last)), world.Ground.GRASS, "last land")
-		check_equal(_ground(world, Vector2i(x, last + 1)), world.Ground.SAND, "beach")
+		check(_ground(world, Vector2i(x, first)) in world.GRASSES, "far side")
+		check(_ground(world, Vector2i(x, last)) in world.GRASSES, "last land")
+		check(_ground(world, Vector2i(x, last + 1)) in [world.Ground.SAND, world.Ground.SAND_SHELLS], "beach")
 		check_equal(_ground(world, Vector2i(x, shore)), world.Ground.SHORELINE, "shoreline")
 		check_equal(_ground(world, Vector2i(x, shore + 1)), world.Ground.SEA, "sea")
 	check_equal(_ground(world, Vector2i(first - world.BORDER - 1, 0)), -1, "past the scenery")
@@ -40,6 +40,8 @@ func test_tile_art_lines_up_with_its_cell() -> void:
 		var walls := source.texture_region_size.y - tile_set.tile_size.y
 		var origin: Vector2i = source.get_tile_data(Vector2i.ZERO, 0).texture_origin
 		check_equal(origin.y, -walls / 2, "texture origin of source %d" % i)
+	var world := open_scene(GAME_SCENE)
+	check(world.tile_size().is_equal_approx(Vector2(48, 24)), "tiles are %s in the world" % world.tile_size())
 
 
 func test_trees_stay_on_grass_and_clear_of_the_house() -> void:
@@ -48,7 +50,7 @@ func test_trees_stay_on_grass_and_clear_of_the_house() -> void:
 	check(trees.size() > 300, "expected a forest, found %d trees" % trees.size())
 	for tree_sprite in trees:
 		var tile: Vector2i = world.world_to_tile(tree_sprite.position)
-		check_equal(_ground(world, tile), world.Ground.GRASS, "tree at %s" % tile)
+		check(_ground(world, tile) in world.GRASSES, "tree at %s" % tile)
 		check(Land.plot_of(tile) != Land.HOME, "tree on the home plot at %s" % tile)
 
 
@@ -61,9 +63,9 @@ func test_trees_do_not_animate() -> void:
 
 func test_sprite_frame_sizes_match_the_manifests() -> void:
 	var world := open_scene(GAME_SCENE)
-	check_equal(world.HOUSE_SIZE, _manifest_size("buildings", "farmhouse"), "house")
+	check_equal(world.HOUSE_SIZE * world.ART_SCALE, _manifest_size("buildings", "farmhouse"), "house")
 	for kind in world.TREE_KINDS:
-		check_equal(world.TREE_SIZE, _manifest_size("props", "tree_" + kind), kind)
+		check_equal(world.TREE_SIZE * world.ART_SCALE, _manifest_size("props", "tree_" + kind), kind)
 
 
 func _manifest_size(category: String, sprite: String) -> Vector2i:
@@ -75,7 +77,7 @@ func _manifest_size(category: String, sprite: String) -> Vector2i:
 func test_only_the_house_and_trees_are_placed() -> void:
 	var world := open_scene(GAME_SCENE)
 	var houses: Array = world.entities.get_children().filter(
-		func(node: Node) -> bool: return _sheet_of(node) == world.HOUSE_SHEET)
+		func(node: Node) -> bool: return _sheet_of(node) == world.HOUSE_ART)
 	check_equal(houses.size(), 1, "house count")
 	var others: Array = world.entities.get_children().filter(
 		func(node: Node) -> bool: return not node is Sprite2D and _sheet_of(node).is_empty())
@@ -96,7 +98,7 @@ func test_camera_stops_at_the_map_but_reaches_every_corner() -> void:
 	var world := open_scene(GAME_SCENE)
 	var camera: Camera2D = world.camera
 	var cells: Rect2i = world.play_area()
-	var half_tile := Vector2(world.ground_layer.tile_set.tile_size) / 2.0
+	var half_tile: Vector2 = world.tile_size() / 2.0
 	var last := cells.end - Vector2i.ONE
 	# Each corner is the outer tip of a corner tile
 	var corners := {
@@ -145,5 +147,4 @@ func _sheet_of(node: Node) -> String:
 	if not node is AnimatedSprite2D:
 		return ""
 	var frames: SpriteFrames = node.sprite_frames
-	var texture: AtlasTexture = frames.get_frame_texture(frames.get_animation_names()[0], 0)
-	return texture.atlas.resource_path
+	return frames.get_frame_texture(frames.get_animation_names()[0], 0).resource_path

@@ -16,17 +16,20 @@ const GRID_COLOR := Color(0, 0, 0, 0.22)
 const PLACE_FILL := Color(0.3, 1, 0.35, 0.4)
 const BLOCKED_FILL := Color(1, 0.25, 0.2, 0.45)
 
-enum Ground { GRASS, MEADOW, DIRT, SAND, STONE, COBBLE, FARMPATH, FARMPATH_NE, TILLED, TILLED_WET, SEA, SHORELINE }
+enum Ground { GRASS, GRASS_FLOWERS, GRASS_PEBBLE, GRASS_BLOOMS, SAND, SAND_SHELLS, SEA, SHORELINE }
+const GRASSES := [Ground.GRASS, Ground.GRASS_FLOWERS, Ground.GRASS_PEBBLE, Ground.GRASS_BLOOMS]
 
-const HOUSE_SHEET := "res://assets/sprites/buildings/farmhouse.png"
+# World art is drawn this many times larger than it appears, so it stays sharp when zoomed
+const ART_SCALE := 6
+
+const HOUSE_ART := "res://assets/sprites/buildings/farmhouse.png"
 const HOUSE_SIZE := Vector2i(144, 105)
-const HOUSE_MS := [140]
 const HOUSE_TILE := Vector2i(0, 0)
 # The house covers 3x3 tiles, so its bottom corner is 36px below the middle tile
 const HOUSE_FOOTPRINT := 3
 const HOUSE_BASE := 36
 
-const TREE_SHEET := "res://assets/sprites/props/tree_%s.png"
+const TREE_ART := "res://assets/sprites/props/tree_%s.png"
 const TREE_SIZE := Vector2i(48, 66)
 const TREE_KINDS := ["oak", "apple", "pine", "birch"]
 const FOREST_DEPTH := 4
@@ -79,6 +82,8 @@ func _paint_ground() -> void:
 	for x in range(painted.position.x, painted.end.x):
 		for y in range(painted.position.y, painted.end.y):
 			var ground := _ground_at(y)
+			if ground == Ground.GRASS or ground == Ground.SAND:
+				ground = _variant_of(ground, Vector2i(x, y))
 			# The shoreline art faces +x, so it is mirrored to face the sea at +y
 			var flip := TileSetAtlasSource.TRANSFORM_FLIP_H if ground == Ground.SHORELINE else 0
 			ground_layer.set_cell(Vector2i(x, y), ground, Vector2i.ZERO, flip)
@@ -93,6 +98,25 @@ func _ground_at(y: int) -> Ground:
 	if past_land > 0:
 		return Ground.SAND
 	return Ground.GRASS
+
+
+# Mostly the plain tile, with details scattered so the repeats are less visible
+func _variant_of(ground: Ground, cell: Vector2i) -> Ground:
+	var roll := hash(cell * 7) % 100
+	if ground == Ground.SAND:
+		return Ground.SAND_SHELLS if roll < 8 else Ground.SAND
+	if roll < 4:
+		return Ground.GRASS_BLOOMS
+	if roll < 10:
+		return Ground.GRASS_FLOWERS
+	if roll < 18:
+		return Ground.GRASS_PEBBLE
+	return Ground.GRASS
+
+
+# The size of a tile in the world, as the layer shrinks its larger art
+func tile_size() -> Vector2:
+	return Vector2(ground_layer.tile_set.tile_size) * ground_layer.scale
 
 
 func _setup_land_overlay() -> void:
@@ -150,7 +174,7 @@ func _plot_outline(plot: Vector2i) -> PackedVector2Array:
 
 
 func _outline(tiles: Rect2i) -> PackedVector2Array:
-	var half := Vector2(ground_layer.tile_set.tile_size) / 2.0
+	var half := tile_size() / 2.0
 	var top := _land_overlay.to_local(tile_to_world(tiles.position)) - Vector2(0, half.y)
 	var along_x := Vector2(half.x, half.y) * tiles.size.x
 	var along_y := Vector2(-half.x, half.y) * tiles.size.y
@@ -164,14 +188,9 @@ func _unlock_plot(plot: Vector2i) -> void:
 
 
 func _spawn_house() -> void:
-	var frames := SpriteFrames.new()
-	frames.remove_animation("default")
-	SpriteSheet.add_animation(frames, "smoke", load(HOUSE_SHEET), HOUSE_SIZE, HOUSE_MS)
 	var house := AnimatedSprite2D.new()
-	house.sprite_frames = frames
-	house.centered = false
-	house.offset = Vector2(-HOUSE_SIZE.x / 2.0, -HOUSE_SIZE.y + HOUSE_BASE)
-	house.autoplay = "smoke"
+	house.sprite_frames = _still_frames(load(HOUSE_ART))
+	_fit_art(house, Vector2(-HOUSE_SIZE.x / 2.0, -HOUSE_SIZE.y + HOUSE_BASE))
 	entities.add_child(house)
 	editor.add(FarmObject.new("house", house, house, HOUSE_TILE, HOUSE_FOOTPRINT))
 
@@ -180,10 +199,7 @@ func _spawn_trees() -> void:
 	var first := Land.first_tile()
 	var last := Land.last_tile()
 	for kind in TREE_KINDS:
-		var frames := SpriteFrames.new()
-		frames.remove_animation("default")
-		SpriteSheet.add_animation(frames, "still", load(TREE_SHEET % kind), TREE_SIZE, [1000])
-		_tree_frames[kind] = frames
+		_tree_frames[kind] = _still_frames(load(TREE_ART % kind))
 	for x in range(first, last + 1):
 		for y in range(first, last + 1):
 			var tile := Vector2i(x, y)
@@ -198,8 +214,7 @@ func _spawn_trees() -> void:
 func _add_tree(tile: Vector2i, kind: String) -> void:
 	var tree := AnimatedSprite2D.new()
 	tree.sprite_frames = _tree_frames[kind]
-	tree.centered = false
-	tree.offset = TREE_OFFSET
+	_fit_art(tree, TREE_OFFSET)
 	entities.add_child(tree)
 	var object := FarmObject.new("tree:" + SaveManager.tile_key(tile), tree, tree, tile)
 	editor.add(object)
@@ -221,12 +236,24 @@ func _spawn_border_trees() -> void:
 				continue
 			var kind: String = TREE_KINDS[roll % TREE_KINDS.size()]
 			var tree := Sprite2D.new()
-			tree.texture = _tree_frames[kind].get_frame_texture("still", 0)
-			tree.centered = false
-			tree.offset = TREE_OFFSET
+			tree.texture = _tree_frames[kind].get_frame_texture("default", 0)
+			_fit_art(tree, TREE_OFFSET)
 			tree.position = tile_to_world(tile)
 			tree.modulate = LOCKED_TINT
 			entities.add_child(tree)
+
+
+func _still_frames(texture: Texture2D) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	frames.add_frame("default", texture)
+	return frames
+
+
+# Places large art by its in-game offset; takes either sprite type
+func _fit_art(sprite: Node2D, offset: Vector2) -> void:
+	sprite.centered = false
+	sprite.offset = offset * ART_SCALE
+	sprite.scale = Vector2.ONE / ART_SCALE
 
 
 # A click is a press and release in the same spot, so dragging never counts as one
@@ -240,7 +267,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			editor.click(get_global_mouse_position())
 			return
 		var tile := world_to_tile(get_global_mouse_position())
-		if ground_layer.get_cell_source_id(tile) == Ground.GRASS:
+		if ground_layer.get_cell_source_id(tile) in GRASSES:
 			shop.offer(Land.plot_of(tile))
 
 
@@ -270,7 +297,7 @@ func _draw_hover() -> void:
 
 func _draw_diamond(tile: Vector2i, fill: Color) -> void:
 	var center := _hover_overlay.to_local(tile_to_world(tile))
-	var half := Vector2(ground_layer.tile_set.tile_size) / 2.0
+	var half := tile_size() / 2.0
 	var diamond := PackedVector2Array([
 		center + Vector2(0, -half.y),
 		center + Vector2(half.x, 0),

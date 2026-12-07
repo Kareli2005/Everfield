@@ -155,11 +155,7 @@ func _drop() -> void:
 
 
 func _settle(object: FarmObject) -> void:
-	var at: Vector2 = _world.tile_to_world(object.tile)
-	if object.node is Player:
-		object.node.place(object.tile, at)
-	else:
-		object.node.position = at
+	object.node.position = _world.tile_to_world(object.tile)
 
 
 func _occupy(object: FarmObject, owner_object: FarmObject) -> void:

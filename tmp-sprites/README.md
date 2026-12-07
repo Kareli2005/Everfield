@@ -8,3 +8,5 @@ Spec (all agents follow it):
 - Animations: 2-8 frames, durations in ms, loops seamlessly.
 - Build with `tools/gv.py` (`Sprite`, `iso_box`, `diamond`, `outline`, `save`). Scripts live in `<category>/_src/`.
 - The interface is smooth SVG, not pixel art: `ui/_src/ui_hd.py` writes `ui/hd/`, imported as DPITexture. `ui/_src/build_theme.gd` rebuilds the theme.
+- Detailed world art (ground, sea, farmhouse, trees): `tools/world_detail.py` and `tools/world_water.py` write SVGs, `tools/build_world.gd` renders them at six times the in-game size.
+- The game uses no pixel art. The pixel sprites kept in the category folders are for reference only.

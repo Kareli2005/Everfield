@@ -1,97 +1,7 @@
 {
- "grass": {
-  "w": 48,
-  "h": 30,
-  "frames": 1,
-  "durations": [
-   100
-  ],
-  "colors": 8
- },
- "meadow": {
-  "w": 48,
-  "h": 30,
-  "frames": 1,
-  "durations": [
-   100
-  ],
-  "colors": 13
- },
- "dirt": {
-  "w": 48,
-  "h": 30,
-  "frames": 1,
-  "durations": [
-   100
-  ],
-  "colors": 8
- },
- "sand": {
-  "w": 48,
-  "h": 30,
-  "frames": 1,
-  "durations": [
-   100
-  ],
-  "colors": 10
- },
- "stone": {
-  "w": 48,
-  "h": 30,
-  "frames": 1,
-  "durations": [
-   100
-  ],
-  "colors": 5
- },
- "cobble": {
-  "w": 48,
-  "h": 30,
-  "frames": 1,
-  "durations": [
-   100
-  ],
-  "colors": 9
- },
- "farmpath": {
-  "w": 48,
-  "h": 30,
-  "frames": 1,
-  "durations": [
-   100
-  ],
-  "colors": 11
- },
- "farmpath_ne": {
-  "w": 48,
-  "h": 30,
-  "frames": 1,
-  "durations": [
-   100
-  ],
-  "colors": 12
- },
- "tilled": {
-  "w": 48,
-  "h": 30,
-  "frames": 1,
-  "durations": [
-   100
-  ],
-  "colors": 5
- },
- "tilled_wet": {
-  "w": 48,
-  "h": 30,
-  "frames": 1,
-  "durations": [
-   100
-  ],
-  "colors": 7
- },
  "sea": {
-  "w": 48,
-  "h": 30,
+  "w": 288,
+  "h": 180,
   "frames": 6,
   "durations": [
    140,
@@ -100,12 +10,11 @@
    140,
    140,
    140
-  ],
-  "colors": 6
+  ]
  },
  "shoreline": {
-  "w": 48,
-  "h": 30,
+  "w": 288,
+  "h": 180,
   "frames": 6,
   "durations": [
    140,
@@ -114,86 +23,54 @@
    140,
    140,
    140
-  ],
-  "colors": 12
+  ]
  },
- "water": {
-  "w": 48,
-  "h": 30,
-  "frames": 6,
-  "durations": [
-   140,
-   140,
-   140,
-   140,
-   140,
-   140
-  ],
-  "colors": 9
- },
- "pond_se": {
-  "w": 48,
-  "h": 30,
-  "frames": 6,
-  "durations": [
-   140,
-   140,
-   140,
-   140,
-   140,
-   140
-  ],
-  "colors": 14
- },
- "pond_sw": {
-  "w": 48,
-  "h": 30,
-  "frames": 6,
-  "durations": [
-   140,
-   140,
-   140,
-   140,
-   140,
-   140
-  ],
-  "colors": 13
- },
- "pond_corner": {
-  "w": 48,
-  "h": 30,
-  "frames": 6,
-  "durations": [
-   140,
-   140,
-   140,
-   140,
-   140,
-   140
-  ],
-  "colors": 14
- },
- "pond_inner": {
-  "w": 48,
-  "h": 30,
-  "frames": 6,
-  "durations": [
-   140,
-   140,
-   140,
-   140,
-   140,
-   140
-  ],
-  "colors": 12
- },
- "cliff": {
-  "w": 48,
-  "h": 42,
+ "grass_0": {
+  "w": 288,
+  "h": 180,
   "frames": 1,
   "durations": [
    100
-  ],
-  "colors": 9
+  ]
+ },
+ "grass_1": {
+  "w": 288,
+  "h": 180,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "grass_2": {
+  "w": 288,
+  "h": 180,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "grass_3": {
+  "w": 288,
+  "h": 180,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "sand_0": {
+  "w": 288,
+  "h": 180,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "sand_1": {
+  "w": 288,
+  "h": 180,
+  "frames": 1,
+  "durations": [
+   100
+  ]
  }
 }

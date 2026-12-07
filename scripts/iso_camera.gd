@@ -61,7 +61,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _clamp_to_map(world_position: Vector2) -> Vector2:
 	if _ground == null:
 		return world_position
-	var half_tile := Vector2(_ground.tile_set.tile_size) / 2.0
+	var tile_size := Vector2(_ground.tile_set.tile_size) * _ground.scale
+	var half_tile := tile_size / 2.0
 	var origin := _ground.to_global(_ground.map_to_local(Vector2i.ZERO))
 	var offset := (world_position - origin) / half_tile
 	var tile := Vector2(offset.y + offset.x, offset.y - offset.x) / 2.0
@@ -70,7 +71,7 @@ func _clamp_to_map(world_position: Vector2) -> Vector2:
 	var last := Vector2(_limits.end) - Vector2(0.5, 0.5)
 	# Stop short of the edge by about half a screen, keeping the corners reachable
 	var half_view := get_viewport_rect().size / _target_zoom / 2.0
-	var tiles_on_screen := half_view / Vector2(_ground.tile_set.tile_size)
+	var tiles_on_screen := half_view / tile_size
 	var margin := maxf(minf(tiles_on_screen.x, tiles_on_screen.y) - 0.5, 0.0)
 	tile = tile.clamp(first + Vector2(margin, margin), last - Vector2(margin, margin))
 
