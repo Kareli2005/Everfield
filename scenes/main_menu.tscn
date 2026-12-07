@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/ui/backdrop.png" id="2_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/ui/backdrop.svg" id="2_backdrop"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -42,7 +42,9 @@ alignment = 1
 
 [node name="Title" type="Label" parent="Margin/Column"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 52
+theme_override_constants/outline_size = 10
+theme_override_colors/font_outline_color = Color(0.165, 0.102, 0.055, 1)
 theme_override_colors/font_color = Color(0.973, 0.894, 0.478, 1)
 text = "Everfield"
 horizontal_alignment = 1

@@ -1,7 +1,7 @@
 class_name LandShop
 extends CanvasLayer
 
-const COIN_ICON := "res://assets/ui/icon_coin.png"
+const COIN_ICON := "res://assets/ui/icon_coin.svg"
 
 signal bought(plot: Vector2i)
 
@@ -22,7 +22,6 @@ func _ready() -> void:
 	coin.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	row.add_child(coin)
 	row.add_child(coins_label)
-	dialog.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	dialog.title = "Land"
 	dialog.ok_button_text = "Buy"
 	dialog.confirmed.connect(_buy)

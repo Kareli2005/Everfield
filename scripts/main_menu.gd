@@ -41,8 +41,6 @@ func _setup_dialogs() -> void:
 		ProjectSettings.get_setting("application/config/version", "dev"),
 		Engine.get_version_info()["string"],
 	]
-	for dialog in [_confirm_dialog, _credits_dialog]:
-		dialog.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	add_child(_confirm_dialog)
 	add_child(_credits_dialog)
 

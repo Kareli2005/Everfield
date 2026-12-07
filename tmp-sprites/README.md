@@ -7,3 +7,4 @@ Spec (all agents follow it):
 - Each sprite -> `<category>/<name>.ase` (editable, multi-frame) + `.png` sheet (+ `.gif` if animated) + manifest.json entry.
 - Animations: 2-8 frames, durations in ms, loops seamlessly.
 - Build with `tools/gv.py` (`Sprite`, `iso_box`, `diamond`, `outline`, `save`). Scripts live in `<category>/_src/`.
+- The interface is smooth SVG, not pixel art: `ui/_src/ui_hd.py` writes `ui/hd/`, imported as DPITexture. `ui/_src/build_theme.gd` rebuilds the theme.

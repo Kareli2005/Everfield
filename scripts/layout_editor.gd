@@ -4,7 +4,7 @@ extends CanvasLayer
 signal changed
 
 const CARRIED_ALPHA := 0.7
-const ICON := "res://assets/ui/icon_%s.png"
+const ICON := "res://assets/ui/icon_%s.svg"
 
 var active := false
 var selected: FarmObject

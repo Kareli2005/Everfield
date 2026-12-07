@@ -2,30 +2,32 @@ extends SceneTree
 
 # Rebuilds resources/ui_theme.tres: godot --headless --script tmp-sprites/ui/_src/build_theme.gd
 
-const ART := "res://assets/ui/%s.png"
+const ART := "res://assets/ui/%s.svg"
 const TEXT := Color("#f3f1ea")
-const SHADOW := Color("#1c2418")
+const SHADOW := Color("#2a1a0e")
 const DIM := Color("#b3b8c4")
-const SIZE := 16
+const SIZE := 14
 
 var theme := Theme.new()
 
 func _initialize() -> void:
-	theme.default_font = load("res://assets/ui/font.fnt")
+	var font := FontVariation.new()
+	font.variation_embolden = 0.7
+	theme.default_font = font
 	theme.default_font_size = SIZE
 
 	for type in ["Label", "Button", "CheckButton"]:
 		theme.set_color("font_shadow_color", type, SHADOW)
-		theme.set_constant("shadow_offset_x", type, 2)
-		theme.set_constant("shadow_offset_y", type, 2)
+		theme.set_constant("shadow_offset_x", type, 1)
+		theme.set_constant("shadow_offset_y", type, 1)
 	theme.set_color("font_color", "Label", TEXT)
 
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		var art: String = "button" if state == "normal" else "button_" + state
-		theme.set_stylebox(state, "Button", _box(art, 5, 8, 5))
+		theme.set_stylebox(state, "Button", _box(art, 10, 10, 6))
 		theme.set_stylebox(state, "CheckButton", StyleBoxEmpty.new())
-	theme.set_stylebox("focus", "Button", _box("focus", 5, 8, 5))
-	theme.set_stylebox("focus", "CheckButton", _box("focus", 5, 4, 2))
+	theme.set_stylebox("focus", "Button", _box("focus", 10, 10, 6))
+	theme.set_stylebox("focus", "CheckButton", _box("focus", 10, 4, 2))
 	for color in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		theme.set_color(color, "Button", TEXT)
 		theme.set_color(color, "CheckButton", TEXT)
@@ -33,11 +35,15 @@ func _initialize() -> void:
 	theme.set_constant("h_separation", "Button", 6)
 
 	for type in ["PanelContainer", "Panel"]:
-		theme.set_stylebox("panel", type, _box("panel", 5, 8, 6))
-	theme.set_stylebox("panel", "AcceptDialog", _box("panel", 5, 12, 10))
+		theme.set_stylebox("panel", type, _box("panel", 10, 10, 7))
+	# Flat, so the window border is the only frame around a dialog
+	var body := StyleBoxFlat.new()
+	body.bg_color = Color("#614025")
+	body.set_content_margin_all(12)
+	theme.set_stylebox("panel", "AcceptDialog", body)
 
 	# The title bar is drawn by stretching the frame above the window
-	var border := _box("panel", 5, 6, 6)
+	var border := _box("panel", 10, 6, 6)
 	border.expand_margin_top = 28
 	border.expand_margin_left = 3
 	border.expand_margin_right = 3
