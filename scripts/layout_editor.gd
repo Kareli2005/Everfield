@@ -14,6 +14,7 @@ var edit_button := Button.new()
 var rotate_button := Button.new()
 var cancel_button := Button.new()
 var hint := Label.new()
+var bar := HBoxContainer.new()
 
 var _world: Node2D
 var _objects: Array[FarmObject] = []
@@ -26,7 +27,6 @@ func _init(world: Node2D) -> void:
 
 
 func _ready() -> void:
-	var bar := HBoxContainer.new()
 	bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 6)
 	bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -86,6 +86,10 @@ func home_position() -> Vector2:
 	return Vector2.ZERO
 
 
+func is_occupied(tile: Vector2i) -> bool:
+	return _occupied.has(tile)
+
+
 func set_active(value: bool) -> void:
 	cancel()
 	active = value
@@ -134,7 +138,7 @@ func move_preview(tile: Vector2i) -> void:
 
 func can_place(object: FarmObject, tile: Vector2i) -> bool:
 	return object.footprint(tile).all(func(cell: Vector2i) -> bool:
-		return _is_owned_land(cell) and _occupied.get(cell, object) == object)
+		return _is_owned_land(cell) and not Farm.is_tilled(cell) and _occupied.get(cell, object) == object)
 
 
 func place(tile: Vector2i) -> bool:

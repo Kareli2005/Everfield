@@ -1,0 +1,67 @@
+{
+ "carrot_growing": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "carrot_ripe": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "corn_growing": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "corn_ripe": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "potato_growing": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "potato_ripe": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "pumpkin_growing": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "pumpkin_ripe": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "sprout": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "tomato_growing": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "tomato_ripe": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "wheat_growing": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ },
+ "wheat_ripe": {
+  "w": 288,
+  "h": 252,
+  "frames": 1
+ }
+}

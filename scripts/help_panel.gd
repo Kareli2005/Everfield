@@ -8,6 +8,8 @@ const CONTROLS := [
 	["Buy land", "Click a plot next to yours"],
 	["Edit layout", "E, then click an object and a new spot"],
 	["Rotate", "R while carrying an object"],
+	["Tools", "1 Hand, 2 Hoe, 3 Seeds, 4 Water"],
+	["Farming", "Hoe, sow, water, then click ripe crops"],
 	["Menu", "Esc"],
 ]
 

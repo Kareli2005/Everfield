@@ -15,8 +15,9 @@ const CLICK_SLOP := 8.0
 const GRID_COLOR := Color(0, 0, 0, 0.22)
 const PLACE_FILL := Color(0.3, 1, 0.35, 0.4)
 const BLOCKED_FILL := Color(1, 0.25, 0.2, 0.45)
+const LAND_XP := 25
 
-enum Ground { GRASS, GRASS_FLOWERS, GRASS_PEBBLE, GRASS_BLOOMS, SAND, SAND_SHELLS, SEA, SHORELINE }
+enum Ground { GRASS, GRASS_FLOWERS, GRASS_PEBBLE, GRASS_BLOOMS, SAND, SAND_SHELLS, SEA, SHORELINE, SOIL, SOIL_WET }
 const GRASSES := [Ground.GRASS, Ground.GRASS_FLOWERS, Ground.GRASS_PEBBLE, Ground.GRASS_BLOOMS]
 
 # World art is drawn this many times larger than it appears, so it stays sharp when zoomed
@@ -46,11 +47,16 @@ var shop := LandShop.new()
 var editor := LayoutEditor.new(self)
 var pause_menu := PauseMenu.new()
 var hud: Hud
+var farm_view := FarmView.new(self)
+var farm_ui: FarmUi
 var _hover_overlay := Node2D.new()
 var _land_overlay := Node2D.new()
 var _tree_frames := {}
 var _plot_trees := {}
 var _press_position := Vector2.INF
+# A drag that started with a tool or on a ripe crop keeps working over new tiles
+var _working := false
+var _worked_tile := Vector2i.ZERO
 
 
 func _ready() -> void:
@@ -70,6 +76,11 @@ func _ready() -> void:
 	editor.rejected.connect(func() -> void: hud.toast("No room there"))
 	editor.changed.connect(_hover_overlay.queue_redraw)
 	editor.changed.connect(_land_overlay.queue_redraw)
+	add_child(farm_view)
+	farm_ui = FarmUi.new(hud, editor, shop.refresh_coins)
+	add_child(farm_ui)
+	farm_ui.changed.connect(_hover_overlay.queue_redraw)
+	shop.bought.connect(func(_plot: Vector2i) -> void: farm_ui.gain_xp(LAND_XP))
 	camera.limit_to(ground_layer, play_area())
 	camera.focus(tile_to_world(HOUSE_TILE))
 	# Overlay sits above all tiles and sprites so the highlight is never hidden
@@ -198,7 +209,7 @@ func _unlock_plot(plot: Vector2i) -> void:
 func _spawn_house() -> void:
 	var house := AnimatedSprite2D.new()
 	house.sprite_frames = _still_frames(load(HOUSE_ART))
-	_fit_art(house, Vector2(-HOUSE_SIZE.x / 2.0, -HOUSE_SIZE.y + HOUSE_BASE))
+	fit_art(house, Vector2(-HOUSE_SIZE.x / 2.0, -HOUSE_SIZE.y + HOUSE_BASE))
 	entities.add_child(house)
 	editor.add(FarmObject.new("house", house, house, HOUSE_TILE, HOUSE_FOOTPRINT))
 
@@ -222,7 +233,7 @@ func _spawn_trees() -> void:
 func _add_tree(tile: Vector2i, kind: String) -> void:
 	var tree := AnimatedSprite2D.new()
 	tree.sprite_frames = _tree_frames[kind]
-	_fit_art(tree, TREE_OFFSET)
+	fit_art(tree, TREE_OFFSET)
 	entities.add_child(tree)
 	var object := FarmObject.new("tree:" + SaveManager.tile_key(tile), tree, tree, tile)
 	editor.add(object)
@@ -245,7 +256,7 @@ func _spawn_border_trees() -> void:
 			var kind: String = TREE_KINDS[roll % TREE_KINDS.size()]
 			var tree := Sprite2D.new()
 			tree.texture = _tree_frames[kind].get_frame_texture("default", 0)
-			_fit_art(tree, TREE_OFFSET)
+			fit_art(tree, TREE_OFFSET)
 			tree.position = tile_to_world(tile)
 			tree.modulate = LOCKED_TINT
 			entities.add_child(tree)
@@ -258,7 +269,7 @@ func _still_frames(texture: Texture2D) -> SpriteFrames:
 
 
 # Places large art by its in-game offset; takes either sprite type
-func _fit_art(sprite: Node2D, offset: Vector2) -> void:
+func fit_art(sprite: Node2D, offset: Vector2) -> void:
 	sprite.centered = false
 	sprite.offset = offset * ART_SCALE
 	sprite.scale = Vector2.ONE / ART_SCALE
@@ -266,17 +277,89 @@ func _fit_art(sprite: Node2D, offset: Vector2) -> void:
 
 # A click is a press and release in the same spot, so dragging never counts as one
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and _working:
+		var over := world_to_tile(get_global_mouse_position())
+		if over != _worked_tile:
+			work(over, true)
+		return
 	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
 		return
+	var tile := world_to_tile(get_global_mouse_position())
 	if event.pressed:
 		_press_position = event.position
+		_working = not editor.active and (farm_ui.tool != FarmUi.Tool.HAND or Farm.is_ripe(tile))
+		if _working:
+			work(tile, false)
+	elif _working:
+		_working = false
 	elif event.position.distance_to(_press_position) <= CLICK_SLOP:
 		if editor.active:
 			editor.click(get_global_mouse_position())
-			return
-		var tile := world_to_tile(get_global_mouse_position())
-		if ground_layer.get_cell_source_id(tile) in GRASSES:
+		elif Farm.crop_at(tile):
+			hud.toast(farm_ui.describe(tile))
+		elif ground_layer.get_cell_source_id(tile) in GRASSES:
 			shop.offer(Land.plot_of(tile))
+
+
+func work(tile: Vector2i, dragging: bool) -> void:
+	_worked_tile = tile
+	match farm_ui.tool:
+		FarmUi.Tool.HAND:
+			_harvest(tile)
+		FarmUi.Tool.HOE:
+			# Only a deliberate click turns soil back into grass, never a drag
+			if not editor.is_occupied(tile) and Farm.till(tile):
+				farm_view.refresh(tile)
+			elif not dragging and Farm.restore_grass(tile):
+				farm_view.refresh(tile)
+		FarmUi.Tool.SEED:
+			_sow(tile, dragging)
+		FarmUi.Tool.WATER:
+			if Farm.water(tile):
+				farm_view.refresh(tile)
+				farm_view.popup(tile, "Watered")
+	_hover_overlay.queue_redraw()
+
+
+func _harvest(tile: Vector2i) -> void:
+	var id := Farm.harvest(tile)
+	if not id:
+		return
+	farm_view.refresh(tile)
+	farm_view.popup(tile, "+1 %s  +%d XP" % [Crops.ALL[id]["name"], Crops.ALL[id]["xp"]])
+	farm_ui.gain_xp(Crops.ALL[id]["xp"])
+
+
+func _sow(tile: Vector2i, dragging: bool) -> void:
+	var id := farm_ui.seed_id
+	if Farm.plant(tile, id):
+		farm_view.refresh(tile)
+		farm_view.popup(tile, "+%d XP" % Farm.PLANT_XP)
+		farm_ui.gain_xp(Farm.PLANT_XP)
+	elif not dragging:
+		if Farm.seeds_of(id) == 0:
+			hud.toast("No %s seeds. Buy some in the Shop" % Crops.ALL[id]["name"])
+		elif not Farm.is_tilled(tile):
+			hud.toast("Use the hoe on the grass first")
+
+
+# Shows a tile of owned land as grass, soil or watered soil
+func paint_tile(tile: Vector2i) -> void:
+	var ground := _variant_of(Ground.GRASS, tile)
+	if Farm.is_tilled(tile):
+		ground = Ground.SOIL_WET if Farm.is_watered(tile) else Ground.SOIL
+	ground_layer.set_cell(tile, ground, Vector2i.ZERO)
+
+
+func _can_work(tile: Vector2i) -> bool:
+	match farm_ui.tool:
+		FarmUi.Tool.HOE:
+			return Farm.can_till(tile) and not editor.is_occupied(tile)
+		FarmUi.Tool.SEED:
+			return Farm.can_plant(tile, farm_ui.seed_id)
+		FarmUi.Tool.WATER:
+			return Farm.can_water(tile)
+	return Farm.is_ripe(tile)
 
 
 func _process(_delta: float) -> void:
@@ -284,6 +367,7 @@ func _process(_delta: float) -> void:
 	if tile != hovered_tile:
 		hovered_tile = tile
 		_hover_overlay.queue_redraw()
+	farm_ui.status.text = "" if editor.active else farm_ui.describe(tile)
 
 
 func world_to_tile(world_position: Vector2) -> Vector2i:
@@ -300,7 +384,7 @@ func _draw_hover() -> void:
 		for cell in editor.selected.footprint(editor.preview_tile):
 			_draw_diamond(cell, fill)
 	elif play_area().has_point(hovered_tile):
-		_draw_diamond(hovered_tile, HOVER_FILL)
+		_draw_diamond(hovered_tile, PLACE_FILL if _can_work(hovered_tile) else HOVER_FILL)
 
 
 func _draw_diamond(tile: Vector2i, fill: Color) -> void:

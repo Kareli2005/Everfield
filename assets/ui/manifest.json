@@ -88,5 +88,65 @@
   "w": 30,
   "h": 16,
   "frames": 1
+ },
+ "icon_hand": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "icon_hoe": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "icon_seed": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "icon_water": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "icon_bag": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "icon_shop": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "crop_wheat": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "crop_carrot": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "crop_potato": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "crop_tomato": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "crop_corn": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "crop_pumpkin": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
  }
 }

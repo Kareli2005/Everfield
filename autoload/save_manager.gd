@@ -6,6 +6,7 @@ const SAVE_PATH := "user://savegame.json"
 const TEMP_PATH := "user://savegame.json.tmp"
 const SAVE_VERSION := 1
 const STARTING_COINS := 500
+const STARTING_SEEDS := {"seed:wheat": 6}
 
 var data := _new_data()
 
@@ -98,7 +99,8 @@ static func _new_data() -> Dictionary:
 		"version": SAVE_VERSION,
 		"updated_at": 0,
 		"coins": STARTING_COINS,
-		"inventory": {},
+		"inventory": STARTING_SEEDS.duplicate(),
+		"xp": 0,
 		"tiles": {},
 		"plots": [],
 		"layout": {},

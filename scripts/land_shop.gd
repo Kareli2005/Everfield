@@ -26,7 +26,7 @@ func _ready() -> void:
 	dialog.ok_button_text = "Buy"
 	dialog.confirmed.connect(_buy)
 	add_child(dialog)
-	_show_coins()
+	refresh_coins()
 
 
 func offer(target: Vector2i) -> void:
@@ -48,11 +48,11 @@ func offer(target: Vector2i) -> void:
 
 func _buy() -> void:
 	if Land.buy(plot):
-		_show_coins()
+		refresh_coins()
 		bought.emit(plot)
 
 
-func _show_coins() -> void:
+func refresh_coins() -> void:
 	coins_label.text = format_amount(SaveManager.data["coins"])
 
 

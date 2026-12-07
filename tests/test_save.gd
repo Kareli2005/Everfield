@@ -5,7 +5,7 @@ func test_new_game_starts_empty() -> void:
 	save_manager.add_coins(5)
 	save_manager.new_game()
 	check_equal(save_manager.data["coins"], save_manager.STARTING_COINS, "coins")
-	check_equal(save_manager.data["inventory"], {}, "inventory")
+	check_equal(save_manager.data["inventory"], save_manager.STARTING_SEEDS, "inventory")
 	check(save_manager.has_save(), "new game writes a save")
 
 
