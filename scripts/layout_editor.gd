@@ -2,6 +2,7 @@ class_name LayoutEditor
 extends CanvasLayer
 
 signal changed
+signal rejected
 
 const CARRIED_ALPHA := 0.7
 const ICON := "res://assets/ui/icon_%s.svg"
@@ -26,8 +27,9 @@ func _init(world: Node2D) -> void:
 
 func _ready() -> void:
 	var bar := HBoxContainer.new()
-	bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 6)
-	bar.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 6)
+	bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(bar)
 	for button: Button in [rotate_button, cancel_button, edit_button]:
 		button.focus_mode = Control.FOCUS_NONE
@@ -39,17 +41,24 @@ func _ready() -> void:
 	rotate_button.pressed.connect(rotate)
 	cancel_button.pressed.connect(cancel)
 	edit_button.pressed.connect(func() -> void: set_active(not active))
-	hint.position = Vector2(8, 44)
+	hint.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	hint.offset_top = -58
+	hint.offset_bottom = -40
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(hint)
 	_refresh()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+		set_active(not active)
+		return
 	if not active:
 		return
 	if event is InputEventMouseMotion and selected:
 		move_preview(_world.world_to_tile(_world.get_global_mouse_position()))
 	elif event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
 		if selected:
 			cancel()
 		else:
@@ -67,6 +76,14 @@ func add(object: FarmObject) -> void:
 	_settle(object)
 	_objects.append(object)
 	_occupy(object, object)
+
+
+# Where the house stands now, wherever the player moved it
+func home_position() -> Vector2:
+	for object in _objects:
+		if object.id == "house":
+			return _world.tile_to_world(object.tile)
+	return Vector2.ZERO
 
 
 func set_active(value: bool) -> void:
@@ -125,6 +142,7 @@ func place(tile: Vector2i) -> bool:
 		return false
 	move_preview(tile)
 	if not can_place(selected, tile):
+		rejected.emit()
 		return false
 	_occupy(selected, null)
 	selected.tile = tile

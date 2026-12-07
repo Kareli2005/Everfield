@@ -87,10 +87,10 @@ func test_only_the_house_and_trees_are_placed() -> void:
 func test_camera_zoom_stays_in_range() -> void:
 	var camera: Camera2D = open_scene(GAME_SCENE).camera
 	for i in 20:
-		camera._step_zoom(1)
+		camera.step_zoom(1)
 	check_equal(camera._target_zoom, camera.MAX_ZOOM, "zoomed all the way in")
 	for i in 20:
-		camera._step_zoom(-1)
+		camera.step_zoom(-1)
 	check_equal(camera._target_zoom, camera.MIN_ZOOM, "zoomed all the way out")
 
 

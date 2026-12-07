@@ -51,12 +51,19 @@ func test_items_can_be_part_of_a_price() -> void:
 
 
 func test_shop_buys_the_offered_plot() -> void:
+	save_manager.data["coins"] = Land.PRICE_PER_STEP
 	var world := open_scene(GAME_SCENE)
 	world.shop.offer(EAST)
 	check(not world.shop.dialog.get_ok_button().disabled, "buy enabled")
 	world.shop.dialog.confirmed.emit()
 	check(Land.is_owned(EAST), "plot bought")
-	check_equal(world.shop.coins_label.text, str(save_manager.data["coins"]), "coin counter")
+	check_equal(world.shop.coins_label.text, "0", "coin counter")
 	world.shop.dialog.hide()
 	world.shop.offer(Vector2i(2, 0))
 	check(world.shop.dialog.get_ok_button().disabled, "buy disabled without coins")
+
+
+func test_large_amounts_are_shortened() -> void:
+	for entry: Array in [[0, "0"], [500, "500"], [12500, "12,500"], [999999, "999,999"],
+			[1_250_000, "1.2M"], [3_000_000_000, "3B"], [50_000_000_000_000, "50T"]]:
+		check_equal(LandShop.format_amount(entry[0]), entry[1], "amount %d" % entry[0])

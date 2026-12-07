@@ -34,7 +34,7 @@ func offer(target: Vector2i) -> void:
 		return
 	plot = target
 	var cost := Land.cost_of(plot)
-	var price := ", ".join(cost.keys().map(func(item: String) -> String: return "%d %s" % [cost[item], item]))
+	var price := ", ".join(cost.keys().map(func(item: String) -> String: return "%s %s" % [format_amount(cost[item]), item]))
 	var reachable := Land.is_reachable(plot)
 	if not reachable:
 		dialog.dialog_text = "Buy a plot next to this one first."
@@ -53,4 +53,15 @@ func _buy() -> void:
 
 
 func _show_coins() -> void:
-	coins_label.text = str(SaveManager.data["coins"])
+	coins_label.text = format_amount(SaveManager.data["coins"])
+
+
+# 12,500 below a million, then 1.2M, 3B, 50T
+static func format_amount(amount: int) -> String:
+	for unit: Array in [[1_000_000_000_000, "T"], [1_000_000_000, "B"], [1_000_000, "M"]]:
+		if amount >= unit[0]:
+			return ("%.1f" % (floorf(amount * 10.0 / unit[0]) / 10.0)).trim_suffix(".0") + unit[1]
+	var digits := str(amount)
+	for at in range(digits.length() - 3, 0, -3):
+		digits = digits.insert(at, ",")
+	return digits

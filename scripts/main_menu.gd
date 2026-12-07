@@ -6,6 +6,7 @@ const SETTINGS_SCENE := preload("res://scenes/settings_menu.tscn")
 @onready var continue_button: Button = %ContinueButton
 @onready var new_game_button: Button = %NewGameButton
 @onready var settings_button: Button = %SettingsButton
+@onready var help_button: Button = %HelpButton
 @onready var credits_button: Button = %CreditsButton
 @onready var quit_button: Button = %QuitButton
 
@@ -21,10 +22,11 @@ func _ready() -> void:
 func _setup_buttons() -> void:
 	var has_save := SaveManager.has_save()
 	continue_button.visible = has_save
-	quit_button.visible = not (OS.has_feature("web") or OS.has_feature("mobile"))
+	quit_button.visible = PauseMenu.can_quit()
 	continue_button.pressed.connect(_start_game)
 	new_game_button.pressed.connect(_on_new_game_pressed)
 	settings_button.pressed.connect(_open_settings)
+	help_button.pressed.connect(func() -> void: _show_overlay(HelpPanel.new(), help_button))
 	credits_button.pressed.connect(_credits_dialog.popup_centered)
 	quit_button.pressed.connect(get_tree().quit)
 	(continue_button if has_save else new_game_button).grab_focus()
@@ -62,8 +64,11 @@ func _start_game() -> void:
 
 
 func _open_settings() -> void:
-	var settings := SETTINGS_SCENE.instantiate()
-	settings.closed.connect(func() -> void:
-		settings.queue_free()
-		settings_button.grab_focus())
-	add_child(settings)
+	_show_overlay(SETTINGS_SCENE.instantiate(), settings_button)
+
+
+func _show_overlay(overlay: Control, opener: Button) -> void:
+	overlay.closed.connect(func() -> void:
+		overlay.queue_free()
+		opener.grab_focus())
+	add_child(overlay)

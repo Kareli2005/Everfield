@@ -34,6 +34,7 @@ func wait_frames(count := 3) -> void:
 
 
 func cleanup() -> void:
+	tree.paused = false
 	for node in _nodes:
 		if is_instance_valid(node):
 			node.queue_free()

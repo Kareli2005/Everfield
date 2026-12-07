@@ -44,6 +44,8 @@ var hovered_tile := Vector2i.ZERO
 
 var shop := LandShop.new()
 var editor := LayoutEditor.new(self)
+var pause_menu := PauseMenu.new()
+var hud: Hud
 var _hover_overlay := Node2D.new()
 var _land_overlay := Node2D.new()
 var _tree_frames := {}
@@ -57,9 +59,15 @@ func _ready() -> void:
 	_spawn_house()
 	_spawn_trees()
 	_spawn_border_trees()
+	# Added first so it only gets Esc when nothing else has used it
+	add_child(pause_menu)
+	hud = Hud.new(camera, func() -> Vector2: return editor.home_position())
+	add_child(hud)
 	add_child(shop)
 	shop.bought.connect(_unlock_plot)
+	shop.bought.connect(func(_plot: Vector2i) -> void: hud.toast("New land unlocked!"))
 	add_child(editor)
+	editor.rejected.connect(func() -> void: hud.toast("No room there"))
 	editor.changed.connect(_hover_overlay.queue_redraw)
 	editor.changed.connect(_land_overlay.queue_redraw)
 	camera.limit_to(ground_layer, play_area())

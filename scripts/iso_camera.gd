@@ -30,9 +30,13 @@ func focus(world_position: Vector2) -> void:
 	_target_position = world_position
 
 
+func glide_to(world_position: Vector2) -> void:
+	_target_position = world_position
+
+
 func _process(delta: float) -> void:
 	var key_direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	_target_position += key_direction * KEY_PAN_SPEED * delta / zoom.x
+	_target_position += key_direction * KEY_PAN_SPEED * GameSettings.camera_speed * delta / zoom.x
 	_target_position = _clamp_to_map(_target_position)
 
 	var weight := 1.0 - exp(-SMOOTHING * delta)
@@ -42,9 +46,9 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("zoom_in"):
-		_step_zoom(1)
+		step_zoom(1)
 	elif event.is_action_pressed("zoom_out"):
-		_step_zoom(-1)
+		step_zoom(-1)
 	elif event is InputEventMouseButton:
 		if event.button_index in [MOUSE_BUTTON_MIDDLE, MOUSE_BUTTON_RIGHT]:
 			_mouse_panning = event.pressed
@@ -102,5 +106,5 @@ func _pan(screen_delta: Vector2) -> void:
 	_target_position -= screen_delta / zoom.x
 
 
-func _step_zoom(direction: int) -> void:
+func step_zoom(direction: int) -> void:
 	_target_zoom = clampf(snappedf(_target_zoom + direction * ZOOM_STEP, ZOOM_STEP), MIN_ZOOM, MAX_ZOOM)
