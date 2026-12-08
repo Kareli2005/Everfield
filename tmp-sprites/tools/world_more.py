@@ -6,7 +6,7 @@ import random
 from world_detail import dot, leaf, mix, save
 from world_hd import OUTLINE, ROOT, canopy, ellipse, line, polygon, trunk
 from world_farm import ICON_VIEWS, LEAF, LEAF_DARK, LEAF_LIGHT, blade, bush, fruit, planted
-from world_town import door, front, house, iso, oval, path, post, sack, shadow, window
+from world_town import door, eye, front, house, iso, legs, oval, path, post, sack, shadow, window
 
 UI = os.path.join(ROOT, 'ui', 'hd')
 
@@ -86,6 +86,9 @@ def bottle(x, colour, label):
 
 
 def items():
+    item('honey', path('M6 8L18 8L18.5 20Q12 22.5 5.5 20Z', '#e8f4f8', width=1.1) + path('M6.4 10L17.6 10L18 19.6Q12 21.8 6 19.6Z', '#f2a81c', None)
+         + path('M5 8Q12 5 19 8L19 9.5Q12 7 5 9.5Z', '#c8915a', width=0.9) + path('M9 10Q9 14 10 14.5Q11 14 11 10', '#f2a81c', width=0.5)
+         + line((15, 3), (15, 11), '#9a6a3e', 1.4) + oval(15, 12, 1.8, 1.2, '#c8915a', 0.6) + line((7.4, 12), (7.4, 18), '#ffffff', 0.8, 0.5))
     item('cornmeal', sack(12, 21, 1.25) + ''.join(dot(x, y, 1.1, '#ffd23c') for x, y in ((10, 15), (12.5, 13.5), (14, 16))))
     item('butter', path('M3 17Q12 22 21 17L19 15L5 15Z', '#cfd6de', width=1)
          + polygon([(6, 11), (15, 8), (19, 10), (10, 13)], '#fff2a0', OUTLINE, 1)
@@ -119,6 +122,8 @@ def items():
 
 
 def icons():
+    svg('icon_heart', 14, '0 0 14 14', path('M7 12.6L2 7.6Q0.2 5.6 1.4 3.4Q3.4 0.8 7 3.8Q10.6 0.8 12.6 3.4Q13.8 5.6 12 7.6Z', '#f0506a', width=0.9)
+        + ellipse(4.2, 4.6, 1.2, 0.8, '#ffc2cc'))
     star = 'M7 0.9L8.8 4.7L13 5.2L9.9 8.1L10.7 12.3L7 10.2L3.3 12.3L4.1 8.1L1 5.2L5.2 4.7Z'
     svg('icon_xp', 14, '0 0 14 14', path(star, 'url(#star)', width=0.9) + path('M5.3 5.4L7 2.6L7.6 5', 'none', '#fff6c0', 0.8),
         '<linearGradient id="star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe86a"/><stop offset="1" stop-color="#f29c12"/></linearGradient>')
@@ -196,6 +201,36 @@ def kitchen():
     return body
 
 
+def dog(step):
+    body = shadow(24, 38, 13, 3.2) + legs((15, 19, 27, 31), 29, '#b8743a', step, '#5a3418')
+    wag = -3 if step else 3
+    body += path(f'M11 24Q6 {20 + wag} {5 + wag} {15 + wag}', 'none', OUTLINE, 3.6) + path(f'M11 24Q6 {20 + wag} {5 + wag} {15 + wag}', 'none', '#c8843f', 2.2)
+    body += path('M10 24Q10 18 18 18L28 18Q34 19 34 25Q34 31 27 31L16 31Q10 30 10 24Z', '#c8843f', width=0.9)
+    body += path('M26 22Q31 22 32 27Q30 31 25 30Z', '#f6ead6', None) + path('M14 20Q20 19 23 21Q19 23 14 22Z', '#a8652e', None)
+    hx, hy = 34, 17 + step
+    body += oval(hx, hy, 6, 5.6, '#c8843f') + oval(hx + 4.6, hy + 2.6, 3.4, 2.4, '#f6ead6', 0.6)
+    body += dot(hx + 7.4, hy + 1.8, 1.2, OUTLINE) + path(f'M{hx + 5} {hy + 4.6}Q{hx + 6} {hy + 6.6} {hx + 7.2} {hy + 5}', '#e86a6a', width=0.4)
+    body += path(f'M{hx - 4} {hy - 3}Q{hx - 7} {hy + 2} {hx - 4.5} {hy + 6}Q{hx - 2} {hy + 3} {hx - 1.5} {hy - 2}Z', '#7a4422', width=0.6)
+    return body + eye(hx + 1.6, hy - 1.2) + path(f'M{hx - 3} {hy + 4}L{hx + 2} {hy + 5.5}', 'none', '#e23f31', 1.4)
+
+
+def beehive(ripe):
+    body = shadow(24, 60, 14, 4.6) + post(16, 61, 9, '#8a5a32', 2) + post(32, 61, 9, '#8a5a32', 2)
+    body += polygon([(10, 52), (38, 52), (38, 55), (10, 55)], '#9a6a3e', OUTLINE, 0.7)
+    for i, (y0, y1) in enumerate(((44, 52), (35, 44), (27, 35))):
+        inset = i * 1.2
+        body += path(f'M{11 + inset} {y1}Q{10 + inset} {(y0 + y1) / 2} {12 + inset} {y0}L{36 - inset} {y0}Q{38 - inset} {(y0 + y1) / 2} {37 - inset} {y1}Z', '#f2c45a' if i % 2 == 0 else '#e8b040', width=0.8)
+        body += line((13 + inset, y0 + 1.6), (35 - inset, y0 + 1.6), '#ffe08a', 0.8)
+    body += path('M14 27Q24 15 34 27Z', '#c4442f', width=0.8)
+    body += oval(24, 48.5, 2.6, 1.8, '#3a2a1c', 0.6)
+    if ripe:
+        body += path('M17 44Q17 48 18 49Q19 48 19 44Z', '#f29c12', width=0.5) + path('M29 35Q29 40 30.2 41Q31.4 40 31 35Z', '#f29c12', width=0.5)
+        for x, y in ((8, 30), (40, 38), (34, 18), (12, 42)):
+            body += ellipse(x, y, 2, 1.4, '#f2c230', f'stroke="{OUTLINE}" stroke-width="0.5"') + line((x - 0.4, y - 1.3), (x - 0.4, y + 1.3), OUTLINE, 0.6)
+            body += ellipse(x - 0.4, y - 2, 1.2, 0.8, '#e8f4ff', 'fill-opacity="0.85"')
+    return body
+
+
 def main():
     for name, (draw, layout) in CROPS.items():
         planted(name + '_growing', draw, layout, False)
@@ -209,6 +244,10 @@ def main():
     save('props', 'board', 48, 66, board())
     save('props', 'sprinkler', 48, 66, sprinkler())
     save('buildings', 'kitchen', 144, 120, kitchen())
+    save('props', 'beehive', 48, 66, beehive(False))
+    save('props', 'beehive_ripe', 48, 66, beehive(True))
+    for step in (0, 1):
+        save('animals', f'dog_{step}', 48, 44, dog(step))
     items()
     icons()
     print('built new crops, trees, buildings and icons')

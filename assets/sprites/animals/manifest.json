@@ -6,5 +6,7 @@
  "sheep_0": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
  "sheep_1": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
  "pig_0": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
- "pig_1": {"w": 288, "h": 264, "frames": 1, "durations": [100]}
+ "pig_1": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
+ "dog_0": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
+ "dog_1": {"w": 288, "h": 264, "frames": 1, "durations": [100]}
 }

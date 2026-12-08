@@ -46,5 +46,7 @@
  "orchard_orange": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
  "orchard_orange_ripe": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
  "board": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
- "sprinkler": {"w": 288, "h": 396, "frames": 1, "durations": [100]}
+ "sprinkler": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
+ "beehive": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
+ "beehive_ripe": {"w": 288, "h": 396, "frames": 1, "durations": [100]}
 }
