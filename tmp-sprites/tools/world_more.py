@@ -86,6 +86,17 @@ def bottle(x, colour, label):
 
 
 def items():
+    item('sardine', fish('#9fb8cc', '#e8f0f6', '#7a92a8', stripe='#4f6a84'))
+    item('bass', fish('#6a9a4a', '#dfe8b0', '#4a7a32', spots=True))
+    item('salmon', fish('#e8826a', '#ffd2c0', '#c45a44', stripe='#ffb09a'))
+    item('goldfish', fish('#f6b22a', '#ffe08a', '#e8742a') + ''.join(dot(x, y, 0.8, '#ffffff') for x, y in ((18, 4), (21.5, 7.5), (2, 6))))
+    item('stew', path('M2.5 11Q3 20 12 20Q21 20 21.5 11Z', '#8a5a3a', width=1.1) + oval(12, 11, 9.5, 3, '#c98a3a', 1)
+         + dot(9, 10.6, 1.1, '#f08a2c') + dot(14.5, 11, 1, '#e8d7ae') + dot(12, 10, 0.9, '#5e9f3e')
+         + path('M15 9.6Q17 8.6 18 10Q17 11.2 15 10.4Z', '#9fb8cc', width=0.4)
+         + path('M9 7Q8 5 9.5 3.5M13.5 7Q12.5 5 14 3.5', 'none', '#eef1f4', 0.9))
+    item('bait', path('M5 9L19 9L18 20Q12 22 6 20Z', '#9aa6b2', width=1.1) + oval(12, 9, 7, 2.4, '#5e3d27', 1)
+         + path('M9 9Q10 4 13 6Q15 8 14 4', 'none', OUTLINE, 2.6) + path('M9 9Q10 4 13 6Q15 8 14 4', 'none', '#e88f96', 1.4)
+         + line((7.4, 12), (7.4, 18), '#ffffff', 0.8, 0.5))
     item('honey', path('M6 8L18 8L18.5 20Q12 22.5 5.5 20Z', '#e8f4f8', width=1.1) + path('M6.4 10L17.6 10L18 19.6Q12 21.8 6 19.6Z', '#f2a81c', None)
          + path('M5 8Q12 5 19 8L19 9.5Q12 7 5 9.5Z', '#c8915a', width=0.9) + path('M9 10Q9 14 10 14.5Q11 14 11 10', '#f2a81c', width=0.5)
          + line((15, 3), (15, 11), '#9a6a3e', 1.4) + oval(15, 12, 1.8, 1.2, '#c8915a', 0.6) + line((7.4, 12), (7.4, 18), '#ffffff', 0.8, 0.5))
@@ -119,6 +130,17 @@ def items():
     item('soup', path('M2.5 11Q3 20 12 20Q21 20 21.5 11Z', '#f0dcb0', width=1.1) + oval(12, 11, 9.5, 3, '#d9402f', 1)
          + dot(9, 10.5, 0.9, '#5e9f3e') + dot(14, 11.2, 0.8, '#5e9f3e') + ellipse(11, 10.4, 2.6, 0.6, '#ff8a6a')
          + path('M9 7Q8 5 9.5 3.5M13.5 7Q12.5 5 14 3.5', 'none', '#eef1f4', 0.9))
+
+
+def fish(body_colour, belly, fin, stripe=None, spots=False):
+    body = path('M3 12Q8 5.5 15 8.5L20 5L19.5 12L20 19L15 15.5Q8 18.5 3 12Z', fin, width=1)
+    body += path('M3 12Q8 6 15.5 9Q17 12 15.5 15Q8 18 3 12Z', body_colour, width=1.1)
+    body += path('M4.5 12.6Q9 16.6 15 14.6Q11 15 4.5 12.6Z', belly, None)
+    if stripe:
+        body += path('M5 11.5Q10 10 15 11.8', 'none', stripe, 1.4)
+    if spots:
+        body += ''.join(dot(x, y, 0.7, '#5a3418') for x, y in ((9, 9.6), (11.5, 10.8), (13, 9.4), (8, 11.4)))
+    return body + path('M10.5 8.4Q12 6 14 8', fin, width=0.8) + eye(6.4, 11) + path('M3.6 13Q4.6 13.4 5.2 13', 'none', '#2a1a0e', 0.6)
 
 
 def icons():

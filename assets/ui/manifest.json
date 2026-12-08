@@ -178,5 +178,11 @@
  "crop_sunflower": {"w": 24, "h": 24, "frames": 1},
  "crop_cabbage": {"w": 24, "h": 24, "frames": 1},
  "item_honey": {"w": 24, "h": 24, "frames": 1},
- "icon_heart": {"w": 14, "h": 14, "frames": 1}
+ "icon_heart": {"w": 14, "h": 14, "frames": 1},
+ "item_sardine": {"w": 24, "h": 24, "frames": 1},
+ "item_bass": {"w": 24, "h": 24, "frames": 1},
+ "item_salmon": {"w": 24, "h": 24, "frames": 1},
+ "item_goldfish": {"w": 24, "h": 24, "frames": 1},
+ "item_stew": {"w": 24, "h": 24, "frames": 1},
+ "item_bait": {"w": 24, "h": 24, "frames": 1}
 }
