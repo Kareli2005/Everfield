@@ -9,7 +9,11 @@ const ACHIEVEMENTS := [
 	{"id": "keeper", "title": "Keeper: buy 6 animals", "stat": "animal", "count": 6, "coins": 300},
 	{"id": "gatherer", "title": "Gatherer: collect 50 animal goods", "stat": "collect", "count": 50, "coins": 500},
 	{"id": "artisan", "title": "Artisan: make 30 goods", "stat": "make", "count": 30, "coins": 600},
-	{"id": "veteran", "title": "Veteran: reach level 8", "stat": "level", "count": 8, "coins": 800},
+	{"id": "veteran", "title": "Veteran: reach level 8", "stat": "level", "count": 8, "coins": 800, "gems": 3},
+	{"id": "merchant", "title": "Merchant: fill 20 orders", "stat": "order", "count": 20, "coins": 800, "gems": 2},
+	{"id": "orchardist", "title": "Orchardist: pick 60 fruit", "stat": "pick", "count": 60, "coins": 600, "gems": 1},
+	{"id": "grower", "title": "Grower: fertilize 30 crops", "stat": "fertilize", "count": 30, "coins": 400, "gems": 1},
+	{"id": "master", "title": "Master farmer: reach level 12", "stat": "level", "count": 12, "coins": 2500, "gems": 5},
 ]
 const DAILY_BASE := 50
 const DAILY_STEP := 25
@@ -34,6 +38,7 @@ static func claim(award: Dictionary) -> bool:
 		return false
 	SaveManager.data["awards"].append(award["id"])
 	SaveManager.add_coins(award["coins"])
+	SaveManager.data["gems"] = int(SaveManager.data["gems"]) + award.get("gems", 0)
 	SaveManager.save_game()
 	return true
 

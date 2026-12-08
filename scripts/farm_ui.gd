@@ -1,16 +1,17 @@
 class_name FarmUi
 extends CanvasLayer
 
-enum Tool { HAND, HOE, SEED, WATER }
+enum Tool { HAND, HOE, SEED, WATER, FERTILIZE }
 
 const ICON := "res://assets/ui/icon_%s.svg"
 const CROP_ICON := "res://assets/ui/crop_%s.svg"
 const BAR_ART := "res://assets/ui/slider_%s.svg"
-const TOOL_NAMES := ["Hand", "Hoe", "Seeds", "Water"]
-const TOOL_ICONS := ["hand", "hoe", "seed", "water"]
+const TOOL_NAMES := ["Hand", "Hoe", "Seeds", "Water", "Fertilize"]
+const TOOL_ICONS := ["hand", "hoe", "seed", "water", "fertilizer"]
 const SELECTED := Color(1.35, 1.25, 0.75)
 const SMALL_TEXT := 9
 const LEVEL_COINS := 50
+const LEVEL_GEMS := 1
 
 signal changed
 
@@ -20,6 +21,7 @@ var tool_buttons: Array[Button] = []
 var bag_button: Button
 var shop_button: Button
 var build_button: Button
+var orders_button: Button
 var awards_button := Button.new()
 var seed_buttons := {}
 var seed_bar := HBoxContainer.new()
@@ -28,6 +30,10 @@ var xp_bar := ProgressBar.new()
 var goals_button := Button.new()
 var status := Label.new()
 var panel: MenuPanel
+var fx: Fx
+# Where flying coins and gems land
+var coin_target: Control
+var gem_target: Control
 
 var _hud: Hud
 var _editor: LayoutEditor
@@ -65,7 +71,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		select_tool(Tool.HAND)
 	elif event is InputEventKey and event.pressed and not event.echo:
 		var number: int = event.keycode - KEY_1
-		if number >= 0 and number < tool_buttons.size():
+		if number >= 0 and number < tool_buttons.size() and tool_buttons[number].visible:
 			select_tool(number as Tool)
 			Sound.play("click")
 
@@ -91,8 +97,13 @@ func gain_xp(amount: int) -> void:
 		for reached in range(Progress.level() - levels + 1, Progress.level() + 1):
 			coins += LEVEL_COINS * reached
 		SaveManager.add_coins(coins)
+		SaveManager.data["gems"] = int(SaveManager.data["gems"]) + LEVEL_GEMS * levels
 		SaveManager.save_game()
-		_hud.toast("Level %d! +%d coins%s" % [Progress.level(), coins, news])
+		var gems := LEVEL_GEMS * levels
+		var prize := "+%d coins  +%d gem%s" % [coins, gems, "" if gems == 1 else "s"]
+		_hud.toast("Level %d! %s%s" % [Progress.level(), prize, news])
+		if fx:
+			fx.celebrate("Level %d!" % Progress.level(), prize)
 	refresh()
 
 
@@ -104,6 +115,9 @@ func refresh() -> void:
 	xp_bar.tooltip_text = "%d / %d XP" % [xp_bar.value, xp_bar.max_value]
 	for i in tool_buttons.size():
 		tool_buttons[i].modulate = SELECTED if i == tool else Color.WHITE
+	tool_buttons[Tool.FERTILIZE].visible = level >= Farm.FERTILIZER_LEVEL and not _editor.active
+	tool_buttons[Tool.FERTILIZE].text = "Fertilize %d" % Farm.fertilizer()
+	orders_button.modulate = SELECTED if range(Orders.SLOTS).any(Orders.can_deliver) else Color.WHITE
 	seed_bar.visible = tool == Tool.SEED and not _editor.active
 	for id: String in seed_buttons:
 		var button: Button = seed_buttons[id]
@@ -155,20 +169,36 @@ func _claim_goal() -> void:
 func open_shop() -> void:
 	open_panel("Seed shop", 360.0)
 	var level := Progress.level()
+	var list := panel.add_list(250.0)
 	for id: String in Crops.ALL:
 		var crop: Dictionary = Crops.ALL[id]
 		var locked: bool = level < crop["level"]
 		var details := "Level %d" % crop["level"] if locked else "%s, sells %d%s" % [time_text(crop["seconds"]), crop["sell"], ", x2 watered" if crop.get("thirsty", false) else ""]
-		var row := _row(id, "%s\n%s" % [crop["name"], details])
+		var row := _row(id, "%s\n%s" % [crop["name"], details], list)
 		for count in [1, 5]:
 			var price: int = crop["seed"] * count
 			var button := _row_button(row, "x%d  %d" % [count, price], func() -> void: _buy(id, count))
 			button.disabled = locked or not SaveManager.can_afford({"coins": price})
+	var locked := level < Farm.FERTILIZER_LEVEL
+	var details := "Level %d" % Farm.FERTILIZER_LEVEL if locked else "One more from a crop. Have %d" % Farm.fertilizer()
+	var row := _row(Farm.FERTILIZER, "Fertilizer\n%s" % details, list)
+	for count in [1, 5]:
+		var price: int = Farm.FERTILIZER_COST * count
+		var button := _row_button(row, "x%d  %d" % [count, price], func() -> void: _buy_fertilizer(count))
+		button.disabled = locked or not SaveManager.can_afford({"coins": price})
 	panel.add_button("Close", close_panel)
 
 
 func open_bag() -> void:
 	open_panel("Bag  %d / %d" % [Ranch.storage_used(), Ranch.storage_size()], 360.0)
+	var hot := Market.hot_item()
+	if hot:
+		var note := Label.new()
+		note.text = "Market today: %s sells for %d%% more" % [Defs.item_name(hot), roundi((Market.HOT_BONUS - 1.0) * 100)]
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		note.add_theme_font_size_override("font_size", SMALL_TEXT + 1)
+		note.modulate = SELECTED
+		panel.rows.add_child(note)
 	var held_ids := Defs.items().filter(func(id: String) -> bool: return Farm.produce_of(id) > 0)
 	if held_ids.is_empty():
 		var note := Label.new()
@@ -179,10 +209,10 @@ func open_bag() -> void:
 		var list := panel.add_list(190.0)
 		for id: String in held_ids:
 			var held := Farm.produce_of(id)
-			var text := "%s  %d / %d\n%s" % [Defs.item_name(id), held, Defs.stack_limit(id), Defs.about(id)]
+			var text := "%s  %d / %d%s\n%s" % [Defs.item_name(id), held, Defs.stack_limit(id), "  Hot!" if id == hot else "", Defs.about(id)]
 			var row := _row(id, text, list)
-			_row_button(row, "1  %d" % Defs.price(id), func() -> void: _sell(id, 1))
-			_row_button(row, "All  %d" % (held * Defs.price(id)), func() -> void: _sell(id))
+			_row_button(row, "1  %d" % Market.price(id), func() -> void: _sell(id, 1))
+			_row_button(row, "All  %d" % (held * Market.price(id)), func() -> void: _sell(id))
 	panel.add_button("Close", close_panel)
 
 
@@ -201,9 +231,21 @@ func _buy(id: String, count: int) -> void:
 		open_shop()
 
 
+func _buy_fertilizer(count: int) -> void:
+	if Farm.buy_fertilizer(count):
+		Sound.play("buy")
+		refresh()
+		open_shop()
+
+
 func _sell(id: String, count := -1) -> void:
+	var held := Farm.produce_of(id)
 	var earned := Farm.sell(id, count)
 	Sound.play("coins")
+	var pressed := get_viewport().gui_get_hovered_control()
+	var from := pressed.get_global_rect().get_center() if pressed else get_viewport().get_visible_rect().get_center()
+	if fx:
+		fx.fly(from, load(Fx.COIN_ICON), held - Farm.produce_of(id), coin_target)
 	_hud.toast("Sold for %s coins" % LandShop.format_amount(earned))
 	refresh()
 	open_bag()
@@ -286,10 +328,11 @@ func _build_toolbar() -> void:
 	bag_button = _tool_button("Bag", "bag", open_bag)
 	shop_button = _tool_button("Shop", "shop", open_shop)
 	build_button = _tool_button("Build", "build", Callable())
+	orders_button = _tool_button("Orders", "orders", Callable())
 	for button: Button in [_editor.rotate_button, _editor.cancel_button, _editor.edit_button]:
 		_stack(button)
 	# The layout editor's own buttons follow the tools
-	var order := tool_buttons + [bag_button, shop_button, build_button]
+	var order := tool_buttons + [bag_button, shop_button, build_button, orders_button]
 	for i in order.size():
 		_editor.bar.move_child(order[i], i)
 
@@ -338,7 +381,7 @@ func _follow_editor() -> void:
 		tool = Tool.HAND
 	if editing:
 		close_panel()
-	for button in tool_buttons + [bag_button, shop_button, build_button]:
+	for button in tool_buttons + [bag_button, shop_button, build_button, orders_button]:
 		button.visible = not editing
 	if editing:
 		seed_bar.hide()
@@ -357,5 +400,27 @@ func describe(tile: Vector2i) -> String:
 	var crop_name: String = Crops.ALL[id]["name"]
 	if Farm.is_ripe(tile):
 		return "%s is ready" % crop_name
-	var watered := ", watered" if Farm.is_watered(tile) else ""
-	return "%s: %s left%s" % [crop_name, time_text(Farm.seconds_left(tile)), watered]
+	var care := ", watered" if Farm.is_watered(tile) else ""
+	care += ", fertilized" if Farm.is_fertilized(tile) else ""
+	return "%s: %s left%s" % [crop_name, time_text(Farm.seconds_left(tile)), care]
+
+
+# A growing crop can be finished with gems
+func open_crop(tile: Vector2i, on_finish: Callable) -> void:
+	var id := Farm.crop_at(tile)
+	open_panel(Crops.ALL[id]["name"], 260.0)
+	var note := Label.new()
+	note.text = describe(tile)
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.add_theme_font_size_override("font_size", SMALL_TEXT + 1)
+	panel.rows.add_child(note)
+	var cost := Ranch.finish_cost(Farm.seconds_left(tile))
+	var finish := panel.add_button("Finish now  %d gem%s" % [cost, "" if cost == 1 else "s"], func() -> void:
+		if Farm.finish(tile):
+			Sound.play("quest")
+			close_panel()
+			on_finish.call()
+			refresh())
+	finish.icon = load(Fx.GEM_ICON)
+	finish.disabled = int(SaveManager.data["gems"]) < cost
+	panel.add_button("Close", close_panel)

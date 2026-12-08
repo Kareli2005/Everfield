@@ -33,7 +33,7 @@ func test_crop_goals_need_the_right_crop() -> void:
 
 func test_every_goal_can_be_finished() -> void:
 	for quest: Dictionary in Quests.ALL:
-		check(quest["event"] in ["till", "plant", "water", "harvest", "sell", "land", "build", "animal", "collect", "make"], quest["title"])
+		check(quest["event"] in ["till", "plant", "water", "harvest", "sell", "land", "build", "animal", "collect", "make", "pick", "order"], quest["title"])
 		var item: String = quest.get("item", "wheat")
 		check(item in Defs.items() or Defs.BUILDINGS.has(item) or Defs.ANIMALS.has(item), quest["title"] + " item")
 		check(TownUi.PEOPLE.has(quest["who"]), quest["title"] + " villager")

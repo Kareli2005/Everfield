@@ -13,6 +13,9 @@ const PET_SECONDS := 600.0
 const MOOD_LOSS_PER_HOUR := 3.0
 # A happy animal gives twice as much
 const HAPPY := 80.0
+# One gem skips this many seconds of waiting
+const GEM_SECONDS := 300.0
+const UPGRADABLE := ["home", "maker", "storage"]
 
 
 static func all() -> Dictionary:
@@ -42,7 +45,9 @@ static func build(type: String) -> String:
 		return ""
 	var uid := str(int(SaveManager.data["next_uid"]))
 	SaveManager.data["next_uid"] = int(uid) + 1
-	all()[uid] = {"type": type, "level": 1, "animals": [], "ready_at": 0.0}
+	all()[uid] = {"type": type, "level": 1, "animals": [], "queue": [], "ready_at": 0.0}
+	if Defs.BUILDINGS[type]["kind"] == "orchard":
+		all()[uid]["ready_at"] = Farm.now() + Defs.BUILDINGS[type]["seconds"]
 	Quests.record("build", 1, type)
 	SaveManager.save_game()
 	return uid
@@ -71,7 +76,7 @@ static func upgrade_cost(uid: String) -> int:
 
 
 static func can_upgrade(uid: String) -> bool:
-	return info(uid)["kind"] != "decor" and level_of(uid) < MAX_LEVEL
+	return info(uid)["kind"] in UPGRADABLE and level_of(uid) < MAX_LEVEL
 
 
 static func upgrade(uid: String) -> bool:
@@ -168,32 +173,121 @@ static func pet(uid: String) -> int:
 	return petted
 
 
-static func job_seconds(uid: String) -> float:
-	return info(uid)["seconds"] * (1.0 - SPEED_PER_LEVEL * (level_of(uid) - 1))
+# Jobs wait in a queue and run one after another; an upgrade adds a place in it
+static func queue(uid: String) -> Array:
+	return state(uid).get_or_add("queue", [])
+
+
+static func queue_size(uid: String) -> int:
+	return level_of(uid) + 1
+
+
+static func job_seconds(uid: String, output := "") -> float:
+	var job := Defs.recipe(state(uid)["type"], output if output else first_output(uid))
+	return job["seconds"] * (1.0 - SPEED_PER_LEVEL * (level_of(uid) - 1))
+
+
+static func first_output(uid: String) -> String:
+	return Defs.recipes(state(uid)["type"])[0]["output"]
 
 
 static func is_busy(uid: String) -> bool:
-	return state(uid)["ready_at"] > 0.0
+	return not queue(uid).is_empty()
 
 
+# Time until the first job in the queue is done
 static func seconds_left(uid: String) -> float:
-	return maxf(state(uid)["ready_at"] - Farm.now(), 0.0)
+	if info(uid)["kind"] == "orchard":
+		return maxf(state(uid)["ready_at"] - Farm.now(), 0.0)
+	return maxf(queue(uid)[0]["ready_at"] - Farm.now(), 0.0) if is_busy(uid) else 0.0
 
 
-static func start_job(uid: String) -> bool:
-	if is_busy(uid) or not SaveManager.pay(info(uid)["input"]):
+static func done_jobs(uid: String) -> int:
+	return queue(uid).filter(func(job: Dictionary) -> bool: return job["ready_at"] <= Farm.now()).size()
+
+
+static func can_start(uid: String, output: String) -> bool:
+	var job := Defs.recipe(state(uid)["type"], output)
+	return not job.is_empty() and queue(uid).size() < queue_size(uid) and SaveManager.can_afford(job["input"])
+
+
+static func start_job(uid: String, output := "") -> bool:
+	output = output if output else first_output(uid)
+	if not can_start(uid, output):
 		return false
-	state(uid)["ready_at"] = Farm.now() + job_seconds(uid)
+	SaveManager.pay(Defs.recipe(state(uid)["type"], output)["input"])
+	var start := Farm.now()
+	if is_busy(uid):
+		start = maxf(start, queue(uid)[-1]["ready_at"])
+	queue(uid).append({"output": output, "ready_at": start + job_seconds(uid, output)})
 	SaveManager.save_game()
 	return true
 
 
-static func collect_job(uid: String) -> bool:
-	if not is_busy(uid) or seconds_left(uid) > 0.0 or room_for(info(uid)["output"]) <= 0:
+# Takes every finished job that fits in the bag and returns what was made
+static func collect_job(uid: String) -> Array:
+	var made := []
+	while is_busy(uid) and queue(uid)[0]["ready_at"] <= Farm.now() and room_for(queue(uid)[0]["output"]) > 0:
+		var output: String = queue(uid).pop_front()["output"]
+		SaveManager.add_item(output)
+		Quests.record("make", 1, output)
+		made.append(output)
+	if made:
+		SaveManager.save_game()
+	return made
+
+
+static func orchard_ready(uid: String) -> bool:
+	return Farm.now() >= state(uid)["ready_at"]
+
+
+# Picks the fruit of a tree and returns how many were picked
+static func pick(uid: String) -> int:
+	var item := info(uid)
+	var room := room_for(item["fruit"])
+	if not orchard_ready(uid) or room <= 0:
+		return 0
+	var amount := mini(item["yield"], room)
+	SaveManager.add_item(item["fruit"], amount)
+	state(uid)["ready_at"] = Farm.now() + item["seconds"]
+	Quests.record("pick", amount, item["fruit"])
+	SaveManager.save_game()
+	return amount
+
+
+# How long until something here can be picked up, or zero when there is nothing to wait for
+static func wait_left(uid: String) -> float:
+	match info(uid)["kind"]:
+		"home":
+			var longest := 0.0
+			for animal: Dictionary in state(uid)["animals"]:
+				if animal["ready_at"] > 0.0:
+					longest = maxf(longest, animal["ready_at"] - Farm.now())
+			return longest
+		"maker", "orchard":
+			return seconds_left(uid)
+	return 0.0
+
+
+static func finish_cost(seconds: float) -> int:
+	return maxi(ceili(seconds / GEM_SECONDS), 1)
+
+
+# Pays gems to end the wait at once
+static func finish(uid: String) -> bool:
+	var left := wait_left(uid)
+	if left <= 0.0 or not SaveManager.pay({"gems": finish_cost(left)}):
 		return false
-	state(uid)["ready_at"] = 0.0
-	SaveManager.add_item(info(uid)["output"])
-	Quests.record("make", 1, info(uid)["output"])
+	match info(uid)["kind"]:
+		"home":
+			for animal: Dictionary in state(uid)["animals"]:
+				if animal["ready_at"] > Farm.now():
+					animal["ready_at"] = Farm.now()
+		"maker":
+			for job: Dictionary in queue(uid):
+				job["ready_at"] -= left
+		"orchard":
+			state(uid)["ready_at"] = Farm.now()
 	SaveManager.save_game()
 	return true
 
@@ -204,8 +298,16 @@ static func ready_item(uid: String) -> String:
 	if item["kind"] == "home" and waiting(uid) > 0:
 		return Defs.ANIMALS[item["animal"]]["product"]
 	if item["kind"] == "maker" and is_busy(uid) and seconds_left(uid) <= 0.0:
-		return item["output"]
+		return queue(uid)[0]["output"]
+	if item["kind"] == "orchard" and orchard_ready(uid):
+		return item["fruit"]
 	return ""
+
+
+# Where a building stands, from the saved layout
+static func tile_of(uid: String) -> Vector2i:
+	var spot: Dictionary = SaveManager.data["layout"].get("b:" + uid, {})
+	return Vector2i(int(spot.get("x", 0)), int(spot.get("y", 0)))
 
 
 static func storage_size() -> int:

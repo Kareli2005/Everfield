@@ -52,6 +52,7 @@ var farm_ui: FarmUi
 var town_view := TownView.new(self)
 var town_ui: TownUi
 var sky := DayCycle.new()
+var fx := Fx.new()
 var _hover_overlay := Node2D.new()
 var _land_overlay := Node2D.new()
 var _tree_frames := {}
@@ -87,7 +88,11 @@ func _ready() -> void:
 		for tile: Vector2i in tiles:
 			farm_view.refresh(tile))
 	farm_ui = FarmUi.new(hud, editor, shop.refresh_coins)
+	farm_ui.fx = fx
+	farm_ui.coin_target = shop.coins_label
+	farm_ui.gem_target = shop.gems_label
 	add_child(farm_ui)
+	add_child(fx)
 	farm_ui.changed.connect(_hover_overlay.queue_redraw)
 	town_ui = TownUi.new(farm_ui, town_view, editor, hud)
 	add_child(town_ui)
@@ -312,7 +317,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif open_at(get_global_mouse_position()):
 			pass
 		elif Farm.crop_at(tile):
-			hud.toast(farm_ui.describe(tile))
+			farm_ui.open_crop(tile, func() -> void: farm_view.refresh(tile))
 		elif ground_layer.get_cell_source_id(tile) in GRASSES:
 			shop.offer(Land.plot_of(tile))
 
@@ -325,6 +330,8 @@ func open_at(point: Vector2) -> bool:
 	var parts := object.id.split(":")
 	if parts[0] == "npc":
 		town_ui.open_villager(parts[1])
+	elif parts[0] == "board":
+		town_ui.open_orders()
 	else:
 		town_ui.open_building(parts[1])
 	return true
@@ -351,9 +358,19 @@ func work(tile: Vector2i, dragging: bool) -> void:
 		FarmUi.Tool.WATER:
 			if Farm.water(tile):
 				farm_view.refresh(tile)
-				farm_view.popup(tile, "Watered")
+				fx.float_text(tile_to_world(tile), "Watered", load(FarmUi.ICON % "water"))
 				Sound.play("water")
 				town_view.act("water")
+		FarmUi.Tool.FERTILIZE:
+			if Farm.fertilize(tile):
+				farm_view.refresh(tile)
+				fx.float_text(tile_to_world(tile), "+1 crop", load(FarmUi.ICON % "fertilizer"))
+				Sound.play("plant")
+				town_view.act("sow")
+				farm_ui.refresh()
+			elif not dragging and Farm.fertilizer() == 0:
+				Sound.play("error")
+				hud.toast("No fertilizer. Buy some in the Shop")
 	farm_ui.refresh_goal()
 	_hover_overlay.queue_redraw()
 
@@ -369,7 +386,15 @@ func _harvest(tile: Vector2i) -> void:
 	Sound.play("harvest")
 	town_view.act("harvest")
 	farm_view.refresh(tile)
-	farm_view.popup(tile, "+%d %s  +%d XP" % [Farm.produce_of(id) - held, Crops.ALL[id]["name"], Crops.ALL[id]["xp"]])
+	var spot := tile_to_world(tile)
+	var amount := Farm.produce_of(id) - held
+	var label := "+%d %s" % [amount, Crops.ALL[id]["name"]]
+	fx.float_text(spot, label + ("  Bumper crop!" if Farm.last_harvest.get("bumper", false) else ""), Defs.icon(id))
+	fx.collect(spot, Defs.icon(id), amount, farm_ui.bag_button)
+	fx.collect(spot, load(Fx.XP_ICON), 1, farm_ui.xp_bar)
+	if Farm.last_harvest.get("gem", false):
+		fx.collect(spot, load(Fx.GEM_ICON), 1, shop.gems_label)
+		hud.toast("You found a gem in the soil!")
 	farm_ui.gain_xp(Crops.ALL[id]["xp"])
 
 
@@ -379,7 +404,7 @@ func _sow(tile: Vector2i, dragging: bool) -> void:
 		Sound.play("plant")
 		town_view.act("sow")
 		farm_view.refresh(tile)
-		farm_view.popup(tile, "+%d XP" % Farm.PLANT_XP)
+		fx.float_text(tile_to_world(tile), "+%d XP" % Farm.PLANT_XP, load(Fx.XP_ICON))
 		farm_ui.gain_xp(Farm.PLANT_XP)
 	elif not dragging:
 		if Farm.seeds_of(id) == 0:
@@ -406,6 +431,8 @@ func _can_work(tile: Vector2i) -> bool:
 			return Farm.can_plant(tile, farm_ui.seed_id)
 		FarmUi.Tool.WATER:
 			return Farm.can_water(tile)
+		FarmUi.Tool.FERTILIZE:
+			return Farm.can_fertilize(tile)
 	return Farm.is_ripe(tile)
 
 

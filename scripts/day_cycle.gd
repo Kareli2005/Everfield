@@ -69,10 +69,9 @@ func _ready() -> void:
 
 func update() -> void:
 	_paint()
-	if raining:
-		var tiles := Farm.rain()
-		if not tiles.is_empty():
-			watered.emit(tiles)
+	var tiles := Farm.rain() if raining else Farm.sprinkle()
+	if not tiles.is_empty():
+		watered.emit(tiles)
 
 
 func _paint() -> void:

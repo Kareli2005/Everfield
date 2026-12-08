@@ -34,9 +34,8 @@ func test_everything_made_is_worth_more_than_it_costs() -> void:
 		var animal: Dictionary = Defs.ANIMALS[id]
 		check(Defs.price(animal["product"]) > _worth(animal["feed"]), id + " pays for its feed")
 	for type: String in Defs.BUILDINGS:
-		var item: Dictionary = Defs.BUILDINGS[type]
-		if item["kind"] == "maker":
-			check(Defs.price(item["output"]) > _worth(item["input"]), type + " adds value")
+		for job: Dictionary in Defs.recipes(type):
+			check(Defs.price(job["output"]) > _worth(job["input"]), job["output"] + " adds value")
 
 
 func _worth(goods: Dictionary) -> int:
@@ -80,6 +79,14 @@ func _work_on(quest: Dictionary) -> void:
 				Ranch.collect(coop)
 			"make":
 				_make(item)
+			"pick":
+				_stock(item, Farm.produce_of(item) + 1)
+			"order":
+				var order := Orders.get_order(0)
+				_sell_all_but(order["items"].keys())
+				for id: String in order["items"]:
+					_stock(id, int(order["items"][id]))
+				Orders.deliver(0)
 
 
 func _grow(id: String, count: int) -> void:
@@ -119,6 +126,13 @@ func _earn() -> void:
 	Farm.sell(best)
 
 
+# Makes room in the bag the way a player would, by selling what is not needed
+func _sell_all_but(keep: Array) -> void:
+	for id: String in Defs.items():
+		if not keep.has(id) and Farm.produce_of(id) > 0:
+			Farm.sell(id)
+
+
 func _need_coins(amount: int) -> void:
 	for attempt in ROUND_LIMIT:
 		if int(save_manager.data["coins"]) >= amount:
@@ -149,29 +163,38 @@ func _stock(id: String, amount: int) -> void:
 		if Crops.ALL.has(id):
 			_need_level(Crops.ALL[id]["level"])
 			_grow(id, amount - Farm.produce_of(id))
-		elif id == "egg":
-			var coop := _need_building("coop")
-			while Ranch.state(coop)["animals"].size() < 2:
-				_need_coins(Defs.ANIMALS["chicken"]["cost"])
-				Ranch.buy_animal(coop)
-			_stock("wheat", Ranch.hungry(coop))
-			Ranch.feed(coop)
-			_wait(Defs.ANIMALS["chicken"]["seconds"])
-			Ranch.collect(coop)
-		else:
-			_make(id)
+			continue
+		var type := Defs.source_of(id)
+		match Defs.BUILDINGS[type]["kind"]:
+			"home":
+				var home := _need_building(type)
+				var kind: Dictionary = Defs.ANIMALS[Defs.BUILDINGS[type]["animal"]]
+				while Ranch.state(home)["animals"].size() < 2:
+					_need_coins(kind["cost"])
+					Ranch.buy_animal(home)
+				for feed: String in kind["feed"]:
+					_stock(feed, kind["feed"][feed] * Ranch.hungry(home))
+				Ranch.feed(home)
+				_wait(Ranch.wait_left(home))
+				Ranch.collect(home)
+			"orchard":
+				var orchard := _need_building(type)
+				_wait(Ranch.seconds_left(orchard))
+				Ranch.pick(orchard)
+			"maker":
+				_make(id)
 
 
 func _make(output: String) -> void:
-	for type: String in Defs.BUILDINGS:
-		if Defs.BUILDINGS[type].get("output", "") == output:
-			var uid := _need_building(type)
-			for input: String in Defs.BUILDINGS[type]["input"]:
-				_stock(input, Defs.BUILDINGS[type]["input"][input])
-			Ranch.start_job(uid)
-			_wait(Ranch.job_seconds(uid))
-			Ranch.collect_job(uid)
-			return
+	var type := Defs.source_of(output)
+	var uid := _need_building(type)
+	var job := Defs.recipe(type, output)
+	for input: String in job["input"]:
+		_stock(input, job["input"][input])
+	Ranch.start_job(uid, output)
+	if Ranch.is_busy(uid):
+		_wait(Ranch.queue(uid)[-1]["ready_at"] - Farm.now())
+	Ranch.collect_job(uid)
 
 
 func _wait(seconds: float) -> void:

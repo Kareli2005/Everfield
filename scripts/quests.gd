@@ -20,6 +20,13 @@ const ALL := [
 	{"title": "Bake 3 loaves", "who": "mara", "say": "Fresh bread, and I'll pay well.", "event": "make", "item": "bread", "count": 3, "coins": 500, "xp": 80},
 	{"title": "Harvest 12 corn", "who": "bren", "say": "Tall corn is a fine sight.", "event": "harvest", "item": "corn", "count": 12, "coins": 600, "xp": 80},
 	{"title": "Harvest 10 pumpkins", "who": "pip", "say": "The biggest pumpkins you can!", "event": "harvest", "item": "pumpkin", "count": 10, "coins": 900, "xp": 120},
+	{"title": "Fill 3 orders", "who": "mara", "say": "Folk pin their wishes on the board by your house.", "event": "order", "count": 3, "coins": 500, "xp": 70},
+	{"title": "Plant an apple tree", "who": "pip", "say": "Trees give fruit year after year!", "event": "build", "item": "apple_tree", "count": 1, "coins": 300, "xp": 50},
+	{"title": "Pick 6 apples", "who": "pip", "say": "Shake the branches gently.", "event": "pick", "item": "apple", "count": 6, "coins": 400, "xp": 60},
+	{"title": "Bake 2 pumpkin pies", "who": "bren", "say": "My late wife made the best pie. Try to beat it.", "event": "make", "item": "pie", "count": 2, "coins": 900, "xp": 120},
+	{"title": "Harvest 10 sunflowers", "who": "mara", "say": "Sunflower oil sells for a fortune.", "event": "harvest", "item": "sunflower", "count": 10, "coins": 1000, "xp": 140},
+	{"title": "Build a kitchen", "who": "mara", "say": "Juice, jam and soup. Everyone wants them.", "event": "build", "item": "kitchen", "count": 1, "coins": 800, "xp": 120},
+	{"title": "Cook 3 bowls of soup", "who": "bren", "say": "Nothing warms old bones like tomato soup.", "event": "make", "item": "soup", "count": 3, "coins": 2000, "xp": 250},
 ]
 
 

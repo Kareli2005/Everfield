@@ -5,6 +5,15 @@ const PLANT_XP := 1
 const WATER_SPEED := 2.0
 const SPROUT_UNTIL := 0.34
 const GIFT_SEEDS := 3
+const FERTILIZER := "fertilizer"
+const FERTILIZER_COST := 40
+const FERTILIZER_LEVEL := 2
+# Every so many harvested tiles one gives an extra crop, and less often a gem
+const BUMPER_EVERY := 8
+const GEM_EVERY := 25
+
+# What the last harvest brought in, for the pop-ups
+static var last_harvest := {}
 
 # Lets tests move time forward
 static var time_offset := 0.0
@@ -114,7 +123,8 @@ static func yield_of(tile: Vector2i) -> int:
 	var id := crop_at(tile)
 	if not id:
 		return 0
-	return 2 if Crops.ALL[id].get("thirsty", false) and is_watered(tile) else 1
+	var amount := 2 if Crops.ALL[id].get("thirsty", false) and is_watered(tile) else 1
+	return amount + (1 if is_fertilized(tile) else 0)
 
 
 # Returns the harvested crop, or an empty string if nothing was ready
@@ -122,12 +132,73 @@ static func harvest(tile: Vector2i) -> String:
 	var id := crop_at(tile)
 	if not is_ripe(tile) or Ranch.room_for(id) <= 0:
 		return ""
-	var amount := mini(yield_of(tile), Ranch.room_for(id))
+	var reaped := int(SaveManager.data["stats"].get("reap", 0)) + 1
+	var bumper := reaped % BUMPER_EVERY == 0
+	var gem := reaped % GEM_EVERY == 0
+	var amount := mini(yield_of(tile) + (1 if bumper else 0), Ranch.room_for(id))
 	SaveManager.add_item(id, amount)
+	if gem:
+		SaveManager.data["gems"] = int(SaveManager.data["gems"]) + 1
+	Quests.record("reap")
 	Quests.record("harvest", amount, id)
 	SaveManager.set_tile(tile, {"crop": ""})
 	SaveManager.save_game()
+	last_harvest = {"id": id, "amount": amount, "bumper": bumper, "gem": gem}
 	return id
+
+
+static func is_fertilized(tile: Vector2i) -> bool:
+	return SaveManager.get_tile(tile).get("fertilized", false)
+
+
+static func fertilizer() -> int:
+	return int(SaveManager.data["inventory"].get(FERTILIZER, 0))
+
+
+static func can_fertilize(tile: Vector2i) -> bool:
+	return crop_at(tile) != "" and not is_ripe(tile) and not is_fertilized(tile) and fertilizer() > 0
+
+
+static func fertilize(tile: Vector2i) -> bool:
+	if not can_fertilize(tile):
+		return false
+	SaveManager.add_item(FERTILIZER, -1)
+	SaveManager.get_tile(tile)["fertilized"] = true
+	Quests.record("fertilize")
+	SaveManager.save_game()
+	return true
+
+
+static func buy_fertilizer(count: int) -> bool:
+	if Progress.level() < FERTILIZER_LEVEL or not SaveManager.pay({"coins": FERTILIZER_COST * count}):
+		return false
+	SaveManager.add_item(FERTILIZER, count)
+	SaveManager.save_game()
+	return true
+
+
+# Pays gems to make a growing crop ripe at once
+static func finish(tile: Vector2i) -> bool:
+	if crop_at(tile) == "" or is_ripe(tile) or not SaveManager.pay({"gems": Ranch.finish_cost(seconds_left(tile))}):
+		return false
+	SaveManager.get_tile(tile)["ready_at"] = now()
+	SaveManager.save_game()
+	return true
+
+
+# Waters everything within reach of each sprinkler and returns the tiles it reached
+static func sprinkle() -> Array:
+	var reached := []
+	for uid: String in Ranch.all():
+		if Ranch.info(uid)["kind"] != "sprinkler" or not SaveManager.data["layout"].has("b:" + uid):
+			continue
+		var reach: int = Ranch.info(uid)["reach"]
+		var middle := Ranch.tile_of(uid)
+		for x in range(-reach, reach + 1):
+			for y in range(-reach, reach + 1):
+				if water(middle + Vector2i(x, y), false):
+					reached.append(middle + Vector2i(x, y))
+	return reached
 
 
 static func seeds_of(id: String) -> int:
@@ -151,7 +222,7 @@ static func buy_seeds(id: String, count: int) -> bool:
 # Sells up to count, or everything held, and returns the coins earned
 static func sell(id: String, count := -1) -> int:
 	var sold := produce_of(id) if count < 0 else mini(count, produce_of(id))
-	var earned: int = sold * Defs.price(id)
+	var earned: int = sold * Market.price(id)
 	Quests.record("sell", sold, id)
 	SaveManager.add_item(id, -sold)
 	SaveManager.add_coins(earned)

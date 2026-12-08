@@ -4,7 +4,7 @@ signal save_loaded(data: Dictionary)
 
 const SAVE_PATH := "user://savegame.json"
 const TEMP_PATH := "user://savegame.json.tmp"
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 const BACKUP_PATH := "user://savegame.v%d.bak"
 const STARTING_COINS := 500
 const CURRENCIES := ["coins", "gems"]
@@ -43,13 +43,25 @@ func load_game() -> void:
 		if parsed is Dictionary:
 			var version := int(parsed.get("version", 1))
 			if version < SAVE_VERSION:
-				# Version 2 only added keys, which the defaults fill in; keep the old file regardless
+				# Versions 2 and 3 mostly added keys, which the defaults fill in; keep the old file regardless
 				DirAccess.copy_absolute(SAVE_PATH, BACKUP_PATH % version)
 			data.merge(parsed, true)
 			data["coins"] = int(data["coins"])
+			data["gems"] = int(data["gems"])
+			if version < 3:
+				_queue_old_jobs()
 		else:
 			push_warning("SaveManager: invalid save file, starting fresh")
 	save_loaded.emit(data)
+
+
+# Version 2 makers ran one job, timed by the building's ready_at
+func _queue_old_jobs() -> void:
+	for building: Dictionary in data["buildings"].values():
+		var recipes := Defs.recipes(building["type"])
+		if not recipes.is_empty() and building.get("ready_at", 0.0) > 0.0:
+			building["queue"] = [{"output": recipes[0]["output"], "ready_at": building["ready_at"]}]
+			building["ready_at"] = 0.0
 
 
 func has_save() -> bool:
@@ -117,4 +129,5 @@ static func _new_data() -> Dictionary:
 		"stats": {},
 		"awards": [],
 		"daily": {},
+		"orders": [],
 	}

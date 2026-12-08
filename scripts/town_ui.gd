@@ -17,6 +17,7 @@ var _removing := ""
 # The building panel being shown, so its timers can be redrawn
 var _building := ""
 var _building_panel: MenuPanel
+var _orders_panel: MenuPanel
 
 
 func _init(farm_ui: FarmUi, view: TownView, editor: LayoutEditor, hud: Hud) -> void:
@@ -29,6 +30,7 @@ func _init(farm_ui: FarmUi, view: TownView, editor: LayoutEditor, hud: Hud) -> v
 func _ready() -> void:
 	_farm_ui.build_button.pressed.connect(open_build_shop)
 	_farm_ui.awards_button.pressed.connect(open_awards)
+	_farm_ui.orders_button.pressed.connect(open_orders)
 	remove_dialog.title = "Remove"
 	remove_dialog.ok_button_text = "Remove"
 	remove_dialog.confirmed.connect(_remove)
@@ -70,10 +72,14 @@ func place_new(type: String) -> void:
 
 func open_building(uid: String) -> void:
 	var item := Ranch.info(uid)
-	var panel := _farm_ui.open_panel(item["name"], 280.0)
+	# A tree full of fruit is picked with one click
+	if item["kind"] == "orchard" and Ranch.orchard_ready(uid) and _farm_ui.panel == null:
+		_pick(uid)
+		return
+	var panel := _farm_ui.open_panel(item["name"], 320.0 if item["kind"] == "maker" else 280.0)
 	_building = uid
 	_building_panel = panel
-	if item["kind"] != "decor":
+	if item["kind"] in Ranch.UPGRADABLE:
 		_note(panel, "Level %d of %d" % [Ranch.level_of(uid), Ranch.MAX_LEVEL])
 	match item["kind"]:
 		"home":
@@ -82,6 +88,11 @@ func open_building(uid: String) -> void:
 			_maker_rows(panel, uid)
 		"storage":
 			_note(panel, "Storage: %d of %d used" % [Ranch.storage_used(), Ranch.storage_size()])
+		"orchard":
+			_orchard_rows(panel, uid)
+		"sprinkler":
+			_note(panel, "Waters every crop within %d tiles, rain or shine" % item["reach"])
+	_finish_button(panel, uid)
 	if Ranch.can_upgrade(uid):
 		var cost := Ranch.upgrade_cost(uid)
 		panel.add_button("Upgrade  %d" % cost, func() -> void: _upgrade(uid)).disabled = not SaveManager.can_afford({"coins": cost})
@@ -113,6 +124,81 @@ func open_villager(who: String) -> void:
 	panel.add_button("Close", _farm_ui.close_panel)
 
 
+func open_orders() -> void:
+	var panel := _farm_ui.open_panel("Orders", 380.0)
+	_orders_panel = panel
+	_building = ""
+	_note(panel, "Fill orders for more than the market pays")
+	for index in Orders.SLOTS:
+		var box := PanelContainer.new()
+		panel.rows.add_child(box)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 4)
+		box.add_child(row)
+		if Orders.is_waiting(index):
+			var wait := Label.new()
+			wait.text = "A new order comes in %s" % FarmUi.time_text(Orders.seconds_until(index))
+			wait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			wait.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			wait.add_theme_font_size_override("font_size", FarmUi.SMALL_TEXT + 1)
+			row.add_child(wait)
+			continue
+		var order := Orders.get_order(index)
+		var wants := VBoxContainer.new()
+		wants.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		wants.add_theme_constant_override("separation", 0)
+		row.add_child(wants)
+		var who := Label.new()
+		who.text = "%s wants:" % PEOPLE[order["who"]]["name"]
+		who.add_theme_font_size_override("font_size", FarmUi.SMALL_TEXT)
+		wants.add_child(who)
+		var goods := HBoxContainer.new()
+		wants.add_child(goods)
+		for id: String in order["items"]:
+			var icon := TextureRect.new()
+			icon.texture = Defs.icon(id)
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.custom_minimum_size = Vector2(18, 18)
+			icon.tooltip_text = Defs.item_name(id)
+			goods.add_child(icon)
+			var count := Label.new()
+			var need := int(order["items"][id])
+			count.text = "%d/%d" % [mini(Farm.produce_of(id), need), need]
+			count.add_theme_font_size_override("font_size", FarmUi.SMALL_TEXT)
+			count.modulate = Color(0.7, 1, 0.6) if Farm.produce_of(id) >= need else Color(1, 0.75, 0.7)
+			goods.add_child(count)
+		var reward := Label.new()
+		reward.text = "%d coins, %d XP%s" % [order["coins"], order["xp"], ", 1 gem" if int(order["gems"]) > 0 else ""]
+		reward.add_theme_font_size_override("font_size", FarmUi.SMALL_TEXT)
+		reward.modulate = Color(1, 0.92, 0.6)
+		wants.add_child(reward)
+		var deliver := _button(row, "Deliver", func() -> void: _deliver(index))
+		deliver.disabled = not Orders.can_deliver(index)
+		_button(row, "Skip", func() -> void:
+			Orders.skip(index)
+			Sound.play("close")
+			open_orders())
+	panel.add_button("Close", _farm_ui.close_panel)
+
+
+func _deliver(index: int) -> void:
+	var from := get_viewport().get_visible_rect().get_center()
+	var order := Orders.deliver(index)
+	if order.is_empty():
+		return
+	Sound.play("coins")
+	var fx := _farm_ui.fx
+	fx.fly(from, load(Fx.COIN_ICON), 5, _farm_ui.coin_target)
+	fx.fly(from, load(Fx.XP_ICON), 2, _farm_ui.xp_bar)
+	if int(order["gems"]) > 0:
+		fx.fly(from, load(Fx.GEM_ICON), 1, _farm_ui.gem_target)
+	_hud.toast("%s thanks you! +%d coins" % [PEOPLE[order["who"]]["name"], order["coins"]])
+	_farm_ui.gain_xp(order["xp"])
+	_view.refresh()
+	open_orders()
+
+
 func open_awards() -> void:
 	var panel := _farm_ui.open_panel("Awards", 360.0)
 	var daily := panel.add_button("", _claim_daily)
@@ -121,8 +207,9 @@ func open_awards() -> void:
 	var list := panel.add_list(160.0)
 	for award: Dictionary in Rewards.ACHIEVEMENTS:
 		var text := "%s\n%d / %d" % [award["title"], Rewards.progress(award), award["count"]]
-		var row := _row(list, load("res://assets/ui/icon_coin.svg"), text)
-		var button := _button(row, "Done" if Rewards.is_claimed(award) else "%d" % award["coins"], func() -> void: _claim_award(award))
+		var row := _row(list, load(Fx.GEM_ICON if award.get("gems", 0) else Fx.COIN_ICON), text)
+		var prize := "%d" % award["coins"] + (" +%d gem" % award["gems"] if award.get("gems", 0) else "")
+		var button := _button(row, "Done" if Rewards.is_claimed(award) else prize, func() -> void: _claim_award(award))
 		button.disabled = not Rewards.can_claim(award)
 	panel.add_button("Close", _farm_ui.close_panel)
 
@@ -148,28 +235,90 @@ func _home_rows(panel: MenuPanel, uid: String) -> void:
 
 
 func _maker_rows(panel: MenuPanel, uid: String) -> void:
-	var item := Ranch.info(uid)
-	var product := Defs.item_name(item["output"]).to_lower()
-	_note(panel, "%s makes 1 %s in %s" % [Defs.list(item["input"]), product, FarmUi.time_text(Ranch.job_seconds(uid))])
-	if not Ranch.is_busy(uid):
-		var start := panel.add_button("Make %s" % product, func() -> void:
-			if Ranch.start_job(uid):
+	var type: String = Ranch.state(uid)["type"]
+	var list := panel.add_list(120.0)
+	for job: Dictionary in Defs.recipes(type):
+		var output: String = job["output"]
+		var row := _row(list, Defs.icon(output), "%s  %s\n%s" % [Defs.item_name(output), FarmUi.time_text(Ranch.job_seconds(uid, output)), Defs.list(job["input"])])
+		_button(row, "Make", func() -> void:
+			if Ranch.start_job(uid, output):
 				Sound.play("plant")
-				_changed(uid))
-		start.disabled = not SaveManager.can_afford(item["input"])
+				_changed(uid)).disabled = not Ranch.can_start(uid, output)
+	var queue := Ranch.queue(uid)
+	var line := "Queue %d / %d" % [queue.size(), Ranch.queue_size(uid)]
+	if not queue.is_empty():
+		var first: String = Defs.item_name(queue[0]["output"])
+		line += ":  %s %s" % [first, "ready" if Ranch.seconds_left(uid) <= 0.0 else FarmUi.time_text(Ranch.seconds_left(uid))]
+		if queue.size() > 1:
+			line += ", then %d more" % (queue.size() - 1)
+	_note(panel, line)
+	var done := Ranch.done_jobs(uid)
+	if done:
+		panel.add_button("Collect %d" % done, func() -> void: _collect_job(uid))
+
+
+func _orchard_rows(panel: MenuPanel, uid: String) -> void:
+	var item := Ranch.info(uid)
+	var fruit := Defs.item_name(item["fruit"]).to_lower()
+	_note(panel, "Grows %d %s every %s" % [item["yield"], fruit, FarmUi.time_text(item["seconds"])])
+	if Ranch.orchard_ready(uid):
+		panel.add_button("Pick %s" % fruit, func() -> void: _pick(uid))
+	else:
+		_note(panel, "Ripe in %s" % FarmUi.time_text(Ranch.seconds_left(uid)))
+
+
+# Pays gems to skip whatever is being waited for here
+func _finish_button(panel: MenuPanel, uid: String) -> void:
+	var left := Ranch.wait_left(uid)
+	if left <= 0.0:
 		return
-	var left := Ranch.seconds_left(uid)
-	var text := "Collect %s" % product if left <= 0.0 else "%s left" % FarmUi.time_text(left)
-	panel.add_button(text, func() -> void: _collect_job(uid)).disabled = left > 0.0
+	var cost := Ranch.finish_cost(left)
+	var button := panel.add_button("Finish now  %d gem%s" % [cost, "" if cost == 1 else "s"], func() -> void:
+		if Ranch.finish(uid):
+			Sound.play("quest")
+			_changed(uid))
+	button.icon = load(Fx.GEM_ICON)
+	button.disabled = int(SaveManager.data["gems"]) < cost
 
 
-func _collect_job(uid: String) -> void:
-	if not Ranch.collect_job(uid):
+func _pick(uid: String) -> void:
+	var item := Ranch.info(uid)
+	var picked := Ranch.pick(uid)
+	if not picked:
 		_refuse("No room in the bag. Sell something or build a silo")
 		return
 	Sound.play("harvest")
-	_farm_ui.gain_xp(Ranch.info(uid)["xp"])
+	_fly_from(uid, item["fruit"], picked)
+	_farm_ui.gain_xp(item["xp"])
+	_view.refresh()
+	_farm_ui.refresh()
+	if _farm_ui.panel == _building_panel and _building == uid:
+		_farm_ui.close_panel()
+
+
+func _collect_job(uid: String) -> void:
+	var made := Ranch.collect_job(uid)
+	if made.is_empty():
+		_refuse("No room in the bag. Sell something or build a silo")
+		return
+	Sound.play("harvest")
+	var xp := 0
+	for output: String in made:
+		xp += Defs.recipe(Ranch.state(uid)["type"], output)["xp"]
+	_fly_from(uid, made[0], made.size())
+	_farm_ui.gain_xp(xp)
 	_changed(uid)
+
+
+# Goods fly from the building into the bag, with a star for the XP
+func _fly_from(uid: String, item: String, count: int) -> void:
+	var fx := _farm_ui.fx
+	if not fx or not _view.buildings.has(uid):
+		return
+	var at: Vector2 = _view.buildings[uid].node.position + Vector2(0, -30)
+	fx.float_text(at, "+%d %s" % [count, Defs.item_name(item)], Defs.icon(item))
+	fx.collect(at, Defs.icon(item), count, _farm_ui.bag_button)
+	fx.collect(at, load(Fx.XP_ICON), 1, _farm_ui.xp_bar)
 
 
 func _feed(uid: String) -> void:
@@ -187,6 +336,7 @@ func _collect(uid: String) -> void:
 		_refuse("No room in the bag. Sell something or build a silo")
 		return
 	Sound.play("harvest")
+	_fly_from(uid, Defs.ANIMALS[Ranch.info(uid)["animal"]]["product"], taken)
 	_farm_ui.gain_xp(taken * Defs.ANIMALS[Ranch.info(uid)["animal"]]["xp"])
 	_changed(uid)
 
@@ -233,10 +383,14 @@ func _refuse(message: String) -> void:
 
 # Redraws an open building panel while something in it is counting down
 func _tick() -> void:
+	if _orders_panel and _farm_ui.panel == _orders_panel:
+		if range(Orders.SLOTS).any(Orders.is_waiting):
+			open_orders()
+		return
 	if not _building or _farm_ui.panel != _building_panel or remove_dialog.visible or Ranch.state(_building).is_empty():
 		return
 	var kind: String = Ranch.info(_building)["kind"]
-	if kind == "home" or (kind == "maker" and Ranch.is_busy(_building)):
+	if kind == "home" or kind == "orchard" or (kind == "maker" and Ranch.is_busy(_building)):
 		open_building(_building)
 
 
@@ -246,9 +400,13 @@ func _purpose(type: String) -> String:
 		"home":
 			return "Keeps %s" % Defs.ANIMALS[item["animal"]]["plural"]
 		"maker":
-			return "Makes %s" % Defs.item_name(item["output"]).to_lower()
+			return "Makes %s" % ", ".join(Defs.recipes(type).map(func(job: Dictionary) -> String: return Defs.item_name(job["output"]).to_lower()))
 		"storage":
 			return "Holds %d more goods" % Ranch.STORAGE_PER_LEVEL
+		"orchard":
+			return "Grows %s" % Defs.item_name(item["fruit"]).to_lower()
+		"sprinkler":
+			return "Waters crops nearby"
 	return "Decoration"
 
 

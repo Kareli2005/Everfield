@@ -29,8 +29,12 @@ func _run() -> void:
 	var passed := 0
 	var failed := 0
 
+	# Names after -- pick which test files run, e.g. -- test_farm
+	var only := OS.get_cmdline_user_args()
 	for file in DirAccess.get_files_at(TEST_DIR):
 		if not (file.begins_with("test_") and file.ends_with(".gd")) or file == "test_case.gd":
+			continue
+		if not only.is_empty() and not only.has(file.get_basename()):
 			continue
 		var script: GDScript = load(TEST_DIR.path_join(file))
 		if script == null or not script.can_instantiate():

@@ -2,11 +2,13 @@ class_name LandShop
 extends CanvasLayer
 
 const COIN_ICON := "res://assets/ui/icon_coin.svg"
+const GEM_ICON := "res://assets/ui/icon_gem.svg"
 
 signal bought(plot: Vector2i)
 
 var plot := Land.HOME
 var coins_label := Label.new()
+var gems_label := Label.new()
 var dialog := ConfirmationDialog.new()
 
 
@@ -17,11 +19,14 @@ func _ready() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	counter.add_child(row)
-	var coin := TextureRect.new()
-	coin.texture = load(COIN_ICON)
-	coin.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	row.add_child(coin)
-	row.add_child(coins_label)
+	for part: Array in [[COIN_ICON, coins_label], [GEM_ICON, gems_label]]:
+		var icon := TextureRect.new()
+		icon.texture = load(part[0])
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		row.add_child(icon)
+		row.add_child(part[1])
+	gems_label.tooltip_text = "Gems finish waits at once"
+	gems_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	dialog.title = "Land"
 	dialog.ok_button_text = "Buy"
 	dialog.confirmed.connect(_buy)
@@ -55,6 +60,7 @@ func _buy() -> void:
 
 func refresh_coins() -> void:
 	coins_label.text = format_amount(SaveManager.data["coins"])
+	gems_label.text = format_amount(int(SaveManager.data["gems"]))
 
 
 # 12,500 below a million, then 1.2M, 3B, 50T

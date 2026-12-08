@@ -39,15 +39,15 @@ func test_a_maker_turns_goods_into_others() -> void:
 	save_manager.add_item("wheat", 3)
 	check(Ranch.start_job(uid), "started")
 	check_equal(Farm.produce_of("wheat"), 0, "wheat used")
-	check(not Ranch.collect_job(uid), "still milling")
+	check(Ranch.collect_job(uid).is_empty(), "still milling")
 	save_manager.save_game()
 	save_manager.load_game()
 	Farm.time_offset = 3600.0
-	check(Ranch.collect_job(uid), "done after a reload")
+	check_equal(Ranch.collect_job(uid), ["flour"], "done after a reload")
 	check_equal(Farm.produce_of("flour"), 1, "flour")
 	var coins: int = save_manager.data["coins"]
-	check_equal(Farm.sell("flour"), Defs.price("flour"), "sells")
-	check_equal(save_manager.data["coins"], coins + Defs.price("flour"), "paid")
+	check_equal(Farm.sell("flour"), Market.price("flour"), "sells")
+	check_equal(save_manager.data["coins"], coins + Market.price("flour"), "paid")
 	Farm.time_offset = 0.0
 
 

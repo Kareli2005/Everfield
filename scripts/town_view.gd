@@ -16,9 +16,15 @@ const ACTIONS := ["hoe", "water", "sow", "harvest"]
 const ACTION_SECONDS := 0.9
 const REFRESH_SECONDS := 0.5
 const VILLAGERS := {"bren": Vector2i(-4, -3), "mara": Vector2i(4, -3), "pip": Vector2i(4, 4)}
+const BOARD_ART := "res://assets/sprites/props/board.png"
+const BOARD_TILE := Vector2i(-1, 3)
+const BOARD := "board"
+const ORDERS_ICON := "res://assets/ui/icon_orders.svg"
+const BUBBLE_HEIGHT := {true: -60.0, false: -66.0}
 
 var buildings := {}
 var villagers := {}
+var board: FarmObject
 var farmer := AnimatedSprite2D.new()
 
 var _world: Node2D
@@ -42,6 +48,7 @@ func populate() -> void:
 		buildings[uid] = object
 	for who: String in VILLAGERS:
 		_add_villager(who)
+	_add_board()
 	farmer.sprite_frames = _frames(PERSON_ART, "farmer", 5.0)
 	for action: String in ACTIONS:
 		farmer.sprite_frames.add_animation(action)
@@ -103,9 +110,17 @@ func has_bubble(uid: String) -> bool:
 
 func refresh() -> void:
 	for uid: String in _herds.keys() + _bubbles.keys() + buildings.keys():
+		if uid == BOARD:
+			continue
 		var kept := buildings.has(uid)
 		_refresh_herd(uid, kept)
 		_refresh_bubble(uid, kept)
+		if kept and Ranch.info(uid)["kind"] == "orchard":
+			var type: String = Ranch.state(uid)["type"]
+			var art := Defs.ripe_art(type) if Ranch.orchard_ready(uid) else Defs.building_art(type)
+			buildings[uid].sprite.sprite_frames.set_frame("default", 0, load(art))
+	var wanted := range(Orders.SLOTS).any(Orders.can_deliver)
+	_show_bubble(BOARD, board, load(ORDERS_ICON) if wanted else null)
 
 
 func _process(delta: float) -> void:
@@ -124,8 +139,8 @@ func _process(delta: float) -> void:
 			animal["offset"] = offset
 			sprite.position = buildings[uid].node.position + offset
 	for uid: String in _bubbles:
-		var node: Node2D = buildings[uid].node
-		_bubbles[uid].position = node.position + Vector2(0, -66 + sin(_time * 3.0) * 2.0)
+		var object: FarmObject = board if uid == BOARD else buildings[uid]
+		_bubbles[uid].position = object.node.position + Vector2(0, BUBBLE_HEIGHT[object.size == 1] + sin(_time * 3.0) * 2.0)
 
 
 func _move_farmer(delta: float) -> void:
@@ -174,18 +189,23 @@ func _refresh_herd(uid: String, kept: bool) -> void:
 
 func _refresh_bubble(uid: String, kept: bool) -> void:
 	var item := Ranch.ready_item(uid) if kept else ""
-	if not item:
-		if _bubbles.has(uid):
-			_bubbles[uid].queue_free()
-			_bubbles.erase(uid)
+	_show_bubble(uid, buildings.get(uid), Defs.icon(item) if item else null)
+
+
+# An icon bobbing over something that has goods waiting, or nothing when the art is null
+func _show_bubble(key: String, object: FarmObject, art: Texture2D) -> void:
+	if not art:
+		if _bubbles.has(key):
+			_bubbles[key].queue_free()
+			_bubbles.erase(key)
 		return
-	if not _bubbles.has(uid):
+	if not _bubbles.has(key):
 		var bubble := Sprite2D.new()
 		bubble.z_index = 50
-		bubble.position = buildings[uid].node.position + Vector2(0, -66)
+		bubble.position = object.node.position + Vector2(0, BUBBLE_HEIGHT[object.size == 1])
 		_world.add_child(bubble)
-		_bubbles[uid] = bubble
-	_bubbles[uid].texture = Defs.icon(item)
+		_bubbles[key] = bubble
+	_bubbles[key].texture = art
 
 
 func _add_villager(who: String) -> void:
@@ -199,6 +219,20 @@ func _add_villager(who: String) -> void:
 	object.movable = false
 	_world.editor.add(object)
 	villagers[who] = object
+
+
+func _add_board() -> void:
+	var sprite := AnimatedSprite2D.new()
+	var frames := SpriteFrames.new()
+	frames.add_frame("default", load(BOARD_ART))
+	sprite.sprite_frames = frames
+	_world.fit_art(sprite, DECOR_OFFSET)
+	_world.entities.add_child(sprite)
+	var tile := BOARD_TILE
+	if not SaveManager.data["layout"].has("board:orders"):
+		tile = _free_tile(BOARD_TILE)
+	board = FarmObject.new("board:orders", sprite, sprite, tile)
+	_world.editor.add(board)
 
 
 # The nearest tile that is neither built on nor farmed
