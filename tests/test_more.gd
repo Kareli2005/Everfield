@@ -148,7 +148,7 @@ func test_orders_pay_more_than_selling() -> void:
 	var coins: int = save_manager.data["coins"]
 	check_equal(Orders.deliver(0), order, "delivered")
 	check_equal(save_manager.data["coins"], coins + int(order["coins"]), "paid")
-	check(Orders.get_order(0) != order, "a new order took its place")
+	check(not Orders.is_waiting(0), "a new order took its place")
 	check_equal(int(save_manager.data["stats"]["order"]), 1, "counted")
 
 
@@ -290,6 +290,52 @@ func test_the_dog_follows_and_likes_a_pat() -> void:
 	check(world.town_view.dog_hit(dog.position + Vector2(0, -6)), "clickable")
 	check_equal(world.town_view.pet_dog(), TownView.PET_DOG_XP, "xp")
 	check_equal(world.town_view.pet_dog(), 0, "not again so soon")
+
+
+func test_fishing_uses_bait_and_better_fish_need_levels() -> void:
+	check(not Fishing.cast(), "no bait")
+	check(Fishing.buy_bait(2), "bought")
+	check(Fishing.cast(), "cast")
+	check_equal(Fishing.bait(), 1, "one used")
+	for i in 200:
+		check(Fishing.roll() in ["sardine", "goldfish"], "only easy fish at level 1")
+	_rich()
+	var caught := {}
+	for i in 400:
+		caught[Fishing.roll()] = true
+	check_equal(caught.size(), Fishing.FISH.size(), "every fish bites later")
+	check_equal(Fishing.land("bass"), "bass", "landed")
+	check_equal(Farm.produce_of("bass"), 1, "in the bag")
+	check_equal(int(save_manager.data["stats"]["fish"]), 1, "counted")
+
+
+func test_reeling_in_from_the_panel() -> void:
+	var world := open_scene(GAME_SCENE)
+	Fishing.buy_bait(1)
+	world.town_ui.open_fishing()
+	world.town_ui._fish_button.pressed.emit()
+	check_equal(world.town_ui._fishing, "waiting", "line cast")
+	var waited := 0.0
+	while world.town_ui._fishing == "waiting" and waited < Fishing.BITE_AFTER.y + 1.0:
+		waited += await _frame()
+	check_equal(world.town_ui._fishing, "bite", "a bite")
+	world.town_ui._fish_button.pressed.emit()
+	var fish := 0
+	for id: String in Fishing.FISH:
+		fish += Farm.produce_of(id)
+	check_equal(fish, 1, "caught")
+
+
+func test_clicking_the_sea_opens_fishing() -> void:
+	var world := open_scene(GAME_SCENE)
+	var sea := Vector2i(0, Land.last_tile() + world.BEACH_WIDTH + 3)
+	world.click(world.tile_to_world(sea))
+	check(world.town_ui._fish_panel != null and world.farm_ui.panel == world.town_ui._fish_panel, "fishing open")
+
+
+func _frame() -> float:
+	await tree.process_frame
+	return tree.root.get_process_delta_time()
 
 
 func _rich() -> void:

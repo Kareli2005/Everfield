@@ -21,6 +21,7 @@ const ALL := [
 	{"title": "Harvest 12 corn", "who": "bren", "say": "Tall corn is a fine sight.", "event": "harvest", "item": "corn", "count": 12, "coins": 600, "xp": 80},
 	{"title": "Harvest 10 pumpkins", "who": "pip", "say": "The biggest pumpkins you can!", "event": "harvest", "item": "pumpkin", "count": 10, "coins": 900, "xp": 120},
 	{"title": "Fill 3 orders", "who": "mara", "say": "Folk pin their wishes on the board by your house.", "event": "order", "count": 3, "coins": 500, "xp": 70},
+	{"title": "Catch 5 fish", "who": "pip", "say": "Click the sea to fish. Bring bait!", "event": "fish", "count": 5, "coins": 300, "xp": 40},
 	{"title": "Plant an apple tree", "who": "pip", "say": "Trees give fruit year after year!", "event": "build", "item": "apple_tree", "count": 1, "coins": 300, "xp": 50},
 	{"title": "Pick 6 apples", "who": "pip", "say": "Shake the branches gently.", "event": "pick", "item": "apple", "count": 6, "coins": 400, "xp": 60},
 	{"title": "Bake 2 pumpkin pies", "who": "bren", "say": "My late wife made the best pie. Try to beat it.", "event": "make", "item": "pie", "count": 2, "coins": 900, "xp": 120},

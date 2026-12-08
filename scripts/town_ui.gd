@@ -18,6 +18,12 @@ var _removing := ""
 var _building := ""
 var _building_panel: MenuPanel
 var _orders_panel: MenuPanel
+# Fishing goes from casting to waiting for a bite to reeling in
+var _fishing := ""
+var _fish_panel: MenuPanel
+var _fish_status := Label.new()
+var _fish_button: Button
+var _cast_id := 0
 
 
 func _init(farm_ui: FarmUi, view: TownView, editor: LayoutEditor, hud: Hud) -> void:
@@ -197,6 +203,78 @@ func _deliver(index: int) -> void:
 	_farm_ui.gain_xp(order["xp"])
 	_view.refresh()
 	open_orders()
+
+
+func open_fishing() -> void:
+	var panel := _farm_ui.open_panel("Fishing", 280.0)
+	_fish_panel = panel
+	_building = ""
+	_fishing = ""
+	_cast_id += 1
+	_note(panel, "Cast your line, wait for a bite, then reel in fast")
+	_fish_status = Label.new()
+	_fish_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fish_status.add_theme_font_size_override("font_size", FarmUi.SMALL_TEXT + 3)
+	_fish_status.text = "Bait: %d" % Fishing.bait()
+	panel.rows.add_child(_fish_status)
+	_fish_button = panel.add_button("Cast", _cast_or_reel)
+	_fish_button.disabled = Fishing.bait() == 0
+	var buy := panel.add_button("Buy 5 bait  %d" % (Fishing.BAIT_COST * 5), func() -> void:
+		if Fishing.buy_bait(5):
+			Sound.play("buy")
+			_farm_ui.refresh()
+			open_fishing())
+	buy.icon = Defs.icon(Fishing.BAIT)
+	buy.disabled = not SaveManager.can_afford({"coins": Fishing.BAIT_COST * 5})
+	panel.add_button("Close", _farm_ui.close_panel)
+
+
+func _cast_or_reel() -> void:
+	if _fishing == "bite":
+		_reel()
+		return
+	if _fishing or not Fishing.cast():
+		return
+	Sound.play("water")
+	_fishing = "waiting"
+	_cast_id += 1
+	var cast := _cast_id
+	_fish_status.text = "Waiting for a bite..."
+	_fish_button.disabled = true
+	await get_tree().create_timer(Fishing.bite_delay()).timeout
+	if cast != _cast_id or _farm_ui.panel != _fish_panel:
+		return
+	_fishing = "bite"
+	_fish_status.text = "A bite! Reel in!"
+	_fish_button.text = "Reel in!"
+	_fish_button.disabled = false
+	Sound.play("pick_up")
+	await get_tree().create_timer(Fishing.REEL_SECONDS).timeout
+	if cast != _cast_id or _farm_ui.panel != _fish_panel:
+		return
+	_fishing = ""
+	_refuse("It got away...")
+	open_fishing()
+	_fish_status.text = "It got away. Bait: %d" % Fishing.bait()
+
+
+func _reel() -> void:
+	_fishing = ""
+	_cast_id += 1
+	var fish := Fishing.land(Fishing.roll())
+	if not fish:
+		_refuse("No room in the bag. Sell something or build a silo")
+		open_fishing()
+		return
+	Sound.play("harvest")
+	var center := get_viewport().get_visible_rect().get_center()
+	_farm_ui.fx.fly(center, Defs.icon(fish), 1, _farm_ui.bag_button)
+	_farm_ui.fx.fly(center, load(Fx.XP_ICON), 1, _farm_ui.xp_bar)
+	if fish == "goldfish":
+		_hud.toast("A golden fish! What luck!")
+	_farm_ui.gain_xp(Fishing.XP)
+	open_fishing()
+	_fish_status.text = "You caught a %s!" % Defs.item_name(fish).to_lower()
 
 
 func open_awards() -> void:

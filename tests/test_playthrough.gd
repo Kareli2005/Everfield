@@ -81,6 +81,11 @@ func _work_on(quest: Dictionary) -> void:
 				_make(item)
 			"pick":
 				_stock(item, Farm.produce_of(item) + 1)
+			"fish":
+				_need_coins(Fishing.BAIT_COST)
+				Fishing.buy_bait(1)
+				Fishing.cast()
+				Fishing.land(Fishing.roll())
 			"order":
 				var order := Orders.get_order(0)
 				_sell_all_but(order["items"].keys())
@@ -163,6 +168,13 @@ func _stock(id: String, amount: int) -> void:
 		if Crops.ALL.has(id):
 			_need_level(Crops.ALL[id]["level"])
 			_grow(id, amount - Farm.produce_of(id))
+			continue
+		if Fishing.FISH.has(id):
+			_need_level(Fishing.FISH[id]["level"])
+			_need_coins(Fishing.BAIT_COST)
+			Fishing.buy_bait(1)
+			Fishing.cast()
+			Fishing.land(Fishing.roll())
 			continue
 		var type := Defs.source_of(id)
 		match Defs.BUILDINGS[type]["kind"]:

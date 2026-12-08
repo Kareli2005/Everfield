@@ -12,6 +12,7 @@ const ACHIEVEMENTS := [
 	{"id": "veteran", "title": "Veteran: reach level 8", "stat": "level", "count": 8, "coins": 800, "gems": 3},
 	{"id": "merchant", "title": "Merchant: fill 20 orders", "stat": "order", "count": 20, "coins": 800, "gems": 2},
 	{"id": "orchardist", "title": "Orchardist: pick 60 fruit", "stat": "pick", "count": 60, "coins": 600, "gems": 1},
+	{"id": "angler", "title": "Angler: catch 40 fish", "stat": "fish", "count": 40, "coins": 500, "gems": 1},
 	{"id": "grower", "title": "Grower: fertilize 30 crops", "stat": "fertilize", "count": 30, "coins": 400, "gems": 1},
 	{"id": "master", "title": "Master farmer: reach level 12", "stat": "level", "count": 12, "coins": 2500, "gems": 5},
 ]

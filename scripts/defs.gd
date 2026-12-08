@@ -13,6 +13,11 @@ const GOODS := {
 	"apple": {"name": "Apple", "sell": 30, "about": "Picked from an apple tree"},
 	"cherry": {"name": "Cherry", "sell": 55, "about": "Picked from a cherry tree"},
 	"orange": {"name": "Orange", "sell": 80, "about": "Picked from an orange tree"},
+	"sardine": {"name": "Sardine", "sell": 14, "about": "Caught in the sea"},
+	"bass": {"name": "Sea bass", "sell": 40, "about": "Caught in the sea"},
+	"salmon": {"name": "Salmon", "sell": 90, "about": "A prize catch"},
+	"goldfish": {"name": "Golden fish", "sell": 300, "about": "Very rare and very valuable"},
+	"stew": {"name": "Fish stew", "sell": 320, "about": "Cooked from sea bass and potatoes"},
 	"honey": {"name": "Honey", "sell": 70, "about": "Flower beds near the hive bring more"},
 	"cornmeal": {"name": "Cornmeal", "sell": 300, "about": "Ground from corn"},
 	"oil": {"name": "Sunflower oil", "sell": 880, "about": "Pressed from sunflowers"},
@@ -67,6 +72,7 @@ const BUILDINGS := {
 	"kitchen": {"name": "Kitchen", "kind": "maker", "level": 6, "cost": 2000, "recipes": [
 		{"output": "juice", "input": {"apple": 3}, "seconds": 180, "xp": 12},
 		{"output": "jam", "input": {"cherry": 3}, "seconds": 300, "xp": 20},
+		{"output": "stew", "input": {"bass": 2, "potato": 2}, "seconds": 360, "xp": 28},
 		{"output": "soup", "input": {"tomato": 2, "cabbage": 1}, "seconds": 480, "xp": 36},
 	]},
 	"sprinkler": {"name": "Sprinkler", "kind": "sprinkler", "reach": 2, "level": 6, "cost": 600},
@@ -104,6 +110,8 @@ static func about(id: String) -> String:
 static func icon(id: String) -> Texture2D:
 	if id == Farm.FERTILIZER:
 		return load("res://assets/ui/icon_fertilizer.svg")
+	if id == Fishing.BAIT:
+		return load("res://assets/ui/item_bait.svg")
 	return load("res://assets/ui/%s_%s.svg" % ["crop" if Crops.ALL.has(id) else "item", id])
 
 

@@ -16,6 +16,7 @@ const CONTROLS := [
 	["Workshops", "Queue several jobs; upgrades add places"],
 	["Fruit trees", "Click a tree full of fruit to pick it"],
 	["Orders", "Board by the house; pays more than selling"],
+	["Fishing", "Click the sea; reel in when a fish bites"],
 	["Gems", "From levels, awards and luck; finish waits"],
 	["Villagers", "Click them for jobs and rewards"],
 	["Menu", "Esc"],

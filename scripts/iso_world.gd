@@ -312,16 +312,23 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif _working:
 		_working = false
 	elif event.position.distance_to(_press_position) <= CLICK_SLOP:
-		if editor.active:
-			editor.click(get_global_mouse_position())
-		elif town_view.dog_hit(get_global_mouse_position()):
-			_pet_dog()
-		elif open_at(get_global_mouse_position()):
-			pass
-		elif Farm.crop_at(tile):
-			farm_ui.open_crop(tile, func() -> void: farm_view.refresh(tile))
-		elif ground_layer.get_cell_source_id(tile) in GRASSES:
-			shop.offer(Land.plot_of(tile))
+		click(get_global_mouse_position())
+
+
+func click(point: Vector2) -> void:
+	var tile := world_to_tile(point)
+	if editor.active:
+		editor.click(point)
+	elif town_view.dog_hit(point):
+		_pet_dog()
+	elif open_at(point):
+		pass
+	elif Farm.crop_at(tile):
+		farm_ui.open_crop(tile, func() -> void: farm_view.refresh(tile))
+	elif ground_layer.get_cell_source_id(tile) in GRASSES:
+		shop.offer(Land.plot_of(tile))
+	elif ground_layer.get_cell_source_id(tile) in [Ground.SEA, Ground.SHORELINE]:
+		town_ui.open_fishing()
 
 
 # Opens the building or villager under the point, if there is one
