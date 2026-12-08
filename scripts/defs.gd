@@ -13,6 +13,7 @@ const GOODS := {
 	"apple": {"name": "Apple", "sell": 30, "about": "Picked from an apple tree"},
 	"cherry": {"name": "Cherry", "sell": 55, "about": "Picked from a cherry tree"},
 	"orange": {"name": "Orange", "sell": 80, "about": "Picked from an orange tree"},
+	"honey": {"name": "Honey", "sell": 70, "about": "Flower beds near the hive bring more"},
 	"cornmeal": {"name": "Cornmeal", "sell": 300, "about": "Ground from corn"},
 	"oil": {"name": "Sunflower oil", "sell": 880, "about": "Pressed from sunflowers"},
 	"butter": {"name": "Butter", "sell": 190, "about": "Churned from milk"},
@@ -50,6 +51,7 @@ const BUILDINGS := {
 		{"output": "butter", "input": {"milk": 3}, "seconds": 240, "xp": 16},
 	]},
 	"apple_tree": {"name": "Apple tree", "kind": "orchard", "art": "orchard_apple", "fruit": "apple", "yield": 3, "seconds": 600, "xp": 5, "level": 3, "cost": 300},
+	"beehive": {"name": "Beehive", "kind": "orchard", "art": "beehive", "fruit": "honey", "yield": 2, "seconds": 720, "xp": 7, "level": 4, "cost": 450, "flowers": true},
 	"fold": {"name": "Sheep fold", "kind": "home", "animal": "sheep", "level": 4, "cost": 900},
 	"bakery": {"name": "Bakery", "kind": "maker", "level": 4, "cost": 1200, "recipes": [
 		{"output": "bread", "input": {"flour": 1, "egg": 2}, "seconds": 240, "xp": 22},

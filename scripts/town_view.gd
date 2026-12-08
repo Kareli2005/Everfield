@@ -21,11 +21,19 @@ const BOARD_TILE := Vector2i(-1, 3)
 const BOARD := "board"
 const ORDERS_ICON := "res://assets/ui/icon_orders.svg"
 const BUBBLE_HEIGHT := {true: -60.0, false: -66.0}
+const DOG_SCALE := 0.42
+const DOG_SPEED := 80.0
+# The dog trots beside the farmer and only follows once left this far behind
+const DOG_SIDE := Vector2(-16, 4)
+const DOG_SLACK := 18.0
+const PET_DOG_SECONDS := 600.0
+const PET_DOG_XP := 2
 
 var buildings := {}
 var villagers := {}
 var board: FarmObject
 var farmer := AnimatedSprite2D.new()
+var dog := AnimatedSprite2D.new()
 
 var _world: Node2D
 var _herds := {}
@@ -60,6 +68,11 @@ func populate() -> void:
 	_world.entities.add_child(farmer)
 	farmer.position = _world.tile_to_world(Vector2i(0, 3))
 	_farmer_target = farmer.position
+	dog.sprite_frames = _frames(ANIMAL_ART, "dog", 5.0)
+	_world.fit_art(dog, ANIMAL_OFFSET)
+	dog.scale *= DOG_SCALE
+	_world.entities.add_child(dog)
+	dog.position = farmer.position + DOG_SIDE
 	refresh()
 
 
@@ -126,6 +139,7 @@ func refresh() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	_move_farmer(delta)
+	_move_dog(delta)
 	for uid: String in _herds:
 		for animal: Dictionary in _herds[uid]:
 			animal["rest"] -= delta
@@ -158,6 +172,31 @@ func _move_farmer(delta: float) -> void:
 	else:
 		farmer.animation = "default"
 		farmer.stop()
+
+
+func _move_dog(delta: float) -> void:
+	var spot := farmer.position + DOG_SIDE
+	if dog.position.distance_to(spot) > DOG_SLACK or (dog.is_playing() and dog.position.distance_to(spot) > 2.0):
+		dog.flip_h = spot.x < dog.position.x
+		dog.position = dog.position.move_toward(spot, DOG_SPEED * delta)
+		dog.play("default")
+	else:
+		dog.stop()
+		dog.frame = 0
+
+
+func dog_hit(point: Vector2) -> bool:
+	return point.distance_to(dog.position + Vector2(0, -6)) < 9.0
+
+
+# Petting the dog now and then is worth a little XP
+func pet_dog() -> int:
+	var now := Farm.now()
+	if now - float(SaveManager.data["dog_petted_at"]) < PET_DOG_SECONDS:
+		return 0
+	SaveManager.data["dog_petted_at"] = now
+	SaveManager.save_game()
+	return PET_DOG_XP
 
 
 # Animals roam the yard in front of their building

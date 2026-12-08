@@ -260,7 +260,9 @@ func _maker_rows(panel: MenuPanel, uid: String) -> void:
 func _orchard_rows(panel: MenuPanel, uid: String) -> void:
 	var item := Ranch.info(uid)
 	var fruit := Defs.item_name(item["fruit"]).to_lower()
-	_note(panel, "Grows %d %s every %s" % [item["yield"], fruit, FarmUi.time_text(item["seconds"])])
+	_note(panel, "Grows %d %s every %s" % [Ranch.fruit_yield(uid), fruit, FarmUi.time_text(item["seconds"])])
+	if item.get("flowers", false):
+		_note(panel, "Flower beds nearby: %d of %d" % [Ranch.flowers_near(uid), Ranch.MAX_FLOWERS])
 	if Ranch.orchard_ready(uid):
 		panel.add_button("Pick %s" % fruit, func() -> void: _pick(uid))
 	else:
@@ -404,7 +406,7 @@ func _purpose(type: String) -> String:
 		"storage":
 			return "Holds %d more goods" % Ranch.STORAGE_PER_LEVEL
 		"orchard":
-			return "Grows %s" % Defs.item_name(item["fruit"]).to_lower()
+			return "Makes %s" % Defs.item_name(item["fruit"]).to_lower()
 		"sprinkler":
 			return "Waters crops nearby"
 	return "Decoration"

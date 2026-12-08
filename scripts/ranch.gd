@@ -16,6 +16,9 @@ const HAPPY := 80.0
 # One gem skips this many seconds of waiting
 const GEM_SECONDS := 300.0
 const UPGRADABLE := ["home", "maker", "storage"]
+# Bees bring more honey for each flower bed this close, up to the limit
+const FLOWER_REACH := 2
+const MAX_FLOWERS := 3
 
 
 static func all() -> Dictionary:
@@ -247,12 +250,26 @@ static func pick(uid: String) -> int:
 	var room := room_for(item["fruit"])
 	if not orchard_ready(uid) or room <= 0:
 		return 0
-	var amount := mini(item["yield"], room)
+	var amount := mini(fruit_yield(uid), room)
 	SaveManager.add_item(item["fruit"], amount)
 	state(uid)["ready_at"] = Farm.now() + item["seconds"]
 	Quests.record("pick", amount, item["fruit"])
 	SaveManager.save_game()
 	return amount
+
+
+static func fruit_yield(uid: String) -> int:
+	return info(uid)["yield"] + (flowers_near(uid) if info(uid).get("flowers", false) else 0)
+
+
+static func flowers_near(uid: String) -> int:
+	var found := 0
+	for other: String in all():
+		if state(other)["type"] == "flowerbed" and SaveManager.data["layout"].has("b:" + other):
+			var gap := (tile_of(other) - tile_of(uid)).abs()
+			if maxi(gap.x, gap.y) <= FLOWER_REACH:
+				found += 1
+	return mini(found, MAX_FLOWERS)
 
 
 # How long until something here can be picked up, or zero when there is nothing to wait for

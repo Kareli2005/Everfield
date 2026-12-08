@@ -314,6 +314,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.position.distance_to(_press_position) <= CLICK_SLOP:
 		if editor.active:
 			editor.click(get_global_mouse_position())
+		elif town_view.dog_hit(get_global_mouse_position()):
+			_pet_dog()
 		elif open_at(get_global_mouse_position()):
 			pass
 		elif Farm.crop_at(tile):
@@ -335,6 +337,14 @@ func open_at(point: Vector2) -> bool:
 	else:
 		town_ui.open_building(parts[1])
 	return true
+
+
+func _pet_dog() -> void:
+	var xp := town_view.pet_dog()
+	fx.float_text(town_view.dog.position, "Woof!" if not xp else "Woof!  +%d XP" % xp, load("res://assets/ui/icon_heart.svg"))
+	Sound.play("pick_up")
+	if xp:
+		farm_ui.gain_xp(xp)
 
 
 func work(tile: Vector2i, dragging: bool) -> void:

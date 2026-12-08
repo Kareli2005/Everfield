@@ -266,6 +266,32 @@ func test_every_new_panel_opens() -> void:
 	check(world.farm_ui.panel != null, "crop panel")
 
 
+func test_flower_beds_near_a_hive_bring_more_honey() -> void:
+	Farm.time_offset = 0.0
+	_rich()
+	var hive := Ranch.build("beehive")
+	save_manager.data["layout"]["b:" + hive] = {"x": 0, "y": 4, "flipped": false}
+	check_equal(Ranch.fruit_yield(hive), 2, "bees alone")
+	for x in [1, 2, 4]:
+		var bed := Ranch.build("flowerbed")
+		save_manager.data["layout"]["b:" + bed] = {"x": x, "y": 4, "flipped": false}
+	check_equal(Ranch.flowers_near(hive), 2, "the far bed does not count")
+	Farm.time_offset = 3600.0
+	check_equal(Ranch.pick(hive), 4, "more honey")
+	Farm.time_offset = 0.0
+
+
+func test_the_dog_follows_and_likes_a_pat() -> void:
+	var world := open_scene(GAME_SCENE)
+	var dog: AnimatedSprite2D = world.town_view.dog
+	world.town_view.walk_to(Vector2i(3, 3))
+	await tree.create_timer(1.5).timeout
+	check(dog.position.distance_to(world.town_view.farmer.position) < 40.0, "kept up")
+	check(world.town_view.dog_hit(dog.position + Vector2(0, -6)), "clickable")
+	check_equal(world.town_view.pet_dog(), TownView.PET_DOG_XP, "xp")
+	check_equal(world.town_view.pet_dog(), 0, "not again so soon")
+
+
 func _rich() -> void:
 	save_manager.data["coins"] = 100000
 	save_manager.data["xp"] = 50000

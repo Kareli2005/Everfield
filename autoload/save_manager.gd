@@ -130,4 +130,5 @@ static func _new_data() -> Dictionary:
 		"awards": [],
 		"daily": {},
 		"orders": [],
+		"dog_petted_at": 0.0,
 	}
