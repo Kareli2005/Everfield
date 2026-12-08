@@ -1,0 +1,12 @@
+{
+ "chicken_0": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
+ "chicken_1": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
+ "cow_0": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
+ "cow_1": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
+ "sheep_0": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
+ "sheep_1": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
+ "pig_0": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
+ "pig_1": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
+ "dog_0": {"w": 288, "h": 264, "frames": 1, "durations": [100]},
+ "dog_1": {"w": 288, "h": 264, "frames": 1, "durations": [100]}
+}

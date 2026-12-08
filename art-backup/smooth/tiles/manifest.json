@@ -1,0 +1,86 @@
+{
+ "sea": {
+  "w": 288,
+  "h": 180,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ]
+ },
+ "shoreline": {
+  "w": 288,
+  "h": 180,
+  "frames": 6,
+  "durations": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ]
+ },
+ "grass_0": {
+  "w": 288,
+  "h": 180,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "grass_1": {
+  "w": 288,
+  "h": 180,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "grass_2": {
+  "w": 288,
+  "h": 180,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "grass_3": {
+  "w": 288,
+  "h": 180,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "sand_0": {
+  "w": 288,
+  "h": 180,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "sand_1": {
+  "w": 288,
+  "h": 180,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "soil": {
+  "w": 288,
+  "h": 180,
+  "frames": 1
+ },
+ "soil_wet": {
+  "w": 288,
+  "h": 180,
+  "frames": 1
+ }
+}
