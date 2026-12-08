@@ -149,40 +149,184 @@
   "h": 24,
   "frames": 1
  },
- "item_egg": {"w": 24, "h": 24, "frames": 1},
- "item_milk": {"w": 24, "h": 24, "frames": 1},
- "item_wool": {"w": 24, "h": 24, "frames": 1},
- "item_truffle": {"w": 24, "h": 24, "frames": 1},
- "item_flour": {"w": 24, "h": 24, "frames": 1},
- "item_cheese": {"w": 24, "h": 24, "frames": 1},
- "item_bread": {"w": 24, "h": 24, "frames": 1},
- "item_cloth": {"w": 24, "h": 24, "frames": 1},
- "icon_build": {"w": 14, "h": 14, "frames": 1},
- "item_cornmeal": {"w": 24, "h": 24, "frames": 1},
- "item_butter": {"w": 24, "h": 24, "frames": 1},
- "item_pie": {"w": 24, "h": 24, "frames": 1},
- "item_cake": {"w": 24, "h": 24, "frames": 1},
- "item_sweater": {"w": 24, "h": 24, "frames": 1},
- "item_oil": {"w": 24, "h": 24, "frames": 1},
- "item_juice": {"w": 24, "h": 24, "frames": 1},
- "item_apple": {"w": 24, "h": 24, "frames": 1},
- "item_orange": {"w": 24, "h": 24, "frames": 1},
- "item_cherry": {"w": 24, "h": 24, "frames": 1},
- "item_jam": {"w": 24, "h": 24, "frames": 1},
- "item_soup": {"w": 24, "h": 24, "frames": 1},
- "icon_xp": {"w": 14, "h": 14, "frames": 1},
- "icon_gem": {"w": 14, "h": 14, "frames": 1},
- "icon_orders": {"w": 14, "h": 14, "frames": 1},
- "icon_fertilizer": {"w": 14, "h": 14, "frames": 1},
- "crop_strawberry": {"w": 24, "h": 24, "frames": 1},
- "crop_sunflower": {"w": 24, "h": 24, "frames": 1},
- "crop_cabbage": {"w": 24, "h": 24, "frames": 1},
- "item_honey": {"w": 24, "h": 24, "frames": 1},
- "icon_heart": {"w": 14, "h": 14, "frames": 1},
- "item_sardine": {"w": 24, "h": 24, "frames": 1},
- "item_bass": {"w": 24, "h": 24, "frames": 1},
- "item_salmon": {"w": 24, "h": 24, "frames": 1},
- "item_goldfish": {"w": 24, "h": 24, "frames": 1},
- "item_stew": {"w": 24, "h": 24, "frames": 1},
- "item_bait": {"w": 24, "h": 24, "frames": 1}
+ "item_egg": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_milk": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_wool": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_truffle": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_flour": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_cheese": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_bread": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_cloth": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "icon_build": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "item_cornmeal": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_butter": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_pie": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_cake": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_sweater": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_oil": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_juice": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_apple": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_orange": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_cherry": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_jam": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_soup": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "icon_xp": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "icon_gem": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "icon_orders": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "icon_fertilizer": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "crop_strawberry": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "crop_sunflower": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "crop_cabbage": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_honey": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "icon_heart": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "item_sardine": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_bass": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_salmon": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_goldfish": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_stew": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ },
+ "item_bait": {
+  "w": 24,
+  "h": 24,
+  "frames": 1
+ }
 }

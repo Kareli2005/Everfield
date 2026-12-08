@@ -5,7 +5,7 @@ signal changed
 signal rejected
 
 const CARRIED_ALPHA := 0.7
-const ICON := "res://assets/ui/icon_%s.svg"
+const ICON := "res://assets/ui/icon_%s.png"
 
 var active := false
 var selected: FarmObject

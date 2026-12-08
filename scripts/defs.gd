@@ -109,10 +109,10 @@ static func about(id: String) -> String:
 
 static func icon(id: String) -> Texture2D:
 	if id == Farm.FERTILIZER:
-		return load("res://assets/ui/icon_fertilizer.svg")
+		return load("res://assets/ui/icon_fertilizer.png")
 	if id == Fishing.BAIT:
-		return load("res://assets/ui/item_bait.svg")
-	return load("res://assets/ui/%s_%s.svg" % ["crop" if Crops.ALL.has(id) else "item", id])
+		return load("res://assets/ui/item_bait.png")
+	return load("res://assets/ui/%s_%s.png" % ["crop" if Crops.ALL.has(id) else "item", id])
 
 
 static func stack_limit(id: String) -> int:

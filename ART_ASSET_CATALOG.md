@@ -4,12 +4,12 @@
 
 Taken from the art the game currently uses (`assets/`).
 
-- **Style:** smooth vector-drawn art with fine texture detail. Not pixel art.
-- **Perspective:** 2:1 isometric. Game tile 48x24; world art is rendered at 6x (a tile is 288x144, plus a 36px edge).
+- **Style:** pixel art, made from the vector drawings by `tmp-sprites/tools/pixelize.gd`: hard edges, up to 16 colours per sprite, darkened edge pixels, flat shadows.
+- **Perspective:** 2:1 isometric. Tile 64x32 (texture 64x40 with the edge), one texture pixel per world unit.
 - **Outlines:** thin dark outlines on objects and icons; none on ground tiles.
 - **Lighting:** from the top-left, with a soft oval shadow under trees and plants.
 - **Palette:** saturated leaf greens, warm browns, terracotta roofs, sand yellow, mid blue water. UI in wood browns with gold highlights.
-- **Anchoring:** objects stand on the bottom-centre of their footprint; crops share one 288x252 canvas; large buildings 864x720.
+- **Anchoring:** objects stand on the bottom-centre of their footprint; crops share one 64x56 canvas; props and trees 64x88; large buildings 192x160.
 - **UI:** rounded wooden panels and buttons, gold focus ring, large simple icons.
 - **Sources:** SVGs in `tmp-sprites/*/detail`, `*/hd` and `ui/hd`, built by `tmp-sprites/tools/`.
 
@@ -21,191 +21,191 @@ All files below are loaded by the game.
 
 | File | Size | Format | Description | Usage | Integrated |
 |---|---|---|---|---|---|
-| `chicken_0.png` | 288x264 | PNG | Chicken, frame 0 | Roams beside its building | Yes |
-| `chicken_1.png` | 288x264 | PNG | Chicken, frame 1 | Roams beside its building | Yes |
-| `cow_0.png` | 288x264 | PNG | Cow, frame 0 | Roams beside its building | Yes |
-| `cow_1.png` | 288x264 | PNG | Cow, frame 1 | Roams beside its building | Yes |
-| `pig_0.png` | 288x264 | PNG | Pig, frame 0 | Roams beside its building | Yes |
-| `pig_1.png` | 288x264 | PNG | Pig, frame 1 | Roams beside its building | Yes |
-| `sheep_0.png` | 288x264 | PNG | Sheep, frame 0 | Roams beside its building | Yes |
-| `sheep_1.png` | 288x264 | PNG | Sheep, frame 1 | Roams beside its building | Yes |
-| `dog_0.png` | 288x264 | PNG | Farm dog, frame 0 | Follows the farmer | Yes |
-| `dog_1.png` | 288x264 | PNG | Farm dog, frame 1 | Follows the farmer | Yes |
+| `chicken_0.png` | 26x23 | PNG | Chicken, frame 0 | Roams beside its building | Yes |
+| `chicken_1.png` | 26x23 | PNG | Chicken, frame 1 | Roams beside its building | Yes |
+| `cow_0.png` | 42x38 | PNG | Cow, frame 0 | Roams beside its building | Yes |
+| `cow_1.png` | 42x38 | PNG | Cow, frame 1 | Roams beside its building | Yes |
+| `pig_0.png` | 33x31 | PNG | Pig, frame 0 | Roams beside its building | Yes |
+| `pig_1.png` | 33x31 | PNG | Pig, frame 1 | Roams beside its building | Yes |
+| `sheep_0.png` | 35x32 | PNG | Sheep, frame 0 | Roams beside its building | Yes |
+| `sheep_1.png` | 35x32 | PNG | Sheep, frame 1 | Roams beside its building | Yes |
+| `dog_0.png` | 27x25 | PNG | Farm dog, frame 0 | Follows the farmer | Yes |
+| `dog_1.png` | 27x25 | PNG | Farm dog, frame 1 | Follows the farmer | Yes |
 
 ### `assets/sprites/buildings/`
 
 | File | Size | Format | Description | Usage | Integrated |
 |---|---|---|---|---|---|
-| `bakery.png` | 864x720 | PNG | Bakery | Placeable building | Yes |
-| `barn.png` | 864x720 | PNG | Cow barn | Placeable building | Yes |
-| `coop.png` | 864x720 | PNG | Chicken coop | Placeable building | Yes |
-| `dairy.png` | 864x720 | PNG | Dairy | Placeable building | Yes |
-| `farmhouse.png` | 864x630 | PNG | Home | Home, movable | Yes |
-| `fold.png` | 864x720 | PNG | Sheep fold | Placeable building | Yes |
-| `loom.png` | 864x720 | PNG | Weaving house | Placeable building | Yes |
-| `mill.png` | 864x720 | PNG | Windmill | Placeable building | Yes |
-| `silo.png` | 864x720 | PNG | Silo | Placeable building | Yes |
-| `sty.png` | 864x720 | PNG | Pig sty | Placeable building | Yes |
-| `pond.png` | 864x720 | PNG | Pond with lilies and reeds | Placeable decoration | Yes |
-| `kitchen.png` | 864x720 | PNG | Kitchen | Placeable building | Yes |
+| `bakery.png` | 192x160 | PNG | Bakery | Placeable building | Yes |
+| `barn.png` | 192x160 | PNG | Cow barn | Placeable building | Yes |
+| `coop.png` | 192x160 | PNG | Chicken coop | Placeable building | Yes |
+| `dairy.png` | 192x160 | PNG | Dairy | Placeable building | Yes |
+| `farmhouse.png` | 192x140 | PNG | Home | Home, movable | Yes |
+| `fold.png` | 192x160 | PNG | Sheep fold | Placeable building | Yes |
+| `loom.png` | 192x160 | PNG | Weaving house | Placeable building | Yes |
+| `mill.png` | 192x160 | PNG | Windmill | Placeable building | Yes |
+| `silo.png` | 192x160 | PNG | Silo | Placeable building | Yes |
+| `sty.png` | 192x160 | PNG | Pig sty | Placeable building | Yes |
+| `pond.png` | 192x160 | PNG | Pond with lilies and reeds | Placeable decoration | Yes |
+| `kitchen.png` | 192x160 | PNG | Kitchen | Placeable building | Yes |
 
 ### `assets/sprites/characters/`
 
 | File | Size | Format | Description | Usage | Integrated |
 |---|---|---|---|---|---|
-| `bren_0.png` | 240x336 | PNG | Old Bren, frame 0 | Villager with goals | Yes |
-| `bren_1.png` | 240x336 | PNG | Old Bren, frame 1 | Villager with goals | Yes |
-| `farmer_0.png` | 240x336 | PNG | Farmer, frame 0 | Walks the farm | Yes |
-| `farmer_1.png` | 240x336 | PNG | Farmer, frame 1 | Walks the farm | Yes |
-| `mara_0.png` | 240x336 | PNG | Mara, market trader, frame 0 | Villager with goals | Yes |
-| `mara_1.png` | 240x336 | PNG | Mara, market trader, frame 1 | Villager with goals | Yes |
-| `pip_0.png` | 240x336 | PNG | Pip, frame 0 | Villager with goals | Yes |
-| `pip_1.png` | 240x336 | PNG | Pip, frame 1 | Villager with goals | Yes |
-| `farmer_harvest_0.png` | 288x336 | PNG | Farmer, harvest frame 0 | Tool animation | Yes |
-| `farmer_harvest_1.png` | 288x336 | PNG | Farmer, harvest frame 1 | Tool animation | Yes |
-| `farmer_hoe_0.png` | 288x336 | PNG | Farmer, hoe frame 0 | Tool animation | Yes |
-| `farmer_hoe_1.png` | 288x336 | PNG | Farmer, hoe frame 1 | Tool animation | Yes |
-| `farmer_sow_0.png` | 288x336 | PNG | Farmer, sow frame 0 | Tool animation | Yes |
-| `farmer_sow_1.png` | 288x336 | PNG | Farmer, sow frame 1 | Tool animation | Yes |
-| `farmer_water_0.png` | 288x336 | PNG | Farmer, water frame 0 | Tool animation | Yes |
-| `farmer_water_1.png` | 288x336 | PNG | Farmer, water frame 1 | Tool animation | Yes |
+| `bren_0.png` | 32x45 | PNG | Old Bren, frame 0 | Villager with goals | Yes |
+| `bren_1.png` | 32x45 | PNG | Old Bren, frame 1 | Villager with goals | Yes |
+| `farmer_0.png` | 32x45 | PNG | Farmer, frame 0 | Walks the farm | Yes |
+| `farmer_1.png` | 32x45 | PNG | Farmer, frame 1 | Walks the farm | Yes |
+| `mara_0.png` | 32x45 | PNG | Mara, market trader, frame 0 | Villager with goals | Yes |
+| `mara_1.png` | 32x45 | PNG | Mara, market trader, frame 1 | Villager with goals | Yes |
+| `pip_0.png` | 32x45 | PNG | Pip, frame 0 | Villager with goals | Yes |
+| `pip_1.png` | 32x45 | PNG | Pip, frame 1 | Villager with goals | Yes |
+| `farmer_harvest_0.png` | 38x45 | PNG | Farmer, harvest frame 0 | Tool animation | Yes |
+| `farmer_harvest_1.png` | 38x45 | PNG | Farmer, harvest frame 1 | Tool animation | Yes |
+| `farmer_hoe_0.png` | 38x45 | PNG | Farmer, hoe frame 0 | Tool animation | Yes |
+| `farmer_hoe_1.png` | 38x45 | PNG | Farmer, hoe frame 1 | Tool animation | Yes |
+| `farmer_sow_0.png` | 38x45 | PNG | Farmer, sow frame 0 | Tool animation | Yes |
+| `farmer_sow_1.png` | 38x45 | PNG | Farmer, sow frame 1 | Tool animation | Yes |
+| `farmer_water_0.png` | 38x45 | PNG | Farmer, water frame 0 | Tool animation | Yes |
+| `farmer_water_1.png` | 38x45 | PNG | Farmer, water frame 1 | Tool animation | Yes |
 
 ### `assets/sprites/crops/`
 
 | File | Size | Format | Description | Usage | Integrated |
 |---|---|---|---|---|---|
-| `carrot_growing.png` | 288x252 | PNG | Carrot growing | Crop stage | Yes |
-| `carrot_ripe.png` | 288x252 | PNG | Carrot ripe | Crop stage | Yes |
-| `corn_growing.png` | 288x252 | PNG | Corn growing | Crop stage | Yes |
-| `corn_ripe.png` | 288x252 | PNG | Corn ripe | Crop stage | Yes |
-| `potato_growing.png` | 288x252 | PNG | Potato growing | Crop stage | Yes |
-| `potato_ripe.png` | 288x252 | PNG | Potato ripe | Crop stage | Yes |
-| `pumpkin_growing.png` | 288x252 | PNG | Pumpkin growing | Crop stage | Yes |
-| `pumpkin_ripe.png` | 288x252 | PNG | Pumpkin ripe | Crop stage | Yes |
-| `sprout.png` | 288x252 | PNG | Young shoots | First crop stage | Yes |
-| `tomato_growing.png` | 288x252 | PNG | Tomato growing | Crop stage | Yes |
-| `tomato_ripe.png` | 288x252 | PNG | Tomato ripe | Crop stage | Yes |
-| `wheat_growing.png` | 288x252 | PNG | Wheat growing | Crop stage | Yes |
-| `wheat_ripe.png` | 288x252 | PNG | Wheat ripe | Crop stage | Yes |
-| `strawberry_growing.png` | 288x252 | PNG | Strawberry growing | Crop stage | Yes |
-| `strawberry_ripe.png` | 288x252 | PNG | Strawberry ripe | Crop stage | Yes |
-| `sunflower_growing.png` | 288x252 | PNG | Sunflower growing | Crop stage | Yes |
-| `sunflower_ripe.png` | 288x252 | PNG | Sunflower ripe | Crop stage | Yes |
-| `cabbage_growing.png` | 288x252 | PNG | Cabbage growing | Crop stage | Yes |
-| `cabbage_ripe.png` | 288x252 | PNG | Cabbage ripe | Crop stage | Yes |
+| `carrot_growing.png` | 64x56 | PNG | Carrot growing | Crop stage | Yes |
+| `carrot_ripe.png` | 64x56 | PNG | Carrot ripe | Crop stage | Yes |
+| `corn_growing.png` | 64x56 | PNG | Corn growing | Crop stage | Yes |
+| `corn_ripe.png` | 64x56 | PNG | Corn ripe | Crop stage | Yes |
+| `potato_growing.png` | 64x56 | PNG | Potato growing | Crop stage | Yes |
+| `potato_ripe.png` | 64x56 | PNG | Potato ripe | Crop stage | Yes |
+| `pumpkin_growing.png` | 64x56 | PNG | Pumpkin growing | Crop stage | Yes |
+| `pumpkin_ripe.png` | 64x56 | PNG | Pumpkin ripe | Crop stage | Yes |
+| `sprout.png` | 64x56 | PNG | Young shoots | First crop stage | Yes |
+| `tomato_growing.png` | 64x56 | PNG | Tomato growing | Crop stage | Yes |
+| `tomato_ripe.png` | 64x56 | PNG | Tomato ripe | Crop stage | Yes |
+| `wheat_growing.png` | 64x56 | PNG | Wheat growing | Crop stage | Yes |
+| `wheat_ripe.png` | 64x56 | PNG | Wheat ripe | Crop stage | Yes |
+| `strawberry_growing.png` | 64x56 | PNG | Strawberry growing | Crop stage | Yes |
+| `strawberry_ripe.png` | 64x56 | PNG | Strawberry ripe | Crop stage | Yes |
+| `sunflower_growing.png` | 64x56 | PNG | Sunflower growing | Crop stage | Yes |
+| `sunflower_ripe.png` | 64x56 | PNG | Sunflower ripe | Crop stage | Yes |
+| `cabbage_growing.png` | 64x56 | PNG | Cabbage growing | Crop stage | Yes |
+| `cabbage_ripe.png` | 64x56 | PNG | Cabbage ripe | Crop stage | Yes |
 
 ### `assets/sprites/props/`
 
 | File | Size | Format | Description | Usage | Integrated |
 |---|---|---|---|---|---|
-| `bench.png` | 288x396 | PNG | Bench | Placeable decoration | Yes |
-| `fence.png` | 288x396 | PNG | Fence | Placeable decoration | Yes |
-| `flowerbed.png` | 288x396 | PNG | Flowerbed | Placeable decoration | Yes |
-| `rock.png` | 288x396 | PNG | Rock | Placeable decoration | Yes |
-| `scarecrow.png` | 288x396 | PNG | Scarecrow | Placeable decoration | Yes |
-| `tree_apple.png` | 288x396 | PNG | Tree apple | Forest and farm trees | Yes |
-| `tree_birch.png` | 288x396 | PNG | Tree birch | Forest and farm trees | Yes |
-| `tree_oak.png` | 288x396 | PNG | Tree oak | Forest and farm trees | Yes |
-| `tree_pine.png` | 288x396 | PNG | Tree pine | Forest and farm trees | Yes |
-| `well.png` | 288x396 | PNG | Well | Placeable decoration | Yes |
-| `path.png` | 288x396 | PNG | Stone path | Placeable decoration | Yes |
-| `gate.png` | 288x396 | PNG | Wooden gate | Placeable decoration | Yes |
-| `orchard_apple.png` | 288x396 | PNG | Apple tree | Fruit tree | Yes |
-| `orchard_apple_ripe.png` | 288x396 | PNG | Apple tree, with fruit | Fruit tree | Yes |
-| `orchard_cherry.png` | 288x396 | PNG | Cherry tree | Fruit tree | Yes |
-| `orchard_cherry_ripe.png` | 288x396 | PNG | Cherry tree, with fruit | Fruit tree | Yes |
-| `orchard_orange.png` | 288x396 | PNG | Orange tree | Fruit tree | Yes |
-| `orchard_orange_ripe.png` | 288x396 | PNG | Orange tree, with fruit | Fruit tree | Yes |
-| `beehive.png` | 288x396 | PNG | Beehive | Placeable hive | Yes |
-| `beehive_ripe.png` | 288x396 | PNG | Beehive with honey and bees | Hive ready to collect | Yes |
-| `board.png` | 288x396 | PNG | Orders notice board | Opens the orders | Yes |
-| `sprinkler.png` | 288x396 | PNG | Sprinkler | Waters crops nearby | Yes |
+| `bench.png` | 64x88 | PNG | Bench | Placeable decoration | Yes |
+| `fence.png` | 64x88 | PNG | Fence | Placeable decoration | Yes |
+| `flowerbed.png` | 64x88 | PNG | Flowerbed | Placeable decoration | Yes |
+| `rock.png` | 64x88 | PNG | Rock | Placeable decoration | Yes |
+| `scarecrow.png` | 64x88 | PNG | Scarecrow | Placeable decoration | Yes |
+| `tree_apple.png` | 64x88 | PNG | Tree apple | Forest and farm trees | Yes |
+| `tree_birch.png` | 64x88 | PNG | Tree birch | Forest and farm trees | Yes |
+| `tree_oak.png` | 64x88 | PNG | Tree oak | Forest and farm trees | Yes |
+| `tree_pine.png` | 64x88 | PNG | Tree pine | Forest and farm trees | Yes |
+| `well.png` | 64x88 | PNG | Well | Placeable decoration | Yes |
+| `path.png` | 64x88 | PNG | Stone path | Placeable decoration | Yes |
+| `gate.png` | 64x88 | PNG | Wooden gate | Placeable decoration | Yes |
+| `orchard_apple.png` | 64x88 | PNG | Apple tree | Fruit tree | Yes |
+| `orchard_apple_ripe.png` | 64x88 | PNG | Apple tree, with fruit | Fruit tree | Yes |
+| `orchard_cherry.png` | 64x88 | PNG | Cherry tree | Fruit tree | Yes |
+| `orchard_cherry_ripe.png` | 64x88 | PNG | Cherry tree, with fruit | Fruit tree | Yes |
+| `orchard_orange.png` | 64x88 | PNG | Orange tree | Fruit tree | Yes |
+| `orchard_orange_ripe.png` | 64x88 | PNG | Orange tree, with fruit | Fruit tree | Yes |
+| `beehive.png` | 64x88 | PNG | Beehive | Placeable hive | Yes |
+| `beehive_ripe.png` | 64x88 | PNG | Beehive with honey and bees | Hive ready to collect | Yes |
+| `board.png` | 64x88 | PNG | Orders notice board | Opens the orders | Yes |
+| `sprinkler.png` | 64x88 | PNG | Sprinkler | Waters crops nearby | Yes |
 
 ### `assets/tiles/`
 
 | File | Size | Format | Description | Usage | Integrated |
 |---|---|---|---|---|---|
-| `grass_0.png` | 288x180 | PNG | Grass 0 | Ground tile | Yes |
-| `grass_1.png` | 288x180 | PNG | Grass 1 | Ground tile | Yes |
-| `grass_2.png` | 288x180 | PNG | Grass 2 | Ground tile | Yes |
-| `grass_3.png` | 288x180 | PNG | Grass 3 | Ground tile | Yes |
-| `sand_0.png` | 288x180 | PNG | Sand 0 | Ground tile | Yes |
-| `sand_1.png` | 288x180 | PNG | Sand 1 | Ground tile | Yes |
-| `sea.png` | 1728x180 | PNG | Sea | Ground tile | Yes |
-| `shoreline.png` | 1728x180 | PNG | Shoreline | Ground tile | Yes |
-| `soil.png` | 288x180 | PNG | Soil | Ground tile | Yes |
-| `soil_wet.png` | 288x180 | PNG | Soil wet | Ground tile | Yes |
+| `grass_0.png` | 64x40 | PNG | Grass 0 | Ground tile | Yes |
+| `grass_1.png` | 64x40 | PNG | Grass 1 | Ground tile | Yes |
+| `grass_2.png` | 64x40 | PNG | Grass 2 | Ground tile | Yes |
+| `grass_3.png` | 64x40 | PNG | Grass 3 | Ground tile | Yes |
+| `sand_0.png` | 64x40 | PNG | Sand 0 | Ground tile | Yes |
+| `sand_1.png` | 64x40 | PNG | Sand 1 | Ground tile | Yes |
+| `sea.png` | 384x40 | PNG | Sea | Ground tile | Yes |
+| `shoreline.png` | 384x40 | PNG | Shoreline | Ground tile | Yes |
+| `soil.png` | 64x40 | PNG | Soil | Ground tile | Yes |
+| `soil_wet.png` | 64x40 | PNG | Soil wet | Ground tile | Yes |
 
 ### `assets/ui/`
 
 | File | Size | Format | Description | Usage | Integrated |
 |---|---|---|---|---|---|
-| `backdrop.svg` | 96x96 | SVG | Backdrop | Interface skin or backdrop | Yes |
-| `button.svg` | 32x32 | SVG | Button | Interface skin or backdrop | Yes |
-| `button_disabled.svg` | 32x32 | SVG | Button disabled | Interface skin or backdrop | Yes |
-| `button_hover.svg` | 32x32 | SVG | Button hover | Interface skin or backdrop | Yes |
-| `button_pressed.svg` | 32x32 | SVG | Button pressed | Interface skin or backdrop | Yes |
-| `crop_carrot.svg` | 24x24 | SVG | Carrot icon | Shop, bag and ready markers | Yes |
-| `crop_corn.svg` | 24x24 | SVG | Corn icon | Shop, bag and ready markers | Yes |
-| `crop_potato.svg` | 24x24 | SVG | Potato icon | Shop, bag and ready markers | Yes |
-| `crop_pumpkin.svg` | 24x24 | SVG | Pumpkin icon | Shop, bag and ready markers | Yes |
-| `crop_tomato.svg` | 24x24 | SVG | Tomato icon | Shop, bag and ready markers | Yes |
-| `crop_wheat.svg` | 24x24 | SVG | Wheat icon | Shop, bag and ready markers | Yes |
-| `focus.svg` | 32x32 | SVG | Focus | Interface skin or backdrop | Yes |
-| `grabber.svg` | 12x18 | SVG | Grabber | Interface skin or backdrop | Yes |
-| `grabber_hover.svg` | 12x18 | SVG | Grabber hover | Interface skin or backdrop | Yes |
-| `icon_bag.svg` | 14x14 | SVG | Bag icon | Toolbar, HUD or layout editor | Yes |
-| `icon_build.svg` | 14x14 | SVG | Build icon | Toolbar, HUD or layout editor | Yes |
-| `icon_cancel.svg` | 14x14 | SVG | Cancel icon | Toolbar, HUD or layout editor | Yes |
-| `icon_coin.svg` | 14x14 | SVG | Coin icon | Toolbar, HUD or layout editor | Yes |
-| `icon_done.svg` | 14x14 | SVG | Done icon | Toolbar, HUD or layout editor | Yes |
-| `icon_edit.svg` | 14x14 | SVG | Edit icon | Toolbar, HUD or layout editor | Yes |
-| `icon_hand.svg` | 14x14 | SVG | Hand icon | Toolbar, HUD or layout editor | Yes |
-| `icon_hoe.svg` | 14x14 | SVG | Hoe icon | Toolbar, HUD or layout editor | Yes |
-| `icon_rotate.svg` | 14x14 | SVG | Rotate icon | Toolbar, HUD or layout editor | Yes |
-| `icon_seed.svg` | 14x14 | SVG | Seed icon | Toolbar, HUD or layout editor | Yes |
-| `icon_shop.svg` | 14x14 | SVG | Shop icon | Toolbar, HUD or layout editor | Yes |
-| `icon_water.svg` | 14x14 | SVG | Water icon | Toolbar, HUD or layout editor | Yes |
-| `item_bread.svg` | 24x24 | SVG | Bread icon | Shop, bag and ready markers | Yes |
-| `item_cheese.svg` | 24x24 | SVG | Cheese icon | Shop, bag and ready markers | Yes |
-| `item_cloth.svg` | 24x24 | SVG | Cloth icon | Shop, bag and ready markers | Yes |
-| `item_egg.svg` | 24x24 | SVG | Egg icon | Shop, bag and ready markers | Yes |
-| `item_flour.svg` | 24x24 | SVG | Flour icon | Shop, bag and ready markers | Yes |
-| `item_milk.svg` | 24x24 | SVG | Milk icon | Shop, bag and ready markers | Yes |
-| `item_truffle.svg` | 24x24 | SVG | Truffle icon | Shop, bag and ready markers | Yes |
-| `item_wool.svg` | 24x24 | SVG | Wool icon | Shop, bag and ready markers | Yes |
-| `panel.svg` | 32x32 | SVG | Panel | Interface skin or backdrop | Yes |
-| `slider_fill.svg` | 16x12 | SVG | Slider fill | Interface skin or backdrop | Yes |
-| `slider_track.svg` | 16x12 | SVG | Slider track | Interface skin or backdrop | Yes |
-| `toggle_off.svg` | 30x16 | SVG | Toggle off | Interface skin or backdrop | Yes |
-| `toggle_on.svg` | 30x16 | SVG | Toggle on | Interface skin or backdrop | Yes |
-| `crop_strawberry.svg` | 24x24 | SVG | Strawberry icon | Shop, bag and ready markers | Yes |
-| `crop_sunflower.svg` | 24x24 | SVG | Sunflower icon | Shop, bag and ready markers | Yes |
-| `crop_cabbage.svg` | 24x24 | SVG | Cabbage icon | Shop, bag and ready markers | Yes |
-| `item_cornmeal.svg` | 24x24 | SVG | Cornmeal icon | Shop, bag, orders and ready markers | Yes |
-| `item_butter.svg` | 24x24 | SVG | Butter icon | Shop, bag, orders and ready markers | Yes |
-| `item_pie.svg` | 24x24 | SVG | Pie icon | Shop, bag, orders and ready markers | Yes |
-| `item_cake.svg` | 24x24 | SVG | Cake icon | Shop, bag, orders and ready markers | Yes |
-| `item_sweater.svg` | 24x24 | SVG | Sweater icon | Shop, bag, orders and ready markers | Yes |
-| `item_oil.svg` | 24x24 | SVG | Oil icon | Shop, bag, orders and ready markers | Yes |
-| `item_juice.svg` | 24x24 | SVG | Juice icon | Shop, bag, orders and ready markers | Yes |
-| `item_apple.svg` | 24x24 | SVG | Apple icon | Shop, bag, orders and ready markers | Yes |
-| `item_orange.svg` | 24x24 | SVG | Orange icon | Shop, bag, orders and ready markers | Yes |
-| `item_cherry.svg` | 24x24 | SVG | Cherry icon | Shop, bag, orders and ready markers | Yes |
-| `item_jam.svg` | 24x24 | SVG | Jam icon | Shop, bag, orders and ready markers | Yes |
-| `item_soup.svg` | 24x24 | SVG | Soup icon | Shop, bag, orders and ready markers | Yes |
-| `item_honey.svg` | 24x24 | SVG | Honey icon | Shop, bag, orders and ready markers | Yes |
-| `item_sardine.svg` | 24x24 | SVG | Sardine icon | Shop, bag, orders and ready markers | Yes |
-| `item_bass.svg` | 24x24 | SVG | Bass icon | Shop, bag, orders and ready markers | Yes |
-| `item_salmon.svg` | 24x24 | SVG | Salmon icon | Shop, bag, orders and ready markers | Yes |
-| `item_goldfish.svg` | 24x24 | SVG | Goldfish icon | Shop, bag, orders and ready markers | Yes |
-| `item_stew.svg` | 24x24 | SVG | Stew icon | Shop, bag, orders and ready markers | Yes |
-| `item_bait.svg` | 24x24 | SVG | Bait icon | Shop, bag, orders and ready markers | Yes |
-| `icon_xp.svg` | 14x14 | SVG | XP star icon | Toolbar, HUD and effects | Yes |
-| `icon_gem.svg` | 14x14 | SVG | Gem icon | Toolbar, HUD and effects | Yes |
-| `icon_orders.svg` | 14x14 | SVG | Orders icon | Toolbar, HUD and effects | Yes |
-| `icon_fertilizer.svg` | 14x14 | SVG | Fertilizer icon | Toolbar, HUD and effects | Yes |
-| `icon_heart.svg` | 14x14 | SVG | Heart icon | Toolbar, HUD and effects | Yes |
+| `backdrop.png` | 96x96 | PNG | Backdrop | Interface skin or backdrop | Yes |
+| `button.png` | 32x32 | PNG | Button | Interface skin or backdrop | Yes |
+| `button_disabled.png` | 32x32 | PNG | Button disabled | Interface skin or backdrop | Yes |
+| `button_hover.png` | 32x32 | PNG | Button hover | Interface skin or backdrop | Yes |
+| `button_pressed.png` | 32x32 | PNG | Button pressed | Interface skin or backdrop | Yes |
+| `crop_carrot.png` | 24x24 | PNG | Carrot icon | Shop, bag and ready markers | Yes |
+| `crop_corn.png` | 24x24 | PNG | Corn icon | Shop, bag and ready markers | Yes |
+| `crop_potato.png` | 24x24 | PNG | Potato icon | Shop, bag and ready markers | Yes |
+| `crop_pumpkin.png` | 24x24 | PNG | Pumpkin icon | Shop, bag and ready markers | Yes |
+| `crop_tomato.png` | 24x24 | PNG | Tomato icon | Shop, bag and ready markers | Yes |
+| `crop_wheat.png` | 24x24 | PNG | Wheat icon | Shop, bag and ready markers | Yes |
+| `focus.png` | 32x32 | PNG | Focus | Interface skin or backdrop | Yes |
+| `grabber.png` | 12x18 | PNG | Grabber | Interface skin or backdrop | Yes |
+| `grabber_hover.png` | 12x18 | PNG | Grabber hover | Interface skin or backdrop | Yes |
+| `icon_bag.png` | 14x14 | PNG | Bag icon | Toolbar, HUD or layout editor | Yes |
+| `icon_build.png` | 14x14 | PNG | Build icon | Toolbar, HUD or layout editor | Yes |
+| `icon_cancel.png` | 14x14 | PNG | Cancel icon | Toolbar, HUD or layout editor | Yes |
+| `icon_coin.png` | 14x14 | PNG | Coin icon | Toolbar, HUD or layout editor | Yes |
+| `icon_done.png` | 14x14 | PNG | Done icon | Toolbar, HUD or layout editor | Yes |
+| `icon_edit.png` | 14x14 | PNG | Edit icon | Toolbar, HUD or layout editor | Yes |
+| `icon_hand.png` | 14x14 | PNG | Hand icon | Toolbar, HUD or layout editor | Yes |
+| `icon_hoe.png` | 14x14 | PNG | Hoe icon | Toolbar, HUD or layout editor | Yes |
+| `icon_rotate.png` | 14x14 | PNG | Rotate icon | Toolbar, HUD or layout editor | Yes |
+| `icon_seed.png` | 14x14 | PNG | Seed icon | Toolbar, HUD or layout editor | Yes |
+| `icon_shop.png` | 14x14 | PNG | Shop icon | Toolbar, HUD or layout editor | Yes |
+| `icon_water.png` | 14x14 | PNG | Water icon | Toolbar, HUD or layout editor | Yes |
+| `item_bread.png` | 24x24 | PNG | Bread icon | Shop, bag and ready markers | Yes |
+| `item_cheese.png` | 24x24 | PNG | Cheese icon | Shop, bag and ready markers | Yes |
+| `item_cloth.png` | 24x24 | PNG | Cloth icon | Shop, bag and ready markers | Yes |
+| `item_egg.png` | 24x24 | PNG | Egg icon | Shop, bag and ready markers | Yes |
+| `item_flour.png` | 24x24 | PNG | Flour icon | Shop, bag and ready markers | Yes |
+| `item_milk.png` | 24x24 | PNG | Milk icon | Shop, bag and ready markers | Yes |
+| `item_truffle.png` | 24x24 | PNG | Truffle icon | Shop, bag and ready markers | Yes |
+| `item_wool.png` | 24x24 | PNG | Wool icon | Shop, bag and ready markers | Yes |
+| `panel.png` | 32x32 | PNG | Panel | Interface skin or backdrop | Yes |
+| `slider_fill.png` | 16x12 | PNG | Slider fill | Interface skin or backdrop | Yes |
+| `slider_track.png` | 16x12 | PNG | Slider track | Interface skin or backdrop | Yes |
+| `toggle_off.png` | 30x16 | PNG | Toggle off | Interface skin or backdrop | Yes |
+| `toggle_on.png` | 30x16 | PNG | Toggle on | Interface skin or backdrop | Yes |
+| `crop_strawberry.png` | 24x24 | PNG | Strawberry icon | Shop, bag and ready markers | Yes |
+| `crop_sunflower.png` | 24x24 | PNG | Sunflower icon | Shop, bag and ready markers | Yes |
+| `crop_cabbage.png` | 24x24 | PNG | Cabbage icon | Shop, bag and ready markers | Yes |
+| `item_cornmeal.png` | 24x24 | PNG | Cornmeal icon | Shop, bag, orders and ready markers | Yes |
+| `item_butter.png` | 24x24 | PNG | Butter icon | Shop, bag, orders and ready markers | Yes |
+| `item_pie.png` | 24x24 | PNG | Pie icon | Shop, bag, orders and ready markers | Yes |
+| `item_cake.png` | 24x24 | PNG | Cake icon | Shop, bag, orders and ready markers | Yes |
+| `item_sweater.png` | 24x24 | PNG | Sweater icon | Shop, bag, orders and ready markers | Yes |
+| `item_oil.png` | 24x24 | PNG | Oil icon | Shop, bag, orders and ready markers | Yes |
+| `item_juice.png` | 24x24 | PNG | Juice icon | Shop, bag, orders and ready markers | Yes |
+| `item_apple.png` | 24x24 | PNG | Apple icon | Shop, bag, orders and ready markers | Yes |
+| `item_orange.png` | 24x24 | PNG | Orange icon | Shop, bag, orders and ready markers | Yes |
+| `item_cherry.png` | 24x24 | PNG | Cherry icon | Shop, bag, orders and ready markers | Yes |
+| `item_jam.png` | 24x24 | PNG | Jam icon | Shop, bag, orders and ready markers | Yes |
+| `item_soup.png` | 24x24 | PNG | Soup icon | Shop, bag, orders and ready markers | Yes |
+| `item_honey.png` | 24x24 | PNG | Honey icon | Shop, bag, orders and ready markers | Yes |
+| `item_sardine.png` | 24x24 | PNG | Sardine icon | Shop, bag, orders and ready markers | Yes |
+| `item_bass.png` | 24x24 | PNG | Bass icon | Shop, bag, orders and ready markers | Yes |
+| `item_salmon.png` | 24x24 | PNG | Salmon icon | Shop, bag, orders and ready markers | Yes |
+| `item_goldfish.png` | 24x24 | PNG | Goldfish icon | Shop, bag, orders and ready markers | Yes |
+| `item_stew.png` | 24x24 | PNG | Stew icon | Shop, bag, orders and ready markers | Yes |
+| `item_bait.png` | 24x24 | PNG | Bait icon | Shop, bag, orders and ready markers | Yes |
+| `icon_xp.png` | 14x14 | PNG | XP star icon | Toolbar, HUD and effects | Yes |
+| `icon_gem.png` | 14x14 | PNG | Gem icon | Toolbar, HUD and effects | Yes |
+| `icon_orders.png` | 14x14 | PNG | Orders icon | Toolbar, HUD and effects | Yes |
+| `icon_fertilizer.png` | 14x14 | PNG | Fertilizer icon | Toolbar, HUD and effects | Yes |
+| `icon_heart.png` | 14x14 | PNG | Heart icon | Toolbar, HUD and effects | Yes |
 
 ## Pixel art library (`tmp-sprites/`)
 

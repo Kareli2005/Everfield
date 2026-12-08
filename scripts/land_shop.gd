@@ -1,8 +1,8 @@
 class_name LandShop
 extends CanvasLayer
 
-const COIN_ICON := "res://assets/ui/icon_coin.svg"
-const GEM_ICON := "res://assets/ui/icon_gem.svg"
+const COIN_ICON := "res://assets/ui/icon_coin.png"
+const GEM_ICON := "res://assets/ui/icon_gem.png"
 
 signal bought(plot: Vector2i)
 

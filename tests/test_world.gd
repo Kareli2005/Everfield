@@ -41,7 +41,7 @@ func test_tile_art_lines_up_with_its_cell() -> void:
 		var origin: Vector2i = source.get_tile_data(Vector2i.ZERO, 0).texture_origin
 		check_equal(origin.y, -walls / 2, "texture origin of source %d" % i)
 	var world := open_scene(GAME_SCENE)
-	check(world.tile_size().is_equal_approx(Vector2(48, 24)), "tiles are %s in the world" % world.tile_size())
+	check(world.tile_size().is_equal_approx(Vector2(64, 32)), "tiles are %s in the world" % world.tile_size())
 
 
 func test_trees_stay_on_grass_and_clear_of_the_house() -> void:

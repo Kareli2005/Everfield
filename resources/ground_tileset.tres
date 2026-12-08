@@ -13,49 +13,49 @@
 
 [sub_resource type="TileSetAtlasSource" id="src_grass_0"]
 texture = ExtResource("0_grass_0")
-texture_region_size = Vector2i(288, 180)
+texture_region_size = Vector2i(64, 40)
 use_texture_padding = false
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -18)
+0:0/0/texture_origin = Vector2i(0, -4)
 
 [sub_resource type="TileSetAtlasSource" id="src_grass_1"]
 texture = ExtResource("1_grass_1")
-texture_region_size = Vector2i(288, 180)
+texture_region_size = Vector2i(64, 40)
 use_texture_padding = false
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -18)
+0:0/0/texture_origin = Vector2i(0, -4)
 
 [sub_resource type="TileSetAtlasSource" id="src_grass_2"]
 texture = ExtResource("2_grass_2")
-texture_region_size = Vector2i(288, 180)
+texture_region_size = Vector2i(64, 40)
 use_texture_padding = false
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -18)
+0:0/0/texture_origin = Vector2i(0, -4)
 
 [sub_resource type="TileSetAtlasSource" id="src_grass_3"]
 texture = ExtResource("3_grass_3")
-texture_region_size = Vector2i(288, 180)
+texture_region_size = Vector2i(64, 40)
 use_texture_padding = false
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -18)
+0:0/0/texture_origin = Vector2i(0, -4)
 
 [sub_resource type="TileSetAtlasSource" id="src_sand_0"]
 texture = ExtResource("4_sand_0")
-texture_region_size = Vector2i(288, 180)
+texture_region_size = Vector2i(64, 40)
 use_texture_padding = false
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -18)
+0:0/0/texture_origin = Vector2i(0, -4)
 
 [sub_resource type="TileSetAtlasSource" id="src_sand_1"]
 texture = ExtResource("5_sand_1")
-texture_region_size = Vector2i(288, 180)
+texture_region_size = Vector2i(64, 40)
 use_texture_padding = false
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -18)
+0:0/0/texture_origin = Vector2i(0, -4)
 
 [sub_resource type="TileSetAtlasSource" id="src_sea"]
 texture = ExtResource("6_sea")
-texture_region_size = Vector2i(288, 180)
+texture_region_size = Vector2i(64, 40)
 use_texture_padding = false
 0:0/animation_speed = 7.14
 0:0/animation_frame_0/duration = 1.0
@@ -65,11 +65,11 @@ use_texture_padding = false
 0:0/animation_frame_4/duration = 1.0
 0:0/animation_frame_5/duration = 1.0
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -18)
+0:0/0/texture_origin = Vector2i(0, -4)
 
 [sub_resource type="TileSetAtlasSource" id="src_shoreline"]
 texture = ExtResource("7_shoreline")
-texture_region_size = Vector2i(288, 180)
+texture_region_size = Vector2i(64, 40)
 use_texture_padding = false
 0:0/animation_speed = 7.14
 0:0/animation_frame_0/duration = 1.0
@@ -79,26 +79,26 @@ use_texture_padding = false
 0:0/animation_frame_4/duration = 1.0
 0:0/animation_frame_5/duration = 1.0
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -18)
+0:0/0/texture_origin = Vector2i(0, -4)
 
 [sub_resource type="TileSetAtlasSource" id="src_soil"]
 texture = ExtResource("8_soil")
-texture_region_size = Vector2i(288, 180)
+texture_region_size = Vector2i(64, 40)
 use_texture_padding = false
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -18)
+0:0/0/texture_origin = Vector2i(0, -4)
 
 [sub_resource type="TileSetAtlasSource" id="src_soil_wet"]
 texture = ExtResource("9_soil_wet")
-texture_region_size = Vector2i(288, 180)
+texture_region_size = Vector2i(64, 40)
 use_texture_padding = false
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, -18)
+0:0/0/texture_origin = Vector2i(0, -4)
 
 [resource]
 tile_shape = 1
 tile_layout = 5
-tile_size = Vector2i(288, 144)
+tile_size = Vector2i(64, 32)
 sources/0 = SubResource("src_grass_0")
 sources/1 = SubResource("src_grass_1")
 sources/2 = SubResource("src_grass_2")

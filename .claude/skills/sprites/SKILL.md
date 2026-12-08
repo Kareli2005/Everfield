@@ -6,7 +6,7 @@ description: Create or change Everfield sprites, tiles or UI art. Use for any ne
 # Sprite workflow
 
 ## 1. Create in tmp-sprites
-- Follow the spec in `tmp-sprites/README.md`. Scripts live in `tmp-sprites/<category>/_src/` and use `tmp-sprites/tools/gv.py`.
+- Follow the spec in `tmp-sprites/README.md`. The game's art is pixel art on a 64x32 tile, made by drawing the SVG with the scripts in `tmp-sprites/tools/` and running `tmp-sprites/tools/pixelize.gd`.
 - Use relative paths only, resolved from `__file__`.
 - Make one base version per sprite: no season, weather or night variants unless the user asks.
 - Move to `assets/` only what the user names.

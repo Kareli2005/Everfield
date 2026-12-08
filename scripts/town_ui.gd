@@ -395,7 +395,7 @@ func _fly_from(uid: String, item: String, count: int) -> void:
 	var fx := _farm_ui.fx
 	if not fx or not _view.buildings.has(uid):
 		return
-	var at: Vector2 = _view.buildings[uid].node.position + Vector2(0, -30)
+	var at: Vector2 = _view.buildings[uid].node.position + Vector2(0, -40)
 	fx.float_text(at, "+%d %s" % [count, Defs.item_name(item)], Defs.icon(item))
 	fx.collect(at, Defs.icon(item), count, _farm_ui.bag_button)
 	fx.collect(at, load(Fx.XP_ICON), 1, _farm_ui.xp_bar)

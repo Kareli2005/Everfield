@@ -3,7 +3,7 @@ extends Node
 
 const CROP_ART := "res://assets/sprites/crops/%s.png"
 # The art is a tile with room for tall plants above it
-const CROP_OFFSET := Vector2(-24, -30)
+const CROP_OFFSET := Vector2(-32, -40)
 const REFRESH_SECONDS := 0.5
 # Ripe crops glow softly so they stand out from growing ones
 const GLOW := Color(1.25, 1.2, 0.95)
@@ -66,6 +66,6 @@ func _process(delta: float) -> void:
 # A picked crop lifts out of the ground and fades
 func _pluck(sprite: Sprite2D) -> void:
 	var tween := sprite.create_tween()
-	tween.tween_property(sprite, "position:y", sprite.position.y - 6.0, 0.25).set_ease(Tween.EASE_OUT)
+	tween.tween_property(sprite, "position:y", sprite.position.y - 8.0, 0.25).set_ease(Tween.EASE_OUT)
 	tween.parallel().tween_property(sprite, "modulate:a", 0.0, 0.25)
 	tween.tween_callback(sprite.queue_free)

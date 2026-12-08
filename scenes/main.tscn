@@ -10,7 +10,6 @@ script = ExtResource("1_world")
 
 [node name="GroundLayer" type="TileMapLayer" parent="."]
 z_index = -1
-scale = Vector2(0.16666667, 0.16666667)
 tile_set = ExtResource("3_tileset")
 
 [node name="ObjectLayer" type="TileMapLayer" parent="."]

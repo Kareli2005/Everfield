@@ -1,6 +1,6 @@
 # Development status
 
-Godot 4.7, GDScript. Art direction: smooth vector art, no pixel art (see `ART_ASSET_CATALOG.md`).
+Godot 4.7, GDScript. Art direction: pixel art on a 64x32 tile, with nearest-pixel filtering and unsmoothed text (see `ART_ASSET_CATALOG.md`). The previous smooth art is kept in `art-backup/smooth/` and the git tag `smooth-art`.
 
 ## Done (covered by tests)
 

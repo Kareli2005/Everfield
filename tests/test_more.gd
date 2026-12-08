@@ -287,7 +287,7 @@ func test_the_dog_follows_and_likes_a_pat() -> void:
 	world.town_view.walk_to(Vector2i(3, 3))
 	await tree.create_timer(1.5).timeout
 	check(dog.position.distance_to(world.town_view.farmer.position) < 40.0, "kept up")
-	check(world.town_view.dog_hit(dog.position + Vector2(0, -6)), "clickable")
+	check(world.town_view.dog_hit(dog.position + Vector2(0, -8)), "clickable")
 	check_equal(world.town_view.pet_dog(), TownView.PET_DOG_XP, "xp")
 	check_equal(world.town_view.pet_dog(), 0, "not again so soon")
 

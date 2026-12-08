@@ -9,9 +9,9 @@ const STAGGER := 0.07
 const TEXT_COLOR := Color(1, 0.96, 0.7)
 const OUTLINE_COLOR := Color(0.16, 0.1, 0.05)
 const CONFETTI := [Color(1, 0.84, 0.25), Color(0.95, 0.35, 0.3), Color(0.4, 0.8, 0.45), Color(0.45, 0.7, 1), Color(1, 0.6, 0.85)]
-const XP_ICON := "res://assets/ui/icon_xp.svg"
-const COIN_ICON := "res://assets/ui/icon_coin.svg"
-const GEM_ICON := "res://assets/ui/icon_gem.svg"
+const XP_ICON := "res://assets/ui/icon_xp.png"
+const COIN_ICON := "res://assets/ui/icon_coin.png"
+const GEM_ICON := "res://assets/ui/icon_gem.png"
 
 # Icons still flying, so tests can wait for them
 var flying := 0

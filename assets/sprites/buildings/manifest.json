@@ -1,21 +1,98 @@
 {
  "farmhouse": {
-  "w": 864,
-  "h": 630,
+  "w": 192,
+  "h": 140,
   "frames": 1,
   "durations": [
    100
   ]
  },
- "barn": {"w": 864, "h": 720, "frames": 1, "durations": [100]},
- "coop": {"w": 864, "h": 720, "frames": 1, "durations": [100]},
- "fold": {"w": 864, "h": 720, "frames": 1, "durations": [100]},
- "sty": {"w": 864, "h": 720, "frames": 1, "durations": [100]},
- "silo": {"w": 864, "h": 720, "frames": 1, "durations": [100]},
- "mill": {"w": 864, "h": 720, "frames": 1, "durations": [100]},
- "dairy": {"w": 864, "h": 720, "frames": 1, "durations": [100]},
- "bakery": {"w": 864, "h": 720, "frames": 1, "durations": [100]},
- "loom": {"w": 864, "h": 720, "frames": 1, "durations": [100]},
- "pond": {"w": 864, "h": 720, "frames": 1, "durations": [100]},
- "kitchen": {"w": 864, "h": 720, "frames": 1, "durations": [100]}
+ "barn": {
+  "w": 192,
+  "h": 160,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "coop": {
+  "w": 192,
+  "h": 160,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "fold": {
+  "w": 192,
+  "h": 160,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "sty": {
+  "w": 192,
+  "h": 160,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "silo": {
+  "w": 192,
+  "h": 160,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "mill": {
+  "w": 192,
+  "h": 160,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "dairy": {
+  "w": 192,
+  "h": 160,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "bakery": {
+  "w": 192,
+  "h": 160,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "loom": {
+  "w": 192,
+  "h": 160,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "pond": {
+  "w": 192,
+  "h": 160,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ },
+ "kitchen": {
+  "w": 192,
+  "h": 160,
+  "frames": 1,
+  "durations": [
+   100
+  ]
+ }
 }

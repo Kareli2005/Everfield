@@ -3,9 +3,9 @@ extends CanvasLayer
 
 enum Tool { HAND, HOE, SEED, WATER, FERTILIZE }
 
-const ICON := "res://assets/ui/icon_%s.svg"
-const CROP_ICON := "res://assets/ui/crop_%s.svg"
-const BAR_ART := "res://assets/ui/slider_%s.svg"
+const ICON := "res://assets/ui/icon_%s.png"
+const CROP_ICON := "res://assets/ui/crop_%s.png"
+const BAR_ART := "res://assets/ui/slider_%s.png"
 const TOOL_NAMES := ["Hand", "Hoe", "Seeds", "Water", "Fertilize"]
 const TOOL_ICONS := ["hand", "hoe", "seed", "water", "fertilizer"]
 const SELECTED := Color(1.35, 1.25, 0.75)

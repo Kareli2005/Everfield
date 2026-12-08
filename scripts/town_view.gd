@@ -3,15 +3,15 @@ extends Node
 
 const ANIMAL_ART := "res://assets/sprites/animals/%s_%d.png"
 const PERSON_ART := "res://assets/sprites/characters/%s_%d.png"
-const BUILDING_OFFSET := Vector2(-72, -84)
-const DECOR_OFFSET := Vector2(-24, -54)
-const ANIMAL_OFFSET := Vector2(-24, -38)
-const PERSON_OFFSET := Vector2(-20, -52)
-# The art is drawn large for detail; these bring it to size beside the buildings
-const ANIMAL_SCALE := {"chicken": 0.4, "cow": 0.65, "sheep": 0.55, "pig": 0.52}
+const BUILDING_OFFSET := Vector2(-96, -112)
+const DECOR_OFFSET := Vector2(-32, -72)
+# Animals and people are drawn at the size they appear, so their offsets are already scaled down
+const ANIMAL_OFFSET := Vector2(-32, -50.67)
+const PERSON_OFFSET := Vector2(-26.67, -69.33)
+const ANIMAL_SCALE := {"chicken": 0.4, "cow": 0.65, "sheep": 0.55, "pig": 0.52, "dog": 0.42}
 const PERSON_SCALE := 0.6
-const ANIMAL_SPEED := 9.0
-const FARMER_SPEED := 90.0
+const ANIMAL_SPEED := 12.0
+const FARMER_SPEED := 120.0
 const ACTIONS := ["hoe", "water", "sow", "harvest"]
 const ACTION_SECONDS := 0.9
 const REFRESH_SECONDS := 0.5
@@ -19,13 +19,12 @@ const VILLAGERS := {"bren": Vector2i(-4, -3), "mara": Vector2i(4, -3), "pip": Ve
 const BOARD_ART := "res://assets/sprites/props/board.png"
 const BOARD_TILE := Vector2i(-1, 3)
 const BOARD := "board"
-const ORDERS_ICON := "res://assets/ui/icon_orders.svg"
-const BUBBLE_HEIGHT := {true: -60.0, false: -66.0}
-const DOG_SCALE := 0.42
-const DOG_SPEED := 80.0
+const ORDERS_ICON := "res://assets/ui/icon_orders.png"
+const BUBBLE_HEIGHT := {true: -80.0, false: -88.0}
+const DOG_SPEED := 107.0
 # The dog trots beside the farmer and only follows once left this far behind
-const DOG_SIDE := Vector2(-16, 4)
-const DOG_SLACK := 18.0
+const DOG_SIDE := Vector2(-21, 5)
+const DOG_SLACK := 24.0
 const PET_DOG_SECONDS := 600.0
 const PET_DOG_XP := 2
 
@@ -63,14 +62,12 @@ func populate() -> void:
 		farmer.sprite_frames.set_animation_speed(action, 4.0)
 		for i in 2:
 			farmer.sprite_frames.add_frame(action, load(PERSON_ART % ["farmer_" + action, i]))
-	_world.fit_art(farmer, PERSON_OFFSET)
-	farmer.scale *= PERSON_SCALE
+	_world.fit_art(farmer, (PERSON_OFFSET * PERSON_SCALE).round())
 	_world.entities.add_child(farmer)
 	farmer.position = _world.tile_to_world(Vector2i(0, 3))
 	_farmer_target = farmer.position
 	dog.sprite_frames = _frames(ANIMAL_ART, "dog", 5.0)
-	_world.fit_art(dog, ANIMAL_OFFSET)
-	dog.scale *= DOG_SCALE
+	_world.fit_art(dog, (ANIMAL_OFFSET * ANIMAL_SCALE["dog"]).round())
 	_world.entities.add_child(dog)
 	dog.position = farmer.position + DOG_SIDE
 	refresh()
@@ -105,7 +102,7 @@ func remove(uid: String) -> void:
 
 # Sends the farmer to stand beside a tile
 func walk_to(tile: Vector2i) -> void:
-	_farmer_target = _world.tile_to_world(tile) + Vector2(-11, 2)
+	_farmer_target = _world.tile_to_world(tile) + Vector2(-15, 3)
 
 
 func act(action: String) -> void:
@@ -186,7 +183,7 @@ func _move_dog(delta: float) -> void:
 
 
 func dog_hit(point: Vector2) -> bool:
-	return point.distance_to(dog.position + Vector2(0, -6)) < 9.0
+	return point.distance_to(dog.position + Vector2(0, -8)) < 12.0
 
 
 # Petting the dog now and then is worth a little XP
@@ -201,7 +198,7 @@ func pet_dog() -> int:
 
 # Animals roam the yard in front of their building
 func _spot() -> Vector2:
-	return Vector2(randf_range(-34, 34), randf_range(14, 34))
+	return Vector2(randf_range(-45, 45), randf_range(19, 45))
 
 
 func _refresh_herd(uid: String, kept: bool) -> void:
@@ -212,8 +209,7 @@ func _refresh_herd(uid: String, kept: bool) -> void:
 	while herd.size() < count:
 		var sprite := AnimatedSprite2D.new()
 		sprite.sprite_frames = _frames(ANIMAL_ART, Ranch.info(uid)["animal"], 1.2)
-		_world.fit_art(sprite, ANIMAL_OFFSET)
-		sprite.scale *= ANIMAL_SCALE[Ranch.info(uid)["animal"]]
+		_world.fit_art(sprite, (ANIMAL_OFFSET * ANIMAL_SCALE[Ranch.info(uid)["animal"]]).round())
 		_world.entities.add_child(sprite)
 		sprite.play()
 		sprite.frame = herd.size() % 2
@@ -250,8 +246,7 @@ func _show_bubble(key: String, object: FarmObject, art: Texture2D) -> void:
 func _add_villager(who: String) -> void:
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = _frames(PERSON_ART, who, 0.8)
-	_world.fit_art(sprite, PERSON_OFFSET)
-	sprite.scale *= PERSON_SCALE
+	_world.fit_art(sprite, (PERSON_OFFSET * PERSON_SCALE).round())
 	_world.entities.add_child(sprite)
 	sprite.play()
 	var object := FarmObject.new("npc:" + who, sprite, sprite, _free_tile(VILLAGERS[who]))

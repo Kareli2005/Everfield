@@ -20,21 +20,21 @@ const LAND_XP := 25
 enum Ground { GRASS, GRASS_FLOWERS, GRASS_PEBBLE, GRASS_BLOOMS, SAND, SAND_SHELLS, SEA, SHORELINE, SOIL, SOIL_WET }
 const GRASSES := [Ground.GRASS, Ground.GRASS_FLOWERS, Ground.GRASS_PEBBLE, Ground.GRASS_BLOOMS]
 
-# World art is drawn this many times larger than it appears, so it stays sharp when zoomed
-const ART_SCALE := 6
+# Pixel art is shown one texture pixel per world unit; a tile is 64x32
+const ART_SCALE := 1
 
 const HOUSE_ART := "res://assets/sprites/buildings/farmhouse.png"
-const HOUSE_SIZE := Vector2i(144, 105)
+const HOUSE_SIZE := Vector2i(192, 140)
 const HOUSE_TILE := Vector2i(0, 0)
-# The house covers 3x3 tiles, so its bottom corner is 36px below the middle tile
+# The house covers 3x3 tiles, so its bottom corner is 48px below the middle tile
 const HOUSE_FOOTPRINT := 3
-const HOUSE_BASE := 36
+const HOUSE_BASE := 48
 
 const TREE_ART := "res://assets/sprites/props/tree_%s.png"
-const TREE_SIZE := Vector2i(48, 66)
+const TREE_SIZE := Vector2i(64, 88)
 const TREE_KINDS := ["oak", "apple", "pine", "birch"]
 const FOREST_DEPTH := 4
-const TREE_OFFSET := Vector2(-24, -63)
+const TREE_OFFSET := Vector2(-32, -84)
 
 var hovered_tile := Vector2i.ZERO
 
@@ -348,7 +348,7 @@ func open_at(point: Vector2) -> bool:
 
 func _pet_dog() -> void:
 	var xp := town_view.pet_dog()
-	fx.float_text(town_view.dog.position, "Woof!" if not xp else "Woof!  +%d XP" % xp, load("res://assets/ui/icon_heart.svg"))
+	fx.float_text(town_view.dog.position, "Woof!" if not xp else "Woof!  +%d XP" % xp, load("res://assets/ui/icon_heart.png"))
 	Sound.play("pick_up")
 	if xp:
 		farm_ui.gain_xp(xp)
