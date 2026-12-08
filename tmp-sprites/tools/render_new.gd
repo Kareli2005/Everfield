@@ -3,7 +3,7 @@ extends SceneTree
 # Renders only the SVGs that have no PNG yet, so existing art is never rewritten:
 # godot --headless --script tmp-sprites/tools/render_new.gd
 const SCALE := 6
-const FOLDERS := ["buildings", "props", "characters", "animals"]
+const FOLDERS := ["buildings", "props", "characters", "animals", "crops"]
 
 
 func _initialize() -> void:

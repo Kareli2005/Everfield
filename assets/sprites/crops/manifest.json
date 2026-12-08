@@ -63,5 +63,11 @@
   "w": 288,
   "h": 252,
   "frames": 1
- }
+ },
+ "strawberry_growing": {"w": 288, "h": 252, "frames": 1},
+ "strawberry_ripe": {"w": 288, "h": 252, "frames": 1},
+ "sunflower_growing": {"w": 288, "h": 252, "frames": 1},
+ "sunflower_ripe": {"w": 288, "h": 252, "frames": 1},
+ "cabbage_growing": {"w": 288, "h": 252, "frames": 1},
+ "cabbage_ripe": {"w": 288, "h": 252, "frames": 1}
 }
