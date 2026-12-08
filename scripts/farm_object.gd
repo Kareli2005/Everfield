@@ -7,6 +7,7 @@ var sprite: AnimatedSprite2D
 var tile: Vector2i
 # Side of the square footprint in tiles, always odd so it has a middle tile
 var size := 1
+var movable := true
 # Rotating mirrors the sprite, as there is one drawing per object
 var flipped := false:
 	set(value):

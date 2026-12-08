@@ -6,7 +6,7 @@ const SCALE := 6
 const FRAMES := 6
 const ANIMATED := ["sea", "shoreline"]
 const FRAME_DIR := "res://tmp-sprites/terrain/detail/frames"
-const FOLDERS := ["res://tmp-sprites/terrain/detail", "res://tmp-sprites/buildings/detail", "res://tmp-sprites/props/detail", "res://tmp-sprites/crops/detail"]
+const FOLDERS := ["res://tmp-sprites/terrain/detail", "res://tmp-sprites/buildings/detail", "res://tmp-sprites/props/detail", "res://tmp-sprites/crops/detail", "res://tmp-sprites/animals/detail", "res://tmp-sprites/characters/detail"]
 
 
 func _initialize() -> void:

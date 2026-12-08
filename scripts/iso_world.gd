@@ -49,6 +49,9 @@ var pause_menu := PauseMenu.new()
 var hud: Hud
 var farm_view := FarmView.new(self)
 var farm_ui: FarmUi
+var town_view := TownView.new(self)
+var town_ui: TownUi
+var sky := DayCycle.new()
 var _hover_overlay := Node2D.new()
 var _land_overlay := Node2D.new()
 var _tree_frames := {}
@@ -77,9 +80,17 @@ func _ready() -> void:
 	editor.changed.connect(_hover_overlay.queue_redraw)
 	editor.changed.connect(_land_overlay.queue_redraw)
 	add_child(farm_view)
+	add_child(town_view)
+	town_view.populate()
+	add_child(sky)
+	sky.watered.connect(func(tiles: Array) -> void:
+		for tile: Vector2i in tiles:
+			farm_view.refresh(tile))
 	farm_ui = FarmUi.new(hud, editor, shop.refresh_coins)
 	add_child(farm_ui)
 	farm_ui.changed.connect(_hover_overlay.queue_redraw)
+	town_ui = TownUi.new(farm_ui, town_view, editor, hud)
+	add_child(town_ui)
 	shop.bought.connect(func(_plot: Vector2i) -> void: farm_ui.gain_xp(LAND_XP))
 	camera.limit_to(ground_layer, play_area())
 	camera.focus(tile_to_world(HOUSE_TILE))
@@ -277,6 +288,9 @@ func fit_art(sprite: Node2D, offset: Vector2) -> void:
 
 # A click is a press and release in the same spot, so dragging never counts as one
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.index > 0:
+		_working = false
+		_press_position = Vector2.INF
 	if event is InputEventMouseMotion and _working:
 		var over := world_to_tile(get_global_mouse_position())
 		if over != _worked_tile:
@@ -287,7 +301,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var tile := world_to_tile(get_global_mouse_position())
 	if event.pressed:
 		_press_position = event.position
-		_working = not editor.active and (farm_ui.tool != FarmUi.Tool.HAND or Farm.is_ripe(tile))
+		_working = not editor.active and (farm_ui.tool != FarmUi.Tool.HAND or (Farm.is_ripe(tile) and not editor.hit(get_global_mouse_position())))
 		if _working:
 			work(tile, false)
 	elif _working:
@@ -295,14 +309,31 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.position.distance_to(_press_position) <= CLICK_SLOP:
 		if editor.active:
 			editor.click(get_global_mouse_position())
+		elif open_at(get_global_mouse_position()):
+			pass
 		elif Farm.crop_at(tile):
 			hud.toast(farm_ui.describe(tile))
 		elif ground_layer.get_cell_source_id(tile) in GRASSES:
 			shop.offer(Land.plot_of(tile))
 
 
+# Opens the building or villager under the point, if there is one
+func open_at(point: Vector2) -> bool:
+	var object := editor.hit(point)
+	if not object:
+		return false
+	var parts := object.id.split(":")
+	if parts[0] == "npc":
+		town_ui.open_villager(parts[1])
+	else:
+		town_ui.open_building(parts[1])
+	return true
+
+
 func work(tile: Vector2i, dragging: bool) -> void:
 	_worked_tile = tile
+	if play_area().has_point(tile):
+		town_view.walk_to(tile)
 	match farm_ui.tool:
 		FarmUi.Tool.HAND:
 			_harvest(tile)
@@ -310,36 +341,52 @@ func work(tile: Vector2i, dragging: bool) -> void:
 			# Only a deliberate click turns soil back into grass, never a drag
 			if not editor.is_occupied(tile) and Farm.till(tile):
 				farm_view.refresh(tile)
+				Sound.play("till")
+				town_view.act("hoe")
 			elif not dragging and Farm.restore_grass(tile):
 				farm_view.refresh(tile)
+				Sound.play("till")
 		FarmUi.Tool.SEED:
 			_sow(tile, dragging)
 		FarmUi.Tool.WATER:
 			if Farm.water(tile):
 				farm_view.refresh(tile)
 				farm_view.popup(tile, "Watered")
+				Sound.play("water")
+				town_view.act("water")
+	farm_ui.refresh_goal()
 	_hover_overlay.queue_redraw()
 
 
 func _harvest(tile: Vector2i) -> void:
+	var held := Farm.produce_of(Farm.crop_at(tile)) if Farm.crop_at(tile) else 0
 	var id := Farm.harvest(tile)
 	if not id:
+		if Farm.is_ripe(tile):
+			Sound.play("error")
+			hud.toast("No room in the bag. Sell something or build a silo")
 		return
+	Sound.play("harvest")
+	town_view.act("harvest")
 	farm_view.refresh(tile)
-	farm_view.popup(tile, "+1 %s  +%d XP" % [Crops.ALL[id]["name"], Crops.ALL[id]["xp"]])
+	farm_view.popup(tile, "+%d %s  +%d XP" % [Farm.produce_of(id) - held, Crops.ALL[id]["name"], Crops.ALL[id]["xp"]])
 	farm_ui.gain_xp(Crops.ALL[id]["xp"])
 
 
 func _sow(tile: Vector2i, dragging: bool) -> void:
 	var id := farm_ui.seed_id
 	if Farm.plant(tile, id):
+		Sound.play("plant")
+		town_view.act("sow")
 		farm_view.refresh(tile)
 		farm_view.popup(tile, "+%d XP" % Farm.PLANT_XP)
 		farm_ui.gain_xp(Farm.PLANT_XP)
 	elif not dragging:
 		if Farm.seeds_of(id) == 0:
+			Sound.play("error")
 			hud.toast("No %s seeds. Buy some in the Shop" % Crops.ALL[id]["name"])
 		elif not Farm.is_tilled(tile):
+			Sound.play("error")
 			hud.toast("Use the hoe on the grass first")
 
 
@@ -363,6 +410,8 @@ func _can_work(tile: Vector2i) -> bool:
 
 
 func _process(_delta: float) -> void:
+	# One finger drags the view only when it is not busy with a tool or a building
+	camera.touch_pan = not _working and farm_ui.tool == FarmUi.Tool.HAND and not editor.selected
 	var tile := world_to_tile(get_global_mouse_position())
 	if tile != hovered_tile:
 		hovered_tile = tile

@@ -6,6 +6,7 @@ const ZOOM_STEP := 0.5
 const SMOOTHING := 12.0
 const KEY_PAN_SPEED := 240.0
 
+var touch_pan := true
 var _target_position := Vector2.ZERO
 var _target_zoom := 1.0
 var _mouse_panning := false
@@ -92,7 +93,7 @@ func _on_touch(event: InputEventScreenTouch) -> void:
 
 func _on_drag(event: InputEventScreenDrag) -> void:
 	_touches[event.index] = event.position
-	if _touches.size() == 1:
+	if _touches.size() == 1 and touch_pan:
 		_pan(event.relative)
 	elif _touches.size() == 2:
 		var points: Array = _touches.values()

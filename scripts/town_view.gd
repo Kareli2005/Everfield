@@ -1,0 +1,220 @@
+class_name TownView
+extends Node
+
+const ANIMAL_ART := "res://assets/sprites/animals/%s_%d.png"
+const PERSON_ART := "res://assets/sprites/characters/%s_%d.png"
+const BUILDING_OFFSET := Vector2(-72, -84)
+const DECOR_OFFSET := Vector2(-24, -54)
+const ANIMAL_OFFSET := Vector2(-24, -38)
+const PERSON_OFFSET := Vector2(-20, -52)
+# The art is drawn large for detail; these bring it to size beside the buildings
+const ANIMAL_SCALE := {"chicken": 0.4, "cow": 0.65, "sheep": 0.55, "pig": 0.52}
+const PERSON_SCALE := 0.6
+const ANIMAL_SPEED := 9.0
+const FARMER_SPEED := 90.0
+const ACTIONS := ["hoe", "water", "sow", "harvest"]
+const ACTION_SECONDS := 0.9
+const REFRESH_SECONDS := 0.5
+const VILLAGERS := {"bren": Vector2i(-4, -3), "mara": Vector2i(4, -3), "pip": Vector2i(4, 4)}
+
+var buildings := {}
+var villagers := {}
+var farmer := AnimatedSprite2D.new()
+
+var _world: Node2D
+var _herds := {}
+var _bubbles := {}
+var _farmer_target := Vector2.ZERO
+var _action := ""
+var _acting := 0.0
+var _time := 0.0
+
+
+func _init(world: Node2D) -> void:
+	_world = world
+
+
+# Called once the layout editor is ready to take objects
+func populate() -> void:
+	for uid: String in Ranch.all():
+		var object := make(Ranch.state(uid)["type"], "b:" + uid)
+		_world.editor.add(object)
+		buildings[uid] = object
+	for who: String in VILLAGERS:
+		_add_villager(who)
+	farmer.sprite_frames = _frames(PERSON_ART, "farmer", 5.0)
+	for action: String in ACTIONS:
+		farmer.sprite_frames.add_animation(action)
+		farmer.sprite_frames.set_animation_speed(action, 4.0)
+		for i in 2:
+			farmer.sprite_frames.add_frame(action, load(PERSON_ART % ["farmer_" + action, i]))
+	_world.fit_art(farmer, PERSON_OFFSET)
+	farmer.scale *= PERSON_SCALE
+	_world.entities.add_child(farmer)
+	farmer.position = _world.tile_to_world(Vector2i(0, 3))
+	_farmer_target = farmer.position
+	refresh()
+
+
+func _ready() -> void:
+	var timer := Timer.new()
+	timer.wait_time = REFRESH_SECONDS
+	timer.autostart = true
+	timer.timeout.connect(refresh)
+	add_child(timer)
+
+
+# A building's sprite, not yet standing anywhere
+func make(type: String, id: String) -> FarmObject:
+	var size := Defs.building_size(type)
+	var sprite := AnimatedSprite2D.new()
+	var frames := SpriteFrames.new()
+	frames.add_frame("default", load(Defs.building_art(type)))
+	sprite.sprite_frames = frames
+	_world.fit_art(sprite, DECOR_OFFSET if size == 1 else BUILDING_OFFSET)
+	_world.entities.add_child(sprite)
+	return FarmObject.new(id, sprite, sprite, Vector2i.ZERO, size)
+
+
+func remove(uid: String) -> void:
+	_world.editor.remove(buildings[uid])
+	buildings.erase(uid)
+	Ranch.remove(uid)
+	refresh()
+
+
+# Sends the farmer to stand beside a tile
+func walk_to(tile: Vector2i) -> void:
+	_farmer_target = _world.tile_to_world(tile) + Vector2(-11, 2)
+
+
+func act(action: String) -> void:
+	_action = action
+	_acting = ACTION_SECONDS
+
+
+func herd_size(uid: String) -> int:
+	return _herds.get(uid, []).size()
+
+
+func has_bubble(uid: String) -> bool:
+	return _bubbles.has(uid)
+
+
+func refresh() -> void:
+	for uid: String in _herds.keys() + _bubbles.keys() + buildings.keys():
+		var kept := buildings.has(uid)
+		_refresh_herd(uid, kept)
+		_refresh_bubble(uid, kept)
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	_move_farmer(delta)
+	for uid: String in _herds:
+		for animal: Dictionary in _herds[uid]:
+			animal["rest"] -= delta
+			if animal["rest"] <= 0.0:
+				animal["rest"] = randf_range(2.0, 7.0)
+				animal["target"] = _spot()
+			var offset: Vector2 = animal["offset"].move_toward(animal["target"], ANIMAL_SPEED * delta)
+			var sprite: AnimatedSprite2D = animal["sprite"]
+			if not is_equal_approx(offset.x, animal["offset"].x):
+				sprite.flip_h = offset.x < animal["offset"].x
+			animal["offset"] = offset
+			sprite.position = buildings[uid].node.position + offset
+	for uid: String in _bubbles:
+		var node: Node2D = buildings[uid].node
+		_bubbles[uid].position = node.position + Vector2(0, -66 + sin(_time * 3.0) * 2.0)
+
+
+func _move_farmer(delta: float) -> void:
+	if not farmer.position.is_equal_approx(_farmer_target):
+		farmer.flip_h = _farmer_target.x < farmer.position.x
+		farmer.position = farmer.position.move_toward(_farmer_target, FARMER_SPEED * delta)
+		farmer.play("default")
+	elif _action:
+		# Tools are drawn on the right, towards the tile
+		farmer.flip_h = false
+		farmer.play(_action)
+		_acting -= delta
+		if _acting <= 0.0:
+			_action = ""
+	else:
+		farmer.animation = "default"
+		farmer.stop()
+
+
+# Animals roam the yard in front of their building
+func _spot() -> Vector2:
+	return Vector2(randf_range(-34, 34), randf_range(14, 34))
+
+
+func _refresh_herd(uid: String, kept: bool) -> void:
+	var count: int = Ranch.state(uid)["animals"].size() if kept and Ranch.info(uid)["kind"] == "home" else 0
+	var herd: Array = _herds.get(uid, [])
+	while herd.size() > count:
+		herd.pop_back()["sprite"].queue_free()
+	while herd.size() < count:
+		var sprite := AnimatedSprite2D.new()
+		sprite.sprite_frames = _frames(ANIMAL_ART, Ranch.info(uid)["animal"], 1.2)
+		_world.fit_art(sprite, ANIMAL_OFFSET)
+		sprite.scale *= ANIMAL_SCALE[Ranch.info(uid)["animal"]]
+		_world.entities.add_child(sprite)
+		sprite.play()
+		sprite.frame = herd.size() % 2
+		var start := _spot()
+		sprite.position = buildings[uid].node.position + start
+		herd.append({"sprite": sprite, "offset": start, "target": start, "rest": randf_range(0.5, 3.0)})
+	if count:
+		_herds[uid] = herd
+	else:
+		_herds.erase(uid)
+
+
+func _refresh_bubble(uid: String, kept: bool) -> void:
+	var item := Ranch.ready_item(uid) if kept else ""
+	if not item:
+		if _bubbles.has(uid):
+			_bubbles[uid].queue_free()
+			_bubbles.erase(uid)
+		return
+	if not _bubbles.has(uid):
+		var bubble := Sprite2D.new()
+		bubble.z_index = 50
+		bubble.position = buildings[uid].node.position + Vector2(0, -66)
+		_world.add_child(bubble)
+		_bubbles[uid] = bubble
+	_bubbles[uid].texture = Defs.icon(item)
+
+
+func _add_villager(who: String) -> void:
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = _frames(PERSON_ART, who, 0.8)
+	_world.fit_art(sprite, PERSON_OFFSET)
+	sprite.scale *= PERSON_SCALE
+	_world.entities.add_child(sprite)
+	sprite.play()
+	var object := FarmObject.new("npc:" + who, sprite, sprite, _free_tile(VILLAGERS[who]))
+	object.movable = false
+	_world.editor.add(object)
+	villagers[who] = object
+
+
+# The nearest tile that is neither built on nor farmed
+func _free_tile(wanted: Vector2i) -> Vector2i:
+	for reach in range(6):
+		for x in range(-reach, reach + 1):
+			for y in range(-reach, reach + 1):
+				var tile := wanted + Vector2i(x, y)
+				if not _world.editor.is_occupied(tile) and not Farm.is_tilled(tile):
+					return tile
+	return wanted
+
+
+func _frames(art: String, who: String, speed: float) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	frames.set_animation_speed("default", speed)
+	for i in 2:
+		frames.add_frame("default", load(art % [who, i]))
+	return frames

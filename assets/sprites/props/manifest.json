@@ -30,5 +30,13 @@
   "durations": [
    100
   ]
- }
+ },
+ "fence": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
+ "flowerbed": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
+ "rock": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
+ "well": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
+ "bench": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
+ "scarecrow": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
+ "path": {"w": 288, "h": 396, "frames": 1, "durations": [100]},
+ "gate": {"w": 288, "h": 396, "frames": 1, "durations": [100]}
 }

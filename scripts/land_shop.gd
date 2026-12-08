@@ -48,6 +48,7 @@ func offer(target: Vector2i) -> void:
 
 func _buy() -> void:
 	if Land.buy(plot):
+		Sound.play("land")
 		refresh_coins()
 		bought.emit(plot)
 

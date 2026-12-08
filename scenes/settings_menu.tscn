@@ -41,7 +41,7 @@ theme_override_constants/margin_bottom = 8
 
 [node name="Rows" type="VBoxContainer" parent="Center/Panel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 5
 
 [node name="Title" type="Label" parent="Center/Panel/Margin/Rows"]
 layout_mode = 2
@@ -68,6 +68,54 @@ step = 0.05
 value = 1.0
 
 [node name="VolumeValue" type="Label" parent="Center/Panel/Margin/Rows/VolumeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(40, 0)
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="Center/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MusicLabel" type="Label" parent="Center/Panel/Margin/Rows/MusicRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(88, 0)
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="Center/Panel/Margin/Rows/MusicRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicValue" type="Label" parent="Center/Panel/Margin/Rows/MusicRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(40, 0)
+horizontal_alignment = 2
+
+[node name="EffectsRow" type="HBoxContainer" parent="Center/Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EffectsLabel" type="Label" parent="Center/Panel/Margin/Rows/EffectsRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(88, 0)
+text = "Effects"
+
+[node name="EffectsSlider" type="HSlider" parent="Center/Panel/Margin/Rows/EffectsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="EffectsValue" type="Label" parent="Center/Panel/Margin/Rows/EffectsRow"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(40, 0)

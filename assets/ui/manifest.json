@@ -148,5 +148,14 @@
   "w": 24,
   "h": 24,
   "frames": 1
- }
+ },
+ "item_egg": {"w": 24, "h": 24, "frames": 1},
+ "item_milk": {"w": 24, "h": 24, "frames": 1},
+ "item_wool": {"w": 24, "h": 24, "frames": 1},
+ "item_truffle": {"w": 24, "h": 24, "frames": 1},
+ "item_flour": {"w": 24, "h": 24, "frames": 1},
+ "item_cheese": {"w": 24, "h": 24, "frames": 1},
+ "item_bread": {"w": 24, "h": 24, "frames": 1},
+ "item_cloth": {"w": 24, "h": 24, "frames": 1},
+ "icon_build": {"w": 14, "h": 14, "frames": 1}
 }

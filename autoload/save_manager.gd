@@ -4,8 +4,10 @@ signal save_loaded(data: Dictionary)
 
 const SAVE_PATH := "user://savegame.json"
 const TEMP_PATH := "user://savegame.json.tmp"
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
+const BACKUP_PATH := "user://savegame.v%d.bak"
 const STARTING_COINS := 500
+const CURRENCIES := ["coins", "gems"]
 const STARTING_SEEDS := {"seed:wheat": 6}
 
 var data := _new_data()
@@ -39,6 +41,10 @@ func load_game() -> void:
 	if FileAccess.file_exists(SAVE_PATH):
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 		if parsed is Dictionary:
+			var version := int(parsed.get("version", 1))
+			if version < SAVE_VERSION:
+				# Version 2 only added keys, which the defaults fill in; keep the old file regardless
+				DirAccess.copy_absolute(SAVE_PATH, BACKUP_PATH % version)
 			data.merge(parsed, true)
 			data["coins"] = int(data["coins"])
 		else:
@@ -67,15 +73,15 @@ func pay(cost: Dictionary) -> bool:
 	if not can_afford(cost):
 		return false
 	for item in cost:
-		if item == "coins":
-			add_coins(-cost[item])
+		if item in CURRENCIES:
+			data[item] = int(data[item]) - cost[item]
 		else:
 			add_item(item, -cost[item])
 	return true
 
 
 func _amount_of(item: String) -> int:
-	return int(data["coins"]) if item == "coins" else int(data["inventory"].get(item, 0))
+	return int(data[item]) if item in CURRENCIES else int(data["inventory"].get(item, 0))
 
 
 func add_item(item_id: String, amount: int = 1) -> void:
@@ -99,9 +105,16 @@ static func _new_data() -> Dictionary:
 		"version": SAVE_VERSION,
 		"updated_at": 0,
 		"coins": STARTING_COINS,
+		"gems": 0,
 		"inventory": STARTING_SEEDS.duplicate(),
 		"xp": 0,
 		"tiles": {},
 		"plots": [],
 		"layout": {},
+		"quest": {},
+		"buildings": {},
+		"next_uid": 1,
+		"stats": {},
+		"awards": [],
+		"daily": {},
 	}

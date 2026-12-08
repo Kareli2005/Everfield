@@ -57,7 +57,8 @@ func test_shop_buys_the_offered_plot() -> void:
 	check(not world.shop.dialog.get_ok_button().disabled, "buy enabled")
 	world.shop.dialog.confirmed.emit()
 	check(Land.is_owned(EAST), "plot bought")
-	check_equal(world.shop.coins_label.text, "0", "coin counter")
+	# The XP for the land reaches level 2, which pays a reward
+	check_equal(world.shop.coins_label.text, str(2 * FarmUi.LEVEL_COINS), "coin counter")
 	world.shop.dialog.hide()
 	world.shop.offer(Vector2i(2, 0))
 	check(world.shop.dialog.get_ok_button().disabled, "buy disabled without coins")

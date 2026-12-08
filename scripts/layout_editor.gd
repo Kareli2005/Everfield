@@ -9,6 +9,8 @@ const ICON := "res://assets/ui/icon_%s.svg"
 
 var active := false
 var selected: FarmObject
+# A building being placed for the first time
+var pending: FarmObject
 var preview_tile := Vector2i.ZERO
 var edit_button := Button.new()
 var rotate_button := Button.new()
@@ -20,6 +22,7 @@ var _world: Node2D
 var _objects: Array[FarmObject] = []
 var _occupied := {}
 var _was_flipped := false
+var _confirm: Callable
 
 
 func _init(world: Node2D) -> void:
@@ -96,6 +99,32 @@ func set_active(value: bool) -> void:
 	_refresh()
 
 
+func begin_new(object: FarmObject, confirm: Callable) -> void:
+	set_active(true)
+	pending = object
+	_confirm = confirm
+	pick_up(object)
+	move_preview(_world.world_to_tile(_world.camera.position))
+
+
+func remove(object: FarmObject) -> void:
+	if selected == object:
+		cancel()
+	_occupy(object, null)
+	_objects.erase(object)
+	object.node.queue_free()
+
+
+# The front-most building or villager under the point
+func hit(point: Vector2) -> FarmObject:
+	var found: FarmObject = null
+	for object in _objects:
+		if (object.id.begins_with("b:") or object.id.begins_with("npc:")) and object.is_hit(point):
+			if not found or object.node.position.y > found.node.position.y:
+				found = object
+	return found
+
+
 func click(point: Vector2) -> void:
 	if not selected:
 		var object := object_at(point)
@@ -127,6 +156,7 @@ func pick_up(object: FarmObject) -> void:
 	_was_flipped = object.flipped
 	object.node.modulate.a = CARRIED_ALPHA
 	object.node.z_index = 1
+	Sound.play("pick_up")
 	_refresh()
 
 
@@ -146,24 +176,43 @@ func place(tile: Vector2i) -> bool:
 		return false
 	move_preview(tile)
 	if not can_place(selected, tile):
+		Sound.play("error")
 		rejected.emit()
 		return false
-	_occupy(selected, null)
-	selected.tile = tile
+	var placing_new := selected == pending
+	if placing_new:
+		selected.tile = tile
+		if not _confirm.call():
+			return false
+		_objects.append(selected)
+		pending = null
+	else:
+		_occupy(selected, null)
+		selected.tile = tile
 	_occupy(selected, selected)
 	SaveManager.data["layout"][selected.id] = {"x": tile.x, "y": tile.y, "flipped": selected.flipped}
 	SaveManager.save_game()
+	if not placing_new:
+		Sound.play("put_down")
 	_drop()
+	if placing_new:
+		set_active(false)
 	return true
 
 
 func rotate() -> void:
 	if selected:
 		selected.flipped = not selected.flipped
+		Sound.play("rotate")
 
 
 func cancel() -> void:
-	if selected:
+	if selected and selected == pending:
+		pending.node.queue_free()
+		pending = null
+		selected = null
+		_refresh()
+	elif selected:
 		selected.flipped = _was_flipped
 		_drop()
 
@@ -189,7 +238,7 @@ func _occupy(object: FarmObject, owner_object: FarmObject) -> void:
 
 
 func _is_movable(object: FarmObject) -> bool:
-	return object.footprint(object.tile).all(_is_owned_land)
+	return object.movable and object.footprint(object.tile).all(_is_owned_land)
 
 
 func _is_owned_land(cell: Vector2i) -> bool:

@@ -10,6 +10,9 @@ const CONTROLS := [
 	["Rotate", "R while carrying an object"],
 	["Tools", "1 Hand, 2 Hoe, 3 Seeds, 4 Water"],
 	["Farming", "Hoe, sow, water, then click ripe crops"],
+	["Build", "Build button, then click a free spot"],
+	["Animals", "Click their house to feed, pet and collect"],
+	["Villagers", "Click them for jobs and rewards"],
 	["Menu", "Esc"],
 ]
 

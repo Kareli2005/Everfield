@@ -31,6 +31,7 @@ static func till(tile: Vector2i) -> bool:
 	if not can_till(tile):
 		return false
 	SaveManager.set_tile(tile, {"crop": ""})
+	Quests.record("till")
 	SaveManager.save_game()
 	return true
 
@@ -53,6 +54,7 @@ static func plant(tile: Vector2i, id: String) -> bool:
 	SaveManager.add_item(Crops.seed_item(id), -1)
 	var start := now()
 	SaveManager.set_tile(tile, {"crop": id, "planted_at": start, "ready_at": start + Crops.ALL[id]["seconds"], "watered": false})
+	Quests.record("plant")
 	SaveManager.save_game()
 	return true
 
@@ -66,14 +68,27 @@ static func is_watered(tile: Vector2i) -> bool:
 
 
 # Watering halves the time still to wait, once per crop
-static func water(tile: Vector2i) -> bool:
+static func water(tile: Vector2i, by_hand := true) -> bool:
 	if not can_water(tile):
 		return false
 	var data := SaveManager.get_tile(tile)
 	data["ready_at"] = now() + seconds_left(tile) / WATER_SPEED
 	data["watered"] = true
+	if by_hand:
+		Quests.record("water")
 	SaveManager.save_game()
 	return true
+
+
+# Waters everything planted and returns the tiles it reached
+static func rain() -> Array:
+	var reached := []
+	for key: String in SaveManager.data["tiles"]:
+		var parts := key.split(",")
+		var tile := Vector2i(int(parts[0]), int(parts[1]))
+		if water(tile, false):
+			reached.append(tile)
+	return reached
 
 
 static func seconds_left(tile: Vector2i) -> float:
@@ -95,12 +110,21 @@ static func stage(tile: Vector2i) -> String:
 	return "sprout" if grown < SPROUT_UNTIL else "growing"
 
 
+static func yield_of(tile: Vector2i) -> int:
+	var id := crop_at(tile)
+	if not id:
+		return 0
+	return 2 if Crops.ALL[id].get("thirsty", false) and is_watered(tile) else 1
+
+
 # Returns the harvested crop, or an empty string if nothing was ready
 static func harvest(tile: Vector2i) -> String:
-	if not is_ripe(tile):
-		return ""
 	var id := crop_at(tile)
-	SaveManager.add_item(id)
+	if not is_ripe(tile) or Ranch.room_for(id) <= 0:
+		return ""
+	var amount := mini(yield_of(tile), Ranch.room_for(id))
+	SaveManager.add_item(id, amount)
+	Quests.record("harvest", amount, id)
 	SaveManager.set_tile(tile, {"crop": ""})
 	SaveManager.save_game()
 	return id
@@ -124,10 +148,12 @@ static func buy_seeds(id: String, count: int) -> bool:
 	return true
 
 
-# Sells every one held and returns the coins earned
-static func sell(id: String) -> int:
-	var earned: int = produce_of(id) * Crops.ALL[id]["sell"]
-	SaveManager.add_item(id, -produce_of(id))
+# Sells up to count, or everything held, and returns the coins earned
+static func sell(id: String, count := -1) -> int:
+	var sold := produce_of(id) if count < 0 else mini(count, produce_of(id))
+	var earned: int = sold * Defs.price(id)
+	Quests.record("sell", sold, id)
+	SaveManager.add_item(id, -sold)
 	SaveManager.add_coins(earned)
 	SaveManager.save_game()
 	return earned
@@ -136,7 +162,8 @@ static func sell(id: String) -> int:
 # Free wheat seeds when there is no way left to earn anything
 static func rescue() -> bool:
 	var stuck: bool = int(SaveManager.data["coins"]) < Crops.ALL["wheat"]["seed"] \
-		and Crops.ALL.keys().all(func(id: String) -> bool: return seeds_of(id) == 0 and produce_of(id) == 0) \
+		and Crops.ALL.keys().all(func(id: String) -> bool: return seeds_of(id) == 0) \
+		and Ranch.storage_used() == 0 \
 		and SaveManager.data["tiles"].values().all(func(data: Dictionary) -> bool: return data.get("crop", "") == "")
 	if stuck:
 		SaveManager.add_item(Crops.seed_item("wheat"), GIFT_SEEDS)
