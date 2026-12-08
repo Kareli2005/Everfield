@@ -386,6 +386,8 @@ func _follow_editor() -> void:
 	if editing:
 		seed_bar.hide()
 		status.text = ""
+	else:
+		refresh()
 
 
 static func time_text(seconds: float) -> String:

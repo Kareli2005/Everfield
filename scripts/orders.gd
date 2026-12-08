@@ -67,8 +67,8 @@ static func deliver(index: int) -> Dictionary:
 		return {}
 	var order := get_order(index)
 	SaveManager.pay(order["items"])
-	SaveManager.add_coins(order["coins"])
-	SaveManager.data["gems"] = int(SaveManager.data["gems"]) + order["gems"]
+	SaveManager.add_coins(int(order["coins"]))
+	SaveManager.data["gems"] = int(SaveManager.data["gems"]) + int(order["gems"])
 	SaveManager.data["orders"][index] = make()
 	Quests.record("order")
 	SaveManager.save_game()
