@@ -8,17 +8,19 @@ const CONTROLS := [
 	["Buy land", "Click a plot next to yours"],
 	["Edit layout", "E, then click an object and a new spot"],
 	["Rotate", "R while carrying an object"],
-	["Tools", "1 Hand, 2 Hoe, 3 Seeds, 4 Water, 5 Fertilize"],
+	["Tools", "Left side; keys 1 Hand, 2 Hoe, 3 Seeds, 4 Water, 5 Fertilize"],
+	["Shops", "Right side: Shop, Build, Bag, Orders, Goals, Awards"],
 	["Farming", "Hoe, sow, water, then click ripe crops"],
 	["Fertilizer", "From the Shop; one more crop at harvest"],
 	["Build", "Build button, then click a free spot"],
-	["Animals", "Click their house to feed, pet and collect"],
+	["Animals", "Click their house to feed and pet them"],
+	["Goods", "Pile up over a building; one click collects them"],
 	["Workshops", "Queue several jobs; upgrades add places"],
 	["Fruit trees", "Click a tree full of fruit to pick it"],
-	["Orders", "Board by the house; pays more than selling"],
+	["Orders", "Orders button or the board; pays more than selling"],
 	["Fishing", "Click the sea; reel in when a fish bites"],
 	["Gems", "From levels, awards and luck; finish waits"],
-	["Villagers", "Click them for jobs and rewards"],
+	["Goals", "One at a time; claim the reward in Goals"],
 	["Dog", "Click your dog for a pat now and then"],
 	["Menu", "Esc"],
 ]
@@ -39,7 +41,7 @@ func _init() -> void:
 			label.text = text
 			label.add_theme_font_size_override("font_size", 11)
 			grid.add_child(label)
-		grid.get_child(-2).modulate = Color(0.98, 0.9, 0.5)
+		grid.get_child(-2).add_theme_color_override("font_color", FarmUi.GOOD_TEXT)
 	back_button = add_button("Back", closed.emit)
 
 

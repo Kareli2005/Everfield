@@ -82,6 +82,18 @@ def icons():
     svg('icon_cancel', 14, 14, path(cross, width=4.6) + path(cross, stroke='#f4705a', width=2.4))
     tick = 'M2.6 7.6L5.6 10.6L11.4 3.6'
     svg('icon_done', 14, 14, path(tick, width=4.6) + path(tick, stroke='#9bd84c', width=2.4))
+    svg('icon_goals', 14, 14,
+        path('M3 1.5H11Q12.2 1.5 12.2 2.7V11.3Q12.2 12.5 11 12.5H3Q1.8 12.5 1.8 11.3V2.7Q1.8 1.5 3 1.5Z', fill='#fdf3dc')
+        + path('M3.8 4.6L4.8 5.6L6.4 3.8M3.8 8.6L4.8 9.6L6.4 7.8', stroke='#4f9136', width=1.2)
+        + path('M7.6 4.8H10.4M7.6 8.8H10.4', stroke='#8a6a44', width=1.1))
+    svg('icon_awards', 14, 14,
+        path('M4.6 8.2L3.4 13L5.4 12L6.6 13.4L7 9.2Z', fill='#e8574a')
+        + path('M9.4 8.2L10.6 13L8.6 12L7.4 13.4L7 9.2Z', fill='#3d7fd1')
+        + f'<circle cx="7" cy="5.4" r="4.4" fill="url(#gold)" stroke="{OUTLINE}" stroke-width="1.1"/>'
+        + '<circle cx="7" cy="5.4" r="2.2" fill="#fff6c4"/>',
+        gradient('gold', '#ffe579', '#e29f1c'))
+    bars = 'M2.6 3.6H11.4M2.6 7H11.4M2.6 10.4H11.4'
+    svg('icon_menu', 14, 14, path(bars, width=3.8) + path(bars, stroke='#fdf3dc', width=1.8))
 
 
 def backdrop():
@@ -108,12 +120,14 @@ def backdrop():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    box('panel', '#c08a52', '#7d502c', '#704a2b', '#53341d', shine=0.3)
-    box('button', '#d9a265', '#8d5b32', '#a8713f', '#80522c')
-    box('button_hover', '#ffe58a', '#d29a2c', '#be8449', '#946034', shine=0.5)
-    box('button_pressed', '#9a6a3d', '#6a4426', '#5f3d22', '#765030', shine=0.15)
-    box('button_disabled', '#9a9ea8', '#62666f', '#6f737d', '#575a63', shine=0.2)
-    bar('slider_track', '#22150b', '#45301d')
+    # Cosy cream parchment panels with leafy green buttons
+    box('panel', '#fffaf0', '#d8c08c', '#fbf2d8', '#efe0b8', shine=0.5)
+    box('button', '#a9db72', '#4f8f35', '#80c253', '#5c9c3e')
+    box('button_hover', '#cdf08e', '#62a744', '#97d466', '#6cae49', shine=0.5)
+    box('button_pressed', '#4f8f35', '#3b6e29', '#4c8834', '#5f9a42', shine=0.15)
+    box('button_disabled', '#e4dbc2', '#b3a682', '#d3c8aa', '#c1b593', shine=0.3)
+    box('button_selected', '#fff0a8', '#d39a2a', '#f6cc5a', '#e3a83c', shine=0.55)
+    bar('slider_track', '#bba779', '#d9c89c')
     bar('slider_fill', '#8fd055', '#4c8c33')
     svg('focus', 32, 32, rect(1, 1, 30, 30, 7, 'none', 'stroke="#ffe36b" stroke-width="1.6"'))
     toggle('toggle_off', False)

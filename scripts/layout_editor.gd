@@ -115,11 +115,11 @@ func remove(object: FarmObject) -> void:
 	object.node.queue_free()
 
 
-# The front-most building or villager under the point
+# The front-most building under the point
 func hit(point: Vector2) -> FarmObject:
 	var found: FarmObject = null
 	for object in _objects:
-		if (object.id.begins_with("b:") or object.id.begins_with("npc:") or object.id.begins_with("board:")) and object.is_hit(point):
+		if (object.id.begins_with("b:") or object.id.begins_with("board:")) and object.is_hit(point):
 			if not found or object.node.position.y > found.node.position.y:
 				found = object
 	return found

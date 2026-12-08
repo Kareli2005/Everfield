@@ -50,9 +50,17 @@ func load_game() -> void:
 			data["gems"] = int(data["gems"])
 			if version < 3:
 				_queue_old_jobs()
+			_drop_people()
 		else:
 			push_warning("SaveManager: invalid save file, starting fresh")
 	save_loaded.emit(data)
+
+
+# People were taken off the farm; their old spots are dropped from the layout
+func _drop_people() -> void:
+	for key: String in data["layout"].keys():
+		if key.begins_with("npc:"):
+			data["layout"].erase(key)
 
 
 # Version 2 makers ran one job, timed by the building's ready_at

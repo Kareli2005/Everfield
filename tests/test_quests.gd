@@ -36,7 +36,6 @@ func test_every_goal_can_be_finished() -> void:
 		check(quest["event"] in ["till", "plant", "water", "harvest", "sell", "land", "build", "animal", "collect", "make", "pick", "order", "fish"], quest["title"])
 		var item: String = quest.get("item", "wheat")
 		check(item in Defs.items() or Defs.BUILDINGS.has(item) or Defs.ANIMALS.has(item), quest["title"] + " item")
-		check(TownUi.PEOPLE.has(quest["who"]), quest["title"] + " villager")
 
 
 func test_the_goal_is_claimed_from_the_panel() -> void:

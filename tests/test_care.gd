@@ -49,15 +49,6 @@ func test_gems_are_paid_like_coins() -> void:
 	check(save_manager.data["inventory"].get("gems", 0) == 0, "not an item")
 
 
-func test_the_farmer_uses_each_tool() -> void:
-	var world := open_scene(GAME_SCENE)
-	world.farm_ui.select_tool(FarmUi.Tool.HOE)
-	world.work(SPOT, false)
-	world.town_view.farmer.position = world.town_view._farmer_target
-	await wait_frames()
-	check_equal(world.town_view.farmer.animation, &"hoe", "hoeing")
-
-
 func test_one_finger_does_not_pan_while_farming() -> void:
 	var world := open_scene(GAME_SCENE)
 	await wait_frames()

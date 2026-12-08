@@ -12,14 +12,16 @@ Godot 4.7, GDScript. Art direction: pixel art on a 64x32 tile, with nearest-pixe
 - Workshops have several recipes each and a job queue (one place per level, plus one); 17 made goods
 - Fruit trees (apple, cherry, orange) and the beehive grow goods by themselves; click one that is ready to pick it. Flower beds within 2 tiles of a hive add honey
 - Sprinkler waters every crop within 2 tiles
-- Animals: chickens, cows, sheep, pigs; buy, feed, pet, collect; happy animals give double
-- Orders board by the house: three requests from villagers that pay 1.5x the market, sometimes a gem; skip one for a new order in 90 seconds
+- Animals: chickens, cows, sheep, pigs; buy, feed, pet, collect; happy animals give double. Animals fed together finish one after another
+- Ready goods pile up over their building one icon at a time (up to five); one click on the building collects them, the next opens its panel
+- Orders board by the house: three requests that pay 1.5x the market, sometimes a gem; skip one for a new order in 90 seconds
 - Market: from level 3 one known item a day sells for 50% more
 - Fishing: click the sea, cast with bait, reel in when a fish bites; four fish, better ones at higher levels; fish stew in the kitchen
 - Gems: from levels, some awards, orders, lucky harvests and golden fish; spend them to finish a crop, job, animal or tree at once
 - Storage limit raised by silos, stack limit per item, sell one or all
-- Coins, XP, levels with coin and gem rewards, 26 goals from three villagers, 14 awards, daily gift
-- Farmer walks and uses tools, and a dog follows along (click it for a pat); day, night and rain; butterflies by day, fireflies at night
+- Coins, XP, levels with coin and gem rewards, 26 goals, one at a time, 14 awards, daily gift
+- No people on the farm; the dog roams the yard in front of the house (click it for a pat); day, night and rain; butterflies by day, fireflies at night
+- Interface: cream panels and green buttons; a top bar with coins, gems, level and XP; farming tools on the left, shops and menus on the right; shops slide in from the right as drawers so the farm stays in view
 - Sound effects, day and night music, three volume sliders
 - Save version 3; version 2 saves keep their running jobs and get a backup
 - A scripted playthrough finishes every goal from a new game (about five to six hours of crop and production waits, as orders and fish are random)
@@ -36,7 +38,7 @@ Godot 4.7, GDScript. Art direction: pixel art on a 64x32 tile, with nearest-pixe
 | Flying icons, floating text, level-up banner | `scripts/fx.gd` |
 | Goals, awards and daily gift | `scripts/quests.gd`, `scripts/rewards.gd` |
 | Sprites for buildings, animals, people | `scripts/town_view.gd` |
-| Building shop, panels, villagers | `scripts/town_ui.gd` |
+| Building shop, panels, orders, fishing | `scripts/town_ui.gd` |
 | Day, night and rain | `scripts/day_cycle.gd` |
 | Audio | `autoload/sound.gd`, `autoload/music.gd` |
 

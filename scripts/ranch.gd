@@ -19,6 +19,8 @@ const UPGRADABLE := ["home", "maker", "storage"]
 # Bees bring more honey for each flower bed this close, up to the limit
 const FLOWER_REACH := 2
 const MAX_FLOWERS := 3
+# Animals fed together finish one after another, so their goods turn up one at a time
+const FEED_STAGGER := 0.15
 
 
 static func all() -> Dictionary:
@@ -119,7 +121,7 @@ static func feed(uid: String) -> int:
 	var fed := 0
 	for animal: Dictionary in state(uid)["animals"]:
 		if animal["ready_at"] <= 0.0 and SaveManager.pay(kind["feed"]):
-			animal["ready_at"] = Farm.now() + kind["seconds"]
+			animal["ready_at"] = Farm.now() + kind["seconds"] * (1.0 + FEED_STAGGER * fed)
 			_cheer(animal, FEED_MOOD)
 			fed += 1
 	if fed:
@@ -310,6 +312,18 @@ static func finish(uid: String) -> bool:
 
 
 # Something to pick up, as an item id
+# How many lots of goods are waiting to be collected here
+static func ready_count(uid: String) -> int:
+	match info(uid)["kind"]:
+		"home":
+			return waiting(uid)
+		"maker":
+			return done_jobs(uid)
+		"orchard":
+			return fruit_yield(uid) if orchard_ready(uid) else 0
+	return 0
+
+
 static func ready_item(uid: String) -> String:
 	var item := info(uid)
 	if item["kind"] == "home" and waiting(uid) > 0:

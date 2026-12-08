@@ -6,10 +6,22 @@ enum Tool { HAND, HOE, SEED, WATER, FERTILIZE }
 const ICON := "res://assets/ui/icon_%s.png"
 const CROP_ICON := "res://assets/ui/crop_%s.png"
 const BAR_ART := "res://assets/ui/slider_%s.png"
+const SELECTED_ART := "res://assets/ui/button_selected.png"
 const TOOL_NAMES := ["Hand", "Hoe", "Seeds", "Water", "Fertilize"]
 const TOOL_ICONS := ["hand", "hoe", "seed", "water", "fertilizer"]
-const SELECTED := Color(1.35, 1.25, 0.75)
+const SELECTED_TEXT := Color(0.31, 0.21, 0.12)
+const GOOD_TEXT := Color(0.24, 0.5, 0.16)
+const BAD_TEXT := Color(0.69, 0.25, 0.16)
+const REWARD_TEXT := Color(0.62, 0.38, 0.05)
 const SMALL_TEXT := 9
+const EDGE := 4
+# Room left at the right of the top bar for the menu button
+const MENU_ROOM := 64
+const THEME := "res://resources/ui_theme.tres"
+const COMPACT_PADDING := Vector2(4, 3)
+const SIDE_BUTTON := Vector2(74, 28)
+
+static var _compact_styles := {}
 const LEVEL_COINS := 50
 const LEVEL_GEMS := 1
 
@@ -22,13 +34,18 @@ var bag_button: Button
 var shop_button: Button
 var build_button: Button
 var orders_button: Button
-var awards_button := Button.new()
+var awards_button: Button
+var goals_button: Button
 var seed_buttons := {}
 var seed_bar := HBoxContainer.new()
 var level_label := Label.new()
 var xp_bar := ProgressBar.new()
-var goals_button := Button.new()
 var status := Label.new()
+var top_bar := PanelContainer.new()
+var tool_rail := PanelContainer.new()
+var menu_column := PanelContainer.new()
+var status_box := PanelContainer.new()
+var seed_box := PanelContainer.new()
 var panel: MenuPanel
 var fx: Fx
 # Where flying coins and gems land
@@ -38,25 +55,31 @@ var gem_target: Control
 var _hud: Hud
 var _editor: LayoutEditor
 var _refresh_coins: Callable
+var _counter: Control
 var _goal_announced := false
 
 
-func _init(hud: Hud, editor: LayoutEditor, refresh_coins: Callable) -> void:
+func _init(hud: Hud, editor: LayoutEditor, refresh_coins: Callable, counter: Control) -> void:
 	_hud = hud
 	_editor = editor
 	_refresh_coins = refresh_coins
+	_counter = counter
 
 
 func _ready() -> void:
-	_build_level_panel()
+	_build_top_bar()
 	# A goal finished before this visit is not announced again
 	_goal_announced = Quests.is_complete()
-	_build_toolbar()
+	_build_tool_rail()
+	_build_menu_column()
 	_build_seed_bar()
-	status.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	status.offset_top = 66
-	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(status)
+	status_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 38)
+	status_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	status_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	status.add_theme_font_size_override("font_size", SMALL_TEXT + 1)
+	status_box.add_child(status)
+	status_box.hide()
+	add_child(status_box)
 	_editor.changed.connect(_follow_editor)
 	if Farm.rescue():
 		_hud.toast("A neighbour gave you some wheat seeds")
@@ -74,6 +97,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if number >= 0 and number < tool_buttons.size() and tool_buttons[number].visible:
 			select_tool(number as Tool)
 			Sound.play("click")
+
+
+func _process(_delta: float) -> void:
+	status_box.visible = status.text != ""
 
 
 func select_tool(next: Tool) -> void:
@@ -114,16 +141,17 @@ func refresh() -> void:
 	xp_bar.value = Progress.xp_into_level()
 	xp_bar.tooltip_text = "%d / %d XP" % [xp_bar.value, xp_bar.max_value]
 	for i in tool_buttons.size():
-		tool_buttons[i].modulate = SELECTED if i == tool else Color.WHITE
+		highlight(tool_buttons[i], i == tool)
 	tool_buttons[Tool.FERTILIZE].visible = level >= Farm.FERTILIZER_LEVEL and not _editor.active
 	tool_buttons[Tool.FERTILIZE].text = "Fertilize %d" % Farm.fertilizer()
-	orders_button.modulate = SELECTED if range(Orders.SLOTS).any(Orders.can_deliver) else Color.WHITE
+	highlight(orders_button, range(Orders.SLOTS).any(Orders.can_deliver))
 	seed_bar.visible = tool == Tool.SEED and not _editor.active
+	seed_box.visible = seed_bar.visible
 	for id: String in seed_buttons:
 		var button: Button = seed_buttons[id]
 		button.visible = level >= Crops.ALL[id]["level"]
-		button.text = "%s x%d" % [Crops.ALL[id]["name"], Farm.seeds_of(id)]
-		button.modulate = SELECTED if id == seed_id else Color.WHITE
+		button.text = "%s %d" % [Crops.ALL[id]["name"], Farm.seeds_of(id)]
+		highlight(button, id == seed_id)
 	_refresh_coins.call()
 	refresh_goal()
 	changed.emit()
@@ -131,10 +159,48 @@ func refresh() -> void:
 
 func refresh_goal() -> void:
 	var done := Quests.is_complete()
-	goals_button.modulate = SELECTED if done else Color.WHITE
+	highlight(goals_button, done)
 	if done and not _goal_announced:
 		_hud.toast("Goal complete! Claim your reward in Goals")
 	_goal_announced = done
+
+
+# Less padding than the theme gives, so the side columns fit the screen
+static func compact(button: Button) -> void:
+	for state: String in ["normal", "hover", "pressed", "disabled"]:
+		button.add_theme_stylebox_override(state, _compact_style(state))
+
+
+static func _compact_style(state: String) -> StyleBox:
+	if not _compact_styles.has(state):
+		var style: StyleBox
+		if state == "selected":
+			style = StyleBoxTexture.new()
+			style.texture = load(SELECTED_ART)
+			style.set_texture_margin_all(10)
+		else:
+			style = load(THEME).get_stylebox(state, "Button").duplicate()
+		style.content_margin_left = COMPACT_PADDING.x
+		style.content_margin_right = COMPACT_PADDING.x
+		style.content_margin_top = COMPACT_PADDING.y
+		style.content_margin_bottom = COMPACT_PADDING.y
+		_compact_styles[state] = style
+	return _compact_styles[state]
+
+
+# Gold on the selected tool or on something that wants the player's attention
+func highlight(button: Button, on: bool) -> void:
+	for state: String in ["normal", "hover"]:
+		button.add_theme_stylebox_override(state, _compact_style("selected" if on else state))
+	for color: String in ["font_color", "font_hover_color"]:
+		if on:
+			button.add_theme_color_override(color, SELECTED_TEXT)
+		else:
+			button.remove_theme_color_override(color)
+	if on:
+		button.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+	else:
+		button.remove_theme_color_override("font_shadow_color")
 
 
 func open_goals() -> void:
@@ -146,9 +212,22 @@ func open_goals() -> void:
 	if quest.is_empty():
 		note.text = "All goals done. Well farmed!"
 	else:
-		note.text = "%s asks:\n%s  %d / %d\nReward: %d coins, %d XP" % [TownUi.PEOPLE[quest["who"]]["name"], quest["title"], Quests.progress(), quest["count"], quest["coins"], quest["xp"]]
+		note.text = "Goal %d of %d\n%s" % [Quests.ALL.find(quest) + 1, Quests.ALL.size(), quest["title"]]
 	panel.rows.add_child(note)
 	if not quest.is_empty():
+		var bar := ProgressBar.new()
+		bar.show_percentage = false
+		bar.custom_minimum_size = Vector2(0, 10)
+		bar.max_value = quest["count"]
+		bar.value = Quests.progress()
+		_style_bar(bar)
+		panel.rows.add_child(bar)
+		var reward := Label.new()
+		reward.text = "%d / %d    Reward: %d coins, %d XP" % [Quests.progress(), quest["count"], quest["coins"], quest["xp"]]
+		reward.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		reward.add_theme_font_size_override("font_size", SMALL_TEXT + 1)
+		reward.add_theme_color_override("font_color", REWARD_TEXT)
+		panel.rows.add_child(reward)
 		panel.add_button("Claim reward", _claim_goal).disabled = not Quests.is_complete()
 	panel.add_button("Close", close_panel)
 
@@ -197,7 +276,7 @@ func open_bag() -> void:
 		note.text = "Market today: %s sells for %d%% more" % [Defs.item_name(hot), roundi((Market.HOT_BONUS - 1.0) * 100)]
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		note.add_theme_font_size_override("font_size", SMALL_TEXT + 1)
-		note.modulate = SELECTED
+		note.add_theme_color_override("font_color", REWARD_TEXT)
 		panel.rows.add_child(note)
 	var held_ids := Defs.items().filter(func(id: String) -> bool: return Farm.produce_of(id) > 0)
 	if held_ids.is_empty():
@@ -257,7 +336,7 @@ func open_panel(title: String, width: float) -> MenuPanel:
 		panel.queue_free()
 	else:
 		Sound.play("open")
-	panel = MenuPanel.new(title, width)
+	panel = MenuPanel.new(title, width, true)
 	panel.rows.add_theme_constant_override("separation", 2)
 	panel.closed.connect(close_panel)
 	add_child(panel)
@@ -292,52 +371,73 @@ func _row_button(row: HBoxContainer, text: String, action: Callable) -> Button:
 	return button
 
 
-func _build_level_panel() -> void:
-	var holder := PanelContainer.new()
-	holder.position = Vector2(6, 43)
-	add_child(holder)
+# Coins, gems, level and XP across the top; the pause menu's button sits at its right end
+func _build_top_bar() -> void:
+	top_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE, Control.PRESET_MODE_MINSIZE, EDGE)
+	add_child(top_bar)
 	var row := HBoxContainer.new()
-	holder.add_child(row)
+	row.add_theme_constant_override("separation", 10)
+	top_bar.add_child(row)
+	row.add_child(_counter)
 	level_label.add_theme_font_size_override("font_size", SMALL_TEXT + 1)
 	row.add_child(level_label)
 	xp_bar.show_percentage = false
-	xp_bar.custom_minimum_size = Vector2(60, 10)
+	xp_bar.custom_minimum_size = Vector2(90, 10)
 	xp_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_style_bar(xp_bar)
+	row.add_child(xp_bar)
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gap.custom_minimum_size.x = MENU_ROOM
+	row.add_child(gap)
+
+
+func _style_bar(bar: ProgressBar) -> void:
 	for part: Array in [["background", "track"], ["fill", "fill"]]:
 		var box := StyleBoxTexture.new()
 		box.texture = load(BAR_ART % part[1])
 		box.set_texture_margin_all(5)
-		xp_bar.add_theme_stylebox_override(part[0], box)
-	row.add_child(xp_bar)
-	goals_button.text = "Goals"
-	goals_button.focus_mode = Control.FOCUS_NONE
-	goals_button.add_theme_font_size_override("font_size", SMALL_TEXT + 1)
-	goals_button.pressed.connect(open_goals)
-	row.add_child(goals_button)
-	awards_button.text = "Awards"
-	awards_button.focus_mode = Control.FOCUS_NONE
-	awards_button.add_theme_font_size_override("font_size", SMALL_TEXT + 1)
-	row.add_child(awards_button)
+		bar.add_theme_stylebox_override(part[0], box)
 
 
-func _build_toolbar() -> void:
+# Farming tools down the left edge
+func _build_tool_rail() -> void:
+	tool_rail.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT, Control.PRESET_MODE_MINSIZE, EDGE)
+	tool_rail.grow_vertical = Control.GROW_DIRECTION_BOTH
+	add_child(tool_rail)
+	var column := _column(tool_rail)
 	for i in TOOL_NAMES.size():
-		var button := _tool_button(TOOL_NAMES[i], TOOL_ICONS[i], func() -> void: select_tool(i as Tool))
+		var button := _menu_button(column, TOOL_NAMES[i], TOOL_ICONS[i], func() -> void: select_tool(i as Tool))
 		button.tooltip_text = "%s (%d)" % [TOOL_NAMES[i], i + 1]
 		tool_buttons.append(button)
-	bag_button = _tool_button("Bag", "bag", open_bag)
-	shop_button = _tool_button("Shop", "shop", open_shop)
-	build_button = _tool_button("Build", "build", Callable())
-	orders_button = _tool_button("Orders", "orders", Callable())
+
+
+# Shops and menus down the right edge, ending with the layout editor's button
+func _build_menu_column() -> void:
+	menu_column.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE, EDGE)
+	menu_column.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	menu_column.grow_vertical = Control.GROW_DIRECTION_BOTH
+	add_child(menu_column)
+	var column := _column(menu_column)
+	shop_button = _menu_button(column, "Shop", "shop", open_shop)
+	build_button = _menu_button(column, "Build", "build", Callable())
+	bag_button = _menu_button(column, "Bag", "bag", open_bag)
+	orders_button = _menu_button(column, "Orders", "orders", Callable())
+	goals_button = _menu_button(column, "Goals", "goals", open_goals)
+	awards_button = _menu_button(column, "Awards", "awards", Callable())
+	_editor.edit_button.reparent(column)
 	for button: Button in [_editor.rotate_button, _editor.cancel_button, _editor.edit_button]:
 		_stack(button)
-	# The layout editor's own buttons follow the tools
-	var order := tool_buttons + [bag_button, shop_button, build_button, orders_button]
-	for i in order.size():
-		_editor.bar.move_child(order[i], i)
 
 
-func _tool_button(text: String, icon: String, action: Callable) -> Button:
+func _column(holder: PanelContainer) -> VBoxContainer:
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 3)
+	holder.add_child(column)
+	return column
+
+
+func _menu_button(column: VBoxContainer, text: String, icon: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.icon = load(ICON % icon)
@@ -345,23 +445,28 @@ func _tool_button(text: String, icon: String, action: Callable) -> Button:
 	button.focus_mode = Control.FOCUS_NONE
 	if action.is_valid():
 		button.pressed.connect(action)
-	_editor.bar.add_child(button)
+	column.add_child(button)
 	return button
 
 
-# Icon over a small caption
+# A small icon beside its caption
 func _stack(button: Button) -> void:
-	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-	button.add_theme_font_size_override("font_size", SMALL_TEXT)
-	button.custom_minimum_size.x = 42
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.add_theme_font_size_override("font_size", SMALL_TEXT + 1)
+	button.add_theme_constant_override("h_separation", 4)
+	button.custom_minimum_size = SIDE_BUTTON
+	compact(button)
 
 
 func _build_seed_bar() -> void:
-	seed_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 56)
-	seed_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	seed_bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	add_child(seed_bar)
+	seed_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, EDGE)
+	seed_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	seed_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	seed_box.hide()
+	add_child(seed_box)
+	seed_bar.add_theme_constant_override("separation", 3)
+	seed_box.add_child(seed_bar)
 	for id: String in Crops.ALL:
 		var button := Button.new()
 		button.icon = load(CROP_ICON % id)
@@ -369,6 +474,8 @@ func _build_seed_bar() -> void:
 		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		button.add_theme_font_size_override("font_size", SMALL_TEXT)
 		button.focus_mode = Control.FOCUS_NONE
+		button.add_theme_constant_override("h_separation", 1)
+		compact(button)
 		button.pressed.connect(func() -> void: select_seed(id))
 		seed_bar.add_child(button)
 		seed_buttons[id] = button
@@ -379,12 +486,13 @@ func _follow_editor() -> void:
 	var editing := _editor.active
 	if editing:
 		tool = Tool.HAND
-	if editing:
 		close_panel()
-	for button in tool_buttons + [bag_button, shop_button, build_button, orders_button]:
+	tool_rail.visible = not editing
+	for button in [bag_button, shop_button, build_button, orders_button, goals_button, awards_button]:
 		button.visible = not editing
 	if editing:
 		seed_bar.hide()
+		seed_box.hide()
 		status.text = ""
 	else:
 		refresh()

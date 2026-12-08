@@ -14,8 +14,12 @@ func _ready() -> void:
 	layer = 10
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	menu_button.text = "Menu"
+	menu_button.icon = load("res://assets/ui/icon_menu.png")
+	menu_button.add_theme_font_size_override("font_size", 10)
 	menu_button.focus_mode = Control.FOCUS_NONE
-	menu_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 6)
+	FarmUi.compact(menu_button)
+	# Sits at the right end of the game's top bar
+	menu_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 7)
 	menu_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	menu_button.pressed.connect(open)
 	add_child(menu_button)

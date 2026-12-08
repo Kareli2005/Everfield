@@ -87,7 +87,7 @@ func _ready() -> void:
 	sky.watered.connect(func(tiles: Array) -> void:
 		for tile: Vector2i in tiles:
 			farm_view.refresh(tile))
-	farm_ui = FarmUi.new(hud, editor, shop.refresh_coins)
+	farm_ui = FarmUi.new(hud, editor, shop.refresh_coins, shop.counter)
 	farm_ui.fx = fx
 	farm_ui.coin_target = shop.coins_label
 	farm_ui.gem_target = shop.gems_label
@@ -331,15 +331,13 @@ func click(point: Vector2) -> void:
 		town_ui.open_fishing()
 
 
-# Opens the building or villager under the point, if there is one
+# Opens the building under the point, if there is one
 func open_at(point: Vector2) -> bool:
 	var object := editor.hit(point)
 	if not object:
 		return false
 	var parts := object.id.split(":")
-	if parts[0] == "npc":
-		town_ui.open_villager(parts[1])
-	elif parts[0] == "board":
+	if parts[0] == "board":
 		town_ui.open_orders()
 	else:
 		town_ui.open_building(parts[1])
@@ -356,8 +354,6 @@ func _pet_dog() -> void:
 
 func work(tile: Vector2i, dragging: bool) -> void:
 	_worked_tile = tile
-	if play_area().has_point(tile):
-		town_view.walk_to(tile)
 	match farm_ui.tool:
 		FarmUi.Tool.HAND:
 			_harvest(tile)
@@ -366,7 +362,6 @@ func work(tile: Vector2i, dragging: bool) -> void:
 			if not editor.is_occupied(tile) and Farm.till(tile):
 				farm_view.refresh(tile)
 				Sound.play("till")
-				town_view.act("hoe")
 			elif not dragging and Farm.restore_grass(tile):
 				farm_view.refresh(tile)
 				Sound.play("till")
@@ -377,13 +372,11 @@ func work(tile: Vector2i, dragging: bool) -> void:
 				farm_view.refresh(tile)
 				fx.float_text(tile_to_world(tile), "Watered", load(FarmUi.ICON % "water"))
 				Sound.play("water")
-				town_view.act("water")
 		FarmUi.Tool.FERTILIZE:
 			if Farm.fertilize(tile):
 				farm_view.refresh(tile)
 				fx.float_text(tile_to_world(tile), "+1 crop", load(FarmUi.ICON % "fertilizer"))
 				Sound.play("plant")
-				town_view.act("sow")
 				farm_ui.refresh()
 			elif not dragging and Farm.fertilizer() == 0:
 				Sound.play("error")
@@ -401,7 +394,6 @@ func _harvest(tile: Vector2i) -> void:
 			hud.toast("No room in the bag. Sell something or build a silo")
 		return
 	Sound.play("harvest")
-	town_view.act("harvest")
 	farm_view.refresh(tile)
 	var spot := tile_to_world(tile)
 	var amount := Farm.produce_of(id) - held
@@ -419,7 +411,6 @@ func _sow(tile: Vector2i, dragging: bool) -> void:
 	var id := farm_ui.seed_id
 	if Farm.plant(tile, id):
 		Sound.play("plant")
-		town_view.act("sow")
 		farm_view.refresh(tile)
 		fx.float_text(tile_to_world(tile), "+%d XP" % Farm.PLANT_XP, load(Fx.XP_ICON))
 		farm_ui.gain_xp(Farm.PLANT_XP)

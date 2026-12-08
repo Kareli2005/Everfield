@@ -29,8 +29,8 @@ All files below are loaded by the game.
 | `pig_1.png` | 33x31 | PNG | Pig, frame 1 | Roams beside its building | Yes |
 | `sheep_0.png` | 35x32 | PNG | Sheep, frame 0 | Roams beside its building | Yes |
 | `sheep_1.png` | 35x32 | PNG | Sheep, frame 1 | Roams beside its building | Yes |
-| `dog_0.png` | 27x25 | PNG | Farm dog, frame 0 | Follows the farmer | Yes |
-| `dog_1.png` | 27x25 | PNG | Farm dog, frame 1 | Follows the farmer | Yes |
+| `dog_0.png` | 27x25 | PNG | Farm dog, frame 0 | Roams the yard | Yes |
+| `dog_1.png` | 27x25 | PNG | Farm dog, frame 1 | Roams the yard | Yes |
 
 ### `assets/sprites/buildings/`
 
@@ -48,27 +48,6 @@ All files below are loaded by the game.
 | `sty.png` | 192x160 | PNG | Pig sty | Placeable building | Yes |
 | `pond.png` | 192x160 | PNG | Pond with lilies and reeds | Placeable decoration | Yes |
 | `kitchen.png` | 192x160 | PNG | Kitchen | Placeable building | Yes |
-
-### `assets/sprites/characters/`
-
-| File | Size | Format | Description | Usage | Integrated |
-|---|---|---|---|---|---|
-| `bren_0.png` | 32x45 | PNG | Old Bren, frame 0 | Villager with goals | Yes |
-| `bren_1.png` | 32x45 | PNG | Old Bren, frame 1 | Villager with goals | Yes |
-| `farmer_0.png` | 32x45 | PNG | Farmer, frame 0 | Walks the farm | Yes |
-| `farmer_1.png` | 32x45 | PNG | Farmer, frame 1 | Walks the farm | Yes |
-| `mara_0.png` | 32x45 | PNG | Mara, market trader, frame 0 | Villager with goals | Yes |
-| `mara_1.png` | 32x45 | PNG | Mara, market trader, frame 1 | Villager with goals | Yes |
-| `pip_0.png` | 32x45 | PNG | Pip, frame 0 | Villager with goals | Yes |
-| `pip_1.png` | 32x45 | PNG | Pip, frame 1 | Villager with goals | Yes |
-| `farmer_harvest_0.png` | 38x45 | PNG | Farmer, harvest frame 0 | Tool animation | Yes |
-| `farmer_harvest_1.png` | 38x45 | PNG | Farmer, harvest frame 1 | Tool animation | Yes |
-| `farmer_hoe_0.png` | 38x45 | PNG | Farmer, hoe frame 0 | Tool animation | Yes |
-| `farmer_hoe_1.png` | 38x45 | PNG | Farmer, hoe frame 1 | Tool animation | Yes |
-| `farmer_sow_0.png` | 38x45 | PNG | Farmer, sow frame 0 | Tool animation | Yes |
-| `farmer_sow_1.png` | 38x45 | PNG | Farmer, sow frame 1 | Tool animation | Yes |
-| `farmer_water_0.png` | 38x45 | PNG | Farmer, water frame 0 | Tool animation | Yes |
-| `farmer_water_1.png` | 38x45 | PNG | Farmer, water frame 1 | Tool animation | Yes |
 
 ### `assets/sprites/crops/`
 
@@ -141,7 +120,8 @@ All files below are loaded by the game.
 | File | Size | Format | Description | Usage | Integrated |
 |---|---|---|---|---|---|
 | `backdrop.png` | 96x96 | PNG | Backdrop | Interface skin or backdrop | Yes |
-| `button.png` | 32x32 | PNG | Button | Interface skin or backdrop | Yes |
+| `button.png` | 32x32 | PNG | Green button | Interface skin or backdrop | Yes |
+| `button_selected.png` | 32x32 | PNG | Gold button for the selected tool or something to claim | Side columns and seed bar | Yes |
 | `button_disabled.png` | 32x32 | PNG | Button disabled | Interface skin or backdrop | Yes |
 | `button_hover.png` | 32x32 | PNG | Button hover | Interface skin or backdrop | Yes |
 | `button_pressed.png` | 32x32 | PNG | Button pressed | Interface skin or backdrop | Yes |
@@ -154,18 +134,18 @@ All files below are loaded by the game.
 | `focus.png` | 32x32 | PNG | Focus | Interface skin or backdrop | Yes |
 | `grabber.png` | 12x18 | PNG | Grabber | Interface skin or backdrop | Yes |
 | `grabber_hover.png` | 12x18 | PNG | Grabber hover | Interface skin or backdrop | Yes |
-| `icon_bag.png` | 14x14 | PNG | Bag icon | Toolbar, HUD or layout editor | Yes |
-| `icon_build.png` | 14x14 | PNG | Build icon | Toolbar, HUD or layout editor | Yes |
-| `icon_cancel.png` | 14x14 | PNG | Cancel icon | Toolbar, HUD or layout editor | Yes |
-| `icon_coin.png` | 14x14 | PNG | Coin icon | Toolbar, HUD or layout editor | Yes |
-| `icon_done.png` | 14x14 | PNG | Done icon | Toolbar, HUD or layout editor | Yes |
-| `icon_edit.png` | 14x14 | PNG | Edit icon | Toolbar, HUD or layout editor | Yes |
-| `icon_hand.png` | 14x14 | PNG | Hand icon | Toolbar, HUD or layout editor | Yes |
-| `icon_hoe.png` | 14x14 | PNG | Hoe icon | Toolbar, HUD or layout editor | Yes |
-| `icon_rotate.png` | 14x14 | PNG | Rotate icon | Toolbar, HUD or layout editor | Yes |
-| `icon_seed.png` | 14x14 | PNG | Seed icon | Toolbar, HUD or layout editor | Yes |
-| `icon_shop.png` | 14x14 | PNG | Shop icon | Toolbar, HUD or layout editor | Yes |
-| `icon_water.png` | 14x14 | PNG | Water icon | Toolbar, HUD or layout editor | Yes |
+| `icon_bag.png` | 14x14 | PNG | Bag icon | Side columns, top bar or layout editor | Yes |
+| `icon_build.png` | 14x14 | PNG | Build icon | Side columns, top bar or layout editor | Yes |
+| `icon_cancel.png` | 14x14 | PNG | Cancel icon | Side columns, top bar or layout editor | Yes |
+| `icon_coin.png` | 14x14 | PNG | Coin icon | Side columns, top bar or layout editor | Yes |
+| `icon_done.png` | 14x14 | PNG | Done icon | Side columns, top bar or layout editor | Yes |
+| `icon_edit.png` | 14x14 | PNG | Edit icon | Side columns, top bar or layout editor | Yes |
+| `icon_hand.png` | 14x14 | PNG | Hand icon | Side columns, top bar or layout editor | Yes |
+| `icon_hoe.png` | 14x14 | PNG | Hoe icon | Side columns, top bar or layout editor | Yes |
+| `icon_rotate.png` | 14x14 | PNG | Rotate icon | Side columns, top bar or layout editor | Yes |
+| `icon_seed.png` | 14x14 | PNG | Seed icon | Side columns, top bar or layout editor | Yes |
+| `icon_shop.png` | 14x14 | PNG | Shop icon | Side columns, top bar or layout editor | Yes |
+| `icon_water.png` | 14x14 | PNG | Water icon | Side columns, top bar or layout editor | Yes |
 | `item_bread.png` | 24x24 | PNG | Bread icon | Shop, bag and ready markers | Yes |
 | `item_cheese.png` | 24x24 | PNG | Cheese icon | Shop, bag and ready markers | Yes |
 | `item_cloth.png` | 24x24 | PNG | Cloth icon | Shop, bag and ready markers | Yes |
@@ -174,7 +154,7 @@ All files below are loaded by the game.
 | `item_milk.png` | 24x24 | PNG | Milk icon | Shop, bag and ready markers | Yes |
 | `item_truffle.png` | 24x24 | PNG | Truffle icon | Shop, bag and ready markers | Yes |
 | `item_wool.png` | 24x24 | PNG | Wool icon | Shop, bag and ready markers | Yes |
-| `panel.png` | 32x32 | PNG | Panel | Interface skin or backdrop | Yes |
+| `panel.png` | 32x32 | PNG | Cream panel | Interface skin or backdrop | Yes |
 | `slider_fill.png` | 16x12 | PNG | Slider fill | Interface skin or backdrop | Yes |
 | `slider_track.png` | 16x12 | PNG | Slider track | Interface skin or backdrop | Yes |
 | `toggle_off.png` | 30x16 | PNG | Toggle off | Interface skin or backdrop | Yes |
@@ -206,6 +186,9 @@ All files below are loaded by the game.
 | `icon_orders.png` | 14x14 | PNG | Orders icon | Toolbar, HUD and effects | Yes |
 | `icon_fertilizer.png` | 14x14 | PNG | Fertilizer icon | Toolbar, HUD and effects | Yes |
 | `icon_heart.png` | 14x14 | PNG | Heart icon | Toolbar, HUD and effects | Yes |
+| `icon_goals.png` | 14x14 | PNG | Goals checklist icon | Menu column | Yes |
+| `icon_awards.png` | 14x14 | PNG | Awards medal icon | Menu column | Yes |
+| `icon_menu.png` | 14x14 | PNG | Menu icon | Pause menu button | Yes |
 
 ## Pixel art library (`tmp-sprites/`)
 

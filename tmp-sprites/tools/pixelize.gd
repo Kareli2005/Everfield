@@ -20,6 +20,14 @@ const TILE_FRAMES := 6
 
 
 func _initialize() -> void:
+	# Names after -- redo only those interface images
+	var only := OS.get_cmdline_user_args()
+	if not only.is_empty():
+		DirAccess.make_dir_recursive_absolute(OUT.path_join("ui"))
+		for icon_name in only:
+			_icon(icon_name)
+		quit()
+		return
 	for category in ["buildings", "props", "crops", "animals", "characters"]:
 		DirAccess.make_dir_recursive_absolute(OUT.path_join(category))
 		for file in DirAccess.get_files_at("res://assets/sprites/" + category):
@@ -27,8 +35,8 @@ func _initialize() -> void:
 				_sprite(category, file.get_basename())
 	_terrain()
 	DirAccess.make_dir_recursive_absolute(OUT.path_join("ui"))
-	for file in DirAccess.get_files_at("res://assets/ui"):
-		if file.get_extension() == "svg":
+	for file in DirAccess.get_files_at("res://tmp-sprites/ui/hd"):
+		if file.get_extension() == "svg" and file != "backdrop.svg":
 			_icon(file.get_basename())
 	quit()
 
@@ -46,7 +54,7 @@ func _sprite(category: String, sprite_name: String) -> void:
 
 
 func _icon(icon_name: String) -> void:
-	var image := _render("res://assets/ui/%s.svg" % icon_name, 1.0)
+	var image := _render("res://tmp-sprites/ui/hd/%s.svg" % icon_name, 1.0)
 	# Panels and buttons are stretched by their edges, so they keep their own look without an outline
 	var chrome := not (icon_name.begins_with("icon_") or icon_name.begins_with("item_") or icon_name.begins_with("crop_"))
 	_pixelate([image], COLORS, not chrome, false)

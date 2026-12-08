@@ -53,41 +53,45 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="Buttons" type="VBoxContainer" parent="Margin/Column"]
+[node name="Card" type="PanelContainer" parent="Margin/Column"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Buttons" type="VBoxContainer" parent="Margin/Column/Card"]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="ContinueButton" type="Button" parent="Margin/Column/Buttons"]
+[node name="ContinueButton" type="Button" parent="Margin/Column/Card/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Continue"
 
-[node name="NewGameButton" type="Button" parent="Margin/Column/Buttons"]
+[node name="NewGameButton" type="Button" parent="Margin/Column/Card/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "New Game"
 
-[node name="SettingsButton" type="Button" parent="Margin/Column/Buttons"]
+[node name="SettingsButton" type="Button" parent="Margin/Column/Card/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Settings"
 
-[node name="HelpButton" type="Button" parent="Margin/Column/Buttons"]
+[node name="HelpButton" type="Button" parent="Margin/Column/Card/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "How to play"
 
-[node name="CreditsButton" type="Button" parent="Margin/Column/Buttons"]
+[node name="CreditsButton" type="Button" parent="Margin/Column/Card/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Credits"
 
-[node name="QuitButton" type="Button" parent="Margin/Column/Buttons"]
+[node name="QuitButton" type="Button" parent="Margin/Column/Card/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2

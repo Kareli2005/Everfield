@@ -1,12 +1,6 @@
 class_name TownUi
 extends Node
 
-const PEOPLE := {
-	"bren": {"name": "Old Bren", "about": "Farmed here fifty years", "chat": "Mind your soil and it will mind you."},
-	"mara": {"name": "Mara", "about": "Runs the market stall", "chat": "Processed goods fetch the best prices."},
-	"pip": {"name": "Pip", "about": "Knows every animal by name", "chat": "Rain waters your crops. I like rain."},
-}
-
 var remove_dialog := ConfirmationDialog.new()
 
 var _farm_ui: FarmUi
@@ -78,10 +72,20 @@ func place_new(type: String) -> void:
 
 func open_building(uid: String) -> void:
 	var item := Ranch.info(uid)
-	# A tree full of fruit is picked with one click
-	if item["kind"] == "orchard" and Ranch.orchard_ready(uid) and _farm_ui.panel == null:
-		_pick(uid)
-		return
+	# Goods waiting in a building are taken with one click; the next click opens it
+	if _farm_ui.panel == null and Ranch.ready_count(uid) > 0:
+		match item["kind"]:
+			"orchard":
+				_pick(uid)
+				return
+			"home":
+				if Ranch.room_for(Defs.ANIMALS[item["animal"]]["product"]) > 0:
+					_collect(uid)
+					return
+			"maker":
+				if Ranch.room_for(Ranch.ready_item(uid)) > 0:
+					_collect_job(uid)
+					return
 	var panel := _farm_ui.open_panel(item["name"], 320.0 if item["kind"] == "maker" else 280.0)
 	_building = uid
 	_building_panel = panel
@@ -112,24 +116,6 @@ func ask_remove(uid: String) -> void:
 	remove_dialog.popup_centered()
 
 
-func open_villager(who: String) -> void:
-	var person: Dictionary = PEOPLE[who]
-	var panel := _farm_ui.open_panel(person["name"], 320.0)
-	_note(panel, person["about"])
-	var quest := Quests.current()
-	if quest.is_empty() or quest["who"] != who:
-		_note(panel, "\"%s\"" % person["chat"])
-		if not quest.is_empty():
-			_note(panel, "%s has a job for you." % PEOPLE[quest["who"]]["name"])
-	else:
-		_note(panel, "\"%s\"" % quest["say"])
-		_note(panel, "%s  %d / %d\nReward: %d coins, %d XP" % [quest["title"], Quests.progress(), quest["count"], quest["coins"], quest["xp"]])
-		panel.add_button("Claim reward", func() -> void:
-			_farm_ui.claim_goal()
-			open_villager(who)).disabled = not Quests.is_complete()
-	panel.add_button("Close", _farm_ui.close_panel)
-
-
 func open_orders() -> void:
 	var panel := _farm_ui.open_panel("Orders", 380.0)
 	_orders_panel = panel
@@ -154,10 +140,10 @@ func open_orders() -> void:
 		wants.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		wants.add_theme_constant_override("separation", 0)
 		row.add_child(wants)
-		var who := Label.new()
-		who.text = "%s wants:" % PEOPLE[order["who"]]["name"]
-		who.add_theme_font_size_override("font_size", FarmUi.SMALL_TEXT)
-		wants.add_child(who)
+		var heading := Label.new()
+		heading.text = "Order %d" % (index + 1)
+		heading.add_theme_font_size_override("font_size", FarmUi.SMALL_TEXT)
+		wants.add_child(heading)
 		var goods := HBoxContainer.new()
 		wants.add_child(goods)
 		for id: String in order["items"]:
@@ -172,12 +158,12 @@ func open_orders() -> void:
 			var need := int(order["items"][id])
 			count.text = "%d/%d" % [mini(Farm.produce_of(id), need), need]
 			count.add_theme_font_size_override("font_size", FarmUi.SMALL_TEXT)
-			count.modulate = Color(0.7, 1, 0.6) if Farm.produce_of(id) >= need else Color(1, 0.75, 0.7)
+			count.add_theme_color_override("font_color", FarmUi.GOOD_TEXT if Farm.produce_of(id) >= need else FarmUi.BAD_TEXT)
 			goods.add_child(count)
 		var reward := Label.new()
 		reward.text = "%d coins, %d XP%s" % [order["coins"], order["xp"], ", 1 gem" if int(order["gems"]) > 0 else ""]
 		reward.add_theme_font_size_override("font_size", FarmUi.SMALL_TEXT)
-		reward.modulate = Color(1, 0.92, 0.6)
+		reward.add_theme_color_override("font_color", FarmUi.REWARD_TEXT)
 		wants.add_child(reward)
 		var deliver := _button(row, "Deliver", func() -> void: _deliver(index))
 		deliver.disabled = not Orders.can_deliver(index)
@@ -199,7 +185,7 @@ func _deliver(index: int) -> void:
 	fx.fly(from, load(Fx.XP_ICON), 2, _farm_ui.xp_bar)
 	if int(order["gems"]) > 0:
 		fx.fly(from, load(Fx.GEM_ICON), 1, _farm_ui.gem_target)
-	_hud.toast("%s thanks you! +%d coins" % [PEOPLE[order["who"]]["name"], order["coins"]])
+	_hud.toast("Order delivered! +%d coins" % order["coins"])
 	_farm_ui.gain_xp(order["xp"])
 	_view.refresh()
 	open_orders()
@@ -387,7 +373,7 @@ func _collect_job(uid: String) -> void:
 		xp += Defs.recipe(Ranch.state(uid)["type"], output)["xp"]
 	_fly_from(uid, made[0], made.size())
 	_farm_ui.gain_xp(xp)
-	_changed(uid)
+	_collected(uid)
 
 
 # Goods fly from the building into the bag, with a star for the XP
@@ -418,7 +404,7 @@ func _collect(uid: String) -> void:
 	Sound.play("harvest")
 	_fly_from(uid, Defs.ANIMALS[Ranch.info(uid)["animal"]]["product"], taken)
 	_farm_ui.gain_xp(taken * Defs.ANIMALS[Ranch.info(uid)["animal"]]["xp"])
-	_changed(uid)
+	_collected(uid)
 
 
 func _upgrade(uid: String) -> void:
@@ -454,6 +440,15 @@ func _changed(uid: String) -> void:
 	_view.refresh()
 	_farm_ui.refresh()
 	open_building(uid)
+
+
+# Collecting from the world leaves the panel closed; from an open panel it redraws it
+func _collected(uid: String) -> void:
+	if _farm_ui.panel and _farm_ui.panel == _building_panel and _building == uid:
+		_changed(uid)
+	else:
+		_view.refresh()
+		_farm_ui.refresh()
 
 
 func _refuse(message: String) -> void:

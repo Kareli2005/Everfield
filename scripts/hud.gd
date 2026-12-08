@@ -17,7 +17,7 @@ func _init(camera: Camera2D, home: Callable) -> void:
 
 
 func _ready() -> void:
-	toast_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 40)
+	toast_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 62)
 	toast_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast_panel.add_child(toast_label)

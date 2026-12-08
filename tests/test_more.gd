@@ -239,7 +239,7 @@ func test_the_board_opens_orders_and_trees_are_picked_by_click() -> void:
 	var uid: String = Ranch.all().keys()[0]
 	Farm.time_offset = 3600.0
 	world.town_view.refresh()
-	check(world.town_view.has_bubble(uid), "fruit shown")
+	check_equal(world.town_view.goods_shown(uid), 3, "fruit shown")
 	world.town_ui.open_building(uid)
 	check_equal(Farm.produce_of("apple"), 3, "picked with one click")
 	check(world.farm_ui.panel == null, "no panel needed")
@@ -281,12 +281,13 @@ func test_flower_beds_near_a_hive_bring_more_honey() -> void:
 	Farm.time_offset = 0.0
 
 
-func test_the_dog_follows_and_likes_a_pat() -> void:
+func test_the_dog_roams_the_yard_and_likes_a_pat() -> void:
 	var world := open_scene(GAME_SCENE)
 	var dog: AnimatedSprite2D = world.town_view.dog
-	world.town_view.walk_to(Vector2i(3, 3))
-	await tree.create_timer(1.5).timeout
-	check(dog.position.distance_to(world.town_view.farmer.position) < 40.0, "kept up")
+	await tree.create_timer(1.0).timeout
+	var yard := TownView.DOG_YARD.grow(2.0)
+	yard.position += world.editor.home_position()
+	check(yard.has_point(dog.position), "stays in the yard")
 	check(world.town_view.dog_hit(dog.position + Vector2(0, -8)), "clickable")
 	check_equal(world.town_view.pet_dog(), TownView.PET_DOG_XP, "xp")
 	check_equal(world.town_view.pet_dog(), 0, "not again so soon")

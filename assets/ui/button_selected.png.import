@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bels3us0hb8vu"
-path="res://.godot/imported/farmer_sow_0.png-3470ab51c7a71896b630a85761035117.ctex"
+uid="uid://ch5iv4aukq0gx"
+path="res://.godot/imported/button_selected.png-33718149400a6ed16d643c129e2ab37e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/farmer_sow_0.png"
-dest_files=["res://.godot/imported/farmer_sow_0.png-3470ab51c7a71896b630a85761035117.ctex"]
+source_file="res://assets/ui/button_selected.png"
+dest_files=["res://.godot/imported/button_selected.png-33718149400a6ed16d643c129e2ab37e.ctex"]
 
 [params]
 

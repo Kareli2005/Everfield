@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkj8pfptnpy1q"
-path="res://.godot/imported/farmer_water_1.png-1a725ce3a37373d24c3d80a8870bec38.ctex"
+uid="uid://dmini6hrw4j6p"
+path="res://.godot/imported/icon_menu.png-8a610af4f7df0125879184fb8159a42b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/farmer_water_1.png"
-dest_files=["res://.godot/imported/farmer_water_1.png-1a725ce3a37373d24c3d80a8870bec38.ctex"]
+source_file="res://assets/ui/icon_menu.png"
+dest_files=["res://.godot/imported/icon_menu.png-8a610af4f7df0125879184fb8159a42b.ctex"]
 
 [params]
 

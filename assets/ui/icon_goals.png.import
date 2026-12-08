@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3ifyj5dmx7jh"
-path="res://.godot/imported/pip_0.png-36c88bf5b62d97356f2eb9a150aa4ea2.ctex"
+uid="uid://ypuuw4h7aj4x"
+path="res://.godot/imported/icon_goals.png-4ec18c3811ff36526b501b9b3ec86bed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/pip_0.png"
-dest_files=["res://.godot/imported/pip_0.png-36c88bf5b62d97356f2eb9a150aa4ea2.ctex"]
+source_file="res://assets/ui/icon_goals.png"
+dest_files=["res://.godot/imported/icon_goals.png-4ec18c3811ff36526b501b9b3ec86bed.ctex"]
 
 [params]
 

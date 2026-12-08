@@ -32,6 +32,25 @@ func test_animals_are_fed_then_produce() -> void:
 	Farm.time_offset = 0.0
 
 
+func test_goods_turn_up_one_after_another() -> void:
+	_rich()
+	var world := open_scene(GAME_SCENE)
+	world.town_ui.place_new("coop")
+	world.editor.place(SPOT)
+	var uid: String = Ranch.all().keys()[0]
+	Ranch.upgrade(uid)
+	for i in 3:
+		Ranch.buy_animal(uid)
+	save_manager.add_item("wheat", 3)
+	check_equal(Ranch.feed(uid), 3, "all fed")
+	var seconds: float = Defs.ANIMALS["chicken"]["seconds"]
+	for count in [1, 2, 3]:
+		Farm.time_offset = seconds * (1.0 + Ranch.FEED_STAGGER * (count - 1)) + 1.0
+		world.town_view.refresh()
+		check_equal(world.town_view.goods_shown(uid), count, "%d shown" % count)
+	Farm.time_offset = 0.0
+
+
 func test_a_maker_turns_goods_into_others() -> void:
 	_rich()
 	var uid := Ranch.build("mill")
@@ -150,7 +169,11 @@ func test_a_building_is_used_and_removed_from_its_panel() -> void:
 	Farm.time_offset = 3600.0
 	world.town_view.refresh()
 	check_equal(world.town_view.herd_size(uid), 1, "chicken shown")
-	check(world.town_view.has_bubble(uid), "egg shown as ready")
+	check_equal(world.town_view.goods_shown(uid), 1, "egg shown as ready")
+	world.town_ui.open_building(uid)
+	check_equal(Farm.produce_of("egg"), 1, "collected with one click")
+	check(world.farm_ui.panel == null, "no panel yet")
+	check_equal(world.town_view.goods_shown(uid), 0, "egg taken")
 	world.town_ui.open_building(uid)
 	check(world.farm_ui.panel != null, "panel open")
 	world.town_ui.ask_remove(uid)
@@ -163,8 +186,8 @@ func test_a_building_is_used_and_removed_from_its_panel() -> void:
 
 func test_every_panel_opens() -> void:
 	var world := open_scene(GAME_SCENE)
-	for who: String in TownUi.PEOPLE:
-		check(world.open_at(world.town_view.villagers[who].node.position + Vector2(0, -20)), who + " clickable")
+	world.farm_ui.goals_button.pressed.emit()
+	world.farm_ui.orders_button.pressed.emit()
 	world.farm_ui.build_button.pressed.emit()
 	world.farm_ui.awards_button.pressed.emit()
 	world.farm_ui.bag_button.pressed.emit()

@@ -7,7 +7,6 @@ const MARKUP := 1.5
 const XP_PER_COINS := 12
 const GEM_CHANCE := 0.12
 const MAX_COUNT := 8
-const BUYERS := ["bren", "mara", "pip"]
 
 static var rng := RandomNumberGenerator.new()
 
@@ -50,7 +49,6 @@ static func make() -> Dictionary:
 		worth += Defs.price(id) * count
 	return {
 		"items": wanted,
-		"who": BUYERS[rng.randi() % BUYERS.size()],
 		"coins": roundi(worth * MARKUP),
 		"xp": maxi(worth / XP_PER_COINS, 2),
 		"gems": 1 if rng.randf() < GEM_CHANCE else 0,

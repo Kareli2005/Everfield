@@ -328,5 +328,25 @@
   "w": 24,
   "h": 24,
   "frames": 1
+ },
+ "button_selected": {
+  "w": 32,
+  "h": 32,
+  "frames": 1
+ },
+ "icon_goals": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "icon_awards": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
+ },
+ "icon_menu": {
+  "w": 14,
+  "h": 14,
+  "frames": 1
  }
 }

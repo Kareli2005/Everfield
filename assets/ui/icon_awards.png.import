@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ce3hpb7jw541"
-path="res://.godot/imported/bren_0.png-031419aece30b5efe168d55b58e99de5.ctex"
+uid="uid://ilsrte8m0rt3"
+path="res://.godot/imported/icon_awards.png-d581223e70e09c40da8887806c52471d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/bren_0.png"
-dest_files=["res://.godot/imported/bren_0.png-031419aece30b5efe168d55b58e99de5.ctex"]
+source_file="res://assets/ui/icon_awards.png"
+dest_files=["res://.godot/imported/icon_awards.png-d581223e70e09c40da8887806c52471d.ctex"]
 
 [params]
 

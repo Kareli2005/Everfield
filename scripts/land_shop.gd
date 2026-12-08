@@ -9,22 +9,20 @@ signal bought(plot: Vector2i)
 var plot := Land.HOME
 var coins_label := Label.new()
 var gems_label := Label.new()
+# Coins and gems, shown in the top bar
+var counter := HBoxContainer.new()
 var dialog := ConfirmationDialog.new()
 
 
 func _ready() -> void:
-	var counter := PanelContainer.new()
-	counter.position = Vector2(6, 6)
-	add_child(counter)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	counter.add_child(row)
+	counter.add_theme_constant_override("separation", 4)
 	for part: Array in [[COIN_ICON, coins_label], [GEM_ICON, gems_label]]:
 		var icon := TextureRect.new()
 		icon.texture = load(part[0])
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-		row.add_child(icon)
-		row.add_child(part[1])
+		counter.add_child(icon)
+		part[1].custom_minimum_size.x = 44
+		counter.add_child(part[1])
 	gems_label.tooltip_text = "Gems finish waits at once"
 	gems_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	dialog.title = "Land"
