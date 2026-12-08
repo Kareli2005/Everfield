@@ -5,23 +5,35 @@ Godot 4.7, GDScript. Art direction: smooth vector art, no pixel art (see `ART_AS
 ## Done (covered by tests)
 
 - Isometric world, camera, buyable land, moving and mirroring objects
-- Farming: till, sow, water, grow while away, harvest, sell; six crops, four give double when watered
-- Buildings: buy, place, move, upgrade, remove; 9 buildings and 9 decorations
+- Farming: till, sow, water, fertilize, grow while away, harvest, sell; nine crops, six give double when watered
+- Fertilizer (Shop, level 2, tool 5) adds one crop; every 8th harvested tile is a bumper crop, every 25th turns up a gem
+- Harvest effects: crop icons fly into the Bag, a star into the XP bar, coins into the counter; floating labels; ripe crops glow; level-up banner with confetti
+- Buildings: buy, place, move, upgrade, remove; 10 buildings, 3 fruit trees, a beehive, a sprinkler and 9 decorations
+- Workshops have several recipes each and a job queue (one place per level, plus one); 17 made goods
+- Fruit trees (apple, cherry, orange) and the beehive grow goods by themselves; click one that is ready to pick it. Flower beds within 2 tiles of a hive add honey
+- Sprinkler waters every crop within 2 tiles
 - Animals: chickens, cows, sheep, pigs; buy, feed, pet, collect; happy animals give double
-- Processing: flour, cheese, bread, cloth
+- Orders board by the house: three requests from villagers that pay 1.5x the market, sometimes a gem; skip one for a new order in 90 seconds
+- Market: from level 3 one known item a day sells for 50% more
+- Fishing: click the sea, cast with bait, reel in when a fish bites; four fish, better ones at higher levels; fish stew in the kitchen
+- Gems: from levels, some awards, orders, lucky harvests and golden fish; spend them to finish a crop, job, animal or tree at once
 - Storage limit raised by silos, stack limit per item, sell one or all
-- Coins, XP, levels with coin rewards, 18 goals from three villagers, 9 awards, daily gift
-- Farmer walks and uses tools; day, night and rain
+- Coins, XP, levels with coin and gem rewards, 26 goals from three villagers, 14 awards, daily gift
+- Farmer walks and uses tools, and a dog follows along (click it for a pat); day, night and rain; butterflies by day, fireflies at night
 - Sound effects, day and night music, three volume sliders
-- Save version 2, with a backup of an older save
-- A scripted playthrough finishes every goal from a new game (about 71 minutes of crop and production waits)
+- Save version 3; version 2 saves keep their running jobs and get a backup
+- A scripted playthrough finishes every goal from a new game (about five to six hours of crop and production waits, as orders and fish are random)
 
 ## Where things live
 
 | Area | File |
 |---|---|
-| Buildings, animals, goods data | `scripts/defs.gd` |
-| Building, animal and production rules | `scripts/ranch.gd` |
+| Buildings, animals, goods, recipes | `scripts/defs.gd` |
+| Building, animal, queue, fruit tree and gem rules | `scripts/ranch.gd` |
+| Orders board | `scripts/orders.gd` |
+| Daily market price | `scripts/market.gd` |
+| Fishing | `scripts/fishing.gd` |
+| Flying icons, floating text, level-up banner | `scripts/fx.gd` |
 | Goals, awards and daily gift | `scripts/quests.gd`, `scripts/rewards.gd` |
 | Sprites for buildings, animals, people | `scripts/town_view.gd` |
 | Building shop, panels, villagers | `scripts/town_ui.gd` |
@@ -33,12 +45,12 @@ Godot 4.7, GDScript. Art direction: smooth vector art, no pixel art (see `ART_AS
 - Drag-and-drop in the bag: it is a list with sell buttons, so there is nothing to drag
 - Save slots: the game saves itself to one file
 - Seasons and bridges
-- Gems exist in the save and can be spent by code, but nothing awards or sells them
+- Buying gems: they are only earned in play
 - Special-event music
 
 ## Not verified
 
-- Nobody has played it by hand; whether prices and timers feel right is untested
+- Nobody has played it by hand; whether prices and timers feel right is untested. Orders and fishing may make early coins come quickly
 - Sounds and music have not been listened to
 - No web or mobile build: Godot export templates are not installed. Touch has not been tried on a device
 

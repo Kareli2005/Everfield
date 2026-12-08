@@ -19,6 +19,7 @@ const CONTROLS := [
 	["Fishing", "Click the sea; reel in when a fish bites"],
 	["Gems", "From levels, awards and luck; finish waits"],
 	["Villagers", "Click them for jobs and rewards"],
+	["Dog", "Click your dog for a pat now and then"],
 	["Menu", "Esc"],
 ]
 
@@ -26,12 +27,12 @@ var back_button: Button
 
 
 func _init() -> void:
-	super("How to play", 340.0)
+	super("How to play", 360.0)
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 3)
-	rows.add_child(grid)
+	add_list(250.0).add_child(grid)
 	for control in CONTROLS:
 		for text: String in control:
 			var label := Label.new()

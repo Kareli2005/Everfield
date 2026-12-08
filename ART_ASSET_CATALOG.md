@@ -29,6 +29,8 @@ All files below are loaded by the game.
 | `pig_1.png` | 288x264 | PNG | Pig, frame 1 | Roams beside its building | Yes |
 | `sheep_0.png` | 288x264 | PNG | Sheep, frame 0 | Roams beside its building | Yes |
 | `sheep_1.png` | 288x264 | PNG | Sheep, frame 1 | Roams beside its building | Yes |
+| `dog_0.png` | 288x264 | PNG | Farm dog, frame 0 | Follows the farmer | Yes |
+| `dog_1.png` | 288x264 | PNG | Farm dog, frame 1 | Follows the farmer | Yes |
 
 ### `assets/sprites/buildings/`
 
@@ -45,6 +47,7 @@ All files below are loaded by the game.
 | `silo.png` | 864x720 | PNG | Silo | Placeable building | Yes |
 | `sty.png` | 864x720 | PNG | Pig sty | Placeable building | Yes |
 | `pond.png` | 864x720 | PNG | Pond with lilies and reeds | Placeable decoration | Yes |
+| `kitchen.png` | 864x720 | PNG | Kitchen | Placeable building | Yes |
 
 ### `assets/sprites/characters/`
 
@@ -84,6 +87,12 @@ All files below are loaded by the game.
 | `tomato_ripe.png` | 288x252 | PNG | Tomato ripe | Crop stage | Yes |
 | `wheat_growing.png` | 288x252 | PNG | Wheat growing | Crop stage | Yes |
 | `wheat_ripe.png` | 288x252 | PNG | Wheat ripe | Crop stage | Yes |
+| `strawberry_growing.png` | 288x252 | PNG | Strawberry growing | Crop stage | Yes |
+| `strawberry_ripe.png` | 288x252 | PNG | Strawberry ripe | Crop stage | Yes |
+| `sunflower_growing.png` | 288x252 | PNG | Sunflower growing | Crop stage | Yes |
+| `sunflower_ripe.png` | 288x252 | PNG | Sunflower ripe | Crop stage | Yes |
+| `cabbage_growing.png` | 288x252 | PNG | Cabbage growing | Crop stage | Yes |
+| `cabbage_ripe.png` | 288x252 | PNG | Cabbage ripe | Crop stage | Yes |
 
 ### `assets/sprites/props/`
 
@@ -101,6 +110,16 @@ All files below are loaded by the game.
 | `well.png` | 288x396 | PNG | Well | Placeable decoration | Yes |
 | `path.png` | 288x396 | PNG | Stone path | Placeable decoration | Yes |
 | `gate.png` | 288x396 | PNG | Wooden gate | Placeable decoration | Yes |
+| `orchard_apple.png` | 288x396 | PNG | Apple tree | Fruit tree | Yes |
+| `orchard_apple_ripe.png` | 288x396 | PNG | Apple tree, with fruit | Fruit tree | Yes |
+| `orchard_cherry.png` | 288x396 | PNG | Cherry tree | Fruit tree | Yes |
+| `orchard_cherry_ripe.png` | 288x396 | PNG | Cherry tree, with fruit | Fruit tree | Yes |
+| `orchard_orange.png` | 288x396 | PNG | Orange tree | Fruit tree | Yes |
+| `orchard_orange_ripe.png` | 288x396 | PNG | Orange tree, with fruit | Fruit tree | Yes |
+| `beehive.png` | 288x396 | PNG | Beehive | Placeable hive | Yes |
+| `beehive_ripe.png` | 288x396 | PNG | Beehive with honey and bees | Hive ready to collect | Yes |
+| `board.png` | 288x396 | PNG | Orders notice board | Opens the orders | Yes |
+| `sprinkler.png` | 288x396 | PNG | Sprinkler | Waters crops nearby | Yes |
 
 ### `assets/tiles/`
 
@@ -160,6 +179,33 @@ All files below are loaded by the game.
 | `slider_track.svg` | 16x12 | SVG | Slider track | Interface skin or backdrop | Yes |
 | `toggle_off.svg` | 30x16 | SVG | Toggle off | Interface skin or backdrop | Yes |
 | `toggle_on.svg` | 30x16 | SVG | Toggle on | Interface skin or backdrop | Yes |
+| `crop_strawberry.svg` | 24x24 | SVG | Strawberry icon | Shop, bag and ready markers | Yes |
+| `crop_sunflower.svg` | 24x24 | SVG | Sunflower icon | Shop, bag and ready markers | Yes |
+| `crop_cabbage.svg` | 24x24 | SVG | Cabbage icon | Shop, bag and ready markers | Yes |
+| `item_cornmeal.svg` | 24x24 | SVG | Cornmeal icon | Shop, bag, orders and ready markers | Yes |
+| `item_butter.svg` | 24x24 | SVG | Butter icon | Shop, bag, orders and ready markers | Yes |
+| `item_pie.svg` | 24x24 | SVG | Pie icon | Shop, bag, orders and ready markers | Yes |
+| `item_cake.svg` | 24x24 | SVG | Cake icon | Shop, bag, orders and ready markers | Yes |
+| `item_sweater.svg` | 24x24 | SVG | Sweater icon | Shop, bag, orders and ready markers | Yes |
+| `item_oil.svg` | 24x24 | SVG | Oil icon | Shop, bag, orders and ready markers | Yes |
+| `item_juice.svg` | 24x24 | SVG | Juice icon | Shop, bag, orders and ready markers | Yes |
+| `item_apple.svg` | 24x24 | SVG | Apple icon | Shop, bag, orders and ready markers | Yes |
+| `item_orange.svg` | 24x24 | SVG | Orange icon | Shop, bag, orders and ready markers | Yes |
+| `item_cherry.svg` | 24x24 | SVG | Cherry icon | Shop, bag, orders and ready markers | Yes |
+| `item_jam.svg` | 24x24 | SVG | Jam icon | Shop, bag, orders and ready markers | Yes |
+| `item_soup.svg` | 24x24 | SVG | Soup icon | Shop, bag, orders and ready markers | Yes |
+| `item_honey.svg` | 24x24 | SVG | Honey icon | Shop, bag, orders and ready markers | Yes |
+| `item_sardine.svg` | 24x24 | SVG | Sardine icon | Shop, bag, orders and ready markers | Yes |
+| `item_bass.svg` | 24x24 | SVG | Bass icon | Shop, bag, orders and ready markers | Yes |
+| `item_salmon.svg` | 24x24 | SVG | Salmon icon | Shop, bag, orders and ready markers | Yes |
+| `item_goldfish.svg` | 24x24 | SVG | Goldfish icon | Shop, bag, orders and ready markers | Yes |
+| `item_stew.svg` | 24x24 | SVG | Stew icon | Shop, bag, orders and ready markers | Yes |
+| `item_bait.svg` | 24x24 | SVG | Bait icon | Shop, bag, orders and ready markers | Yes |
+| `icon_xp.svg` | 14x14 | SVG | XP star icon | Toolbar, HUD and effects | Yes |
+| `icon_gem.svg` | 14x14 | SVG | Gem icon | Toolbar, HUD and effects | Yes |
+| `icon_orders.svg` | 14x14 | SVG | Orders icon | Toolbar, HUD and effects | Yes |
+| `icon_fertilizer.svg` | 14x14 | SVG | Fertilizer icon | Toolbar, HUD and effects | Yes |
+| `icon_heart.svg` | 14x14 | SVG | Heart icon | Toolbar, HUD and effects | Yes |
 
 ## Pixel art library (`tmp-sprites/`)
 
